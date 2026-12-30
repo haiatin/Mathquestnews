@@ -7,7 +7,7 @@ Films narrés, dessinés image par image en Python et Skia avec le skill
 
 | Dossier | Film | Étape |
 | --- | --- | --- |
-| `films/rif/` | La République du Rif | Style et brouillon à valider |
+| `films/rif/` | La République du Rif | Version finale, 93 s |
 
 ## Fichiers d'un projet
 
@@ -15,6 +15,27 @@ Films narrés, dessinés image par image en Python et Skia avec le skill
 - `beats.md` : découpage minuté, à valider avant toute image
 - `photos.json` : photos d'archives, avec source et licence
 - `scene.py` : la mise en scène (après validation du découpage)
+- `voix/` : l'enregistrement de la narration
+- `musique/composer.py` : la musique originale, synthétisée et calée sur la voix
+- `captions.srt`, `credits.md` : sous-titres pour YouTube et crédits à publier avec le film
+
+## Refaire le film du Rif
+
+Depuis la racine, avec `S=.claude/skills/cinematic-film/scripts` et `P="--project films/rif"` :
+
+```bash
+python $S/build_narration.py $P --tail 5 && python $S/align_pauses.py $P
+python $S/prep_assets.py $P && python $S/make_map.py $P
+python $S/render.py $P --cues && python $S/build_sfx.py $P
+python films/rif/musique/composer.py
+python $S/mix_soundtrack.py $P --music audio/musique.wav --music-db -6 --sfx-db -5 --duck-ratio 3 \
+  --duck-threshold 0.03 --music-level 0.09 --music-eq-dip 4 --out audio/mix_musique.m4a
+python $S/render.py $P --size 1920x1080 --out out/final.mp4 --audio audio/mix_musique.m4a
+python $S/burn_captions.py $P --video out/final.mp4 --audio audio/mix_musique.m4a --out out/final_captions.mp4
+```
+
+`build_narration.py` lit les prises découpées dans `audio/takes/`, à recréer depuis `voix/voix_rif.wav`
+(coupes à 14,74 / 31,82 / 55,18 / 83,86 s) puis `split_takes.py`.
 
 ## Installation
 

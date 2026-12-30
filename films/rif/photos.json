@@ -22,7 +22,7 @@
    "source": "https://commons.wikimedia.org/wiki/File%3AAbd_el-Krim%2C_portrait.jpg",
    "credit": "Auteur inconnu",
    "license": "Public domain",
-   "date": "circa 1921date QS:P,+1921-00-00T00:00:00Z/9,P1480,Q5727902",
+   "date": "vers 1921",
    "license_ok": true,
    "crop": [
     0.0,
@@ -116,14 +116,14 @@
    "commons": "File:Alhucemas, Telegrama del Rif, 9 de Septiembre de 1.925.jpg",
    "file": "P09_Alhucemas_Telegrama_del_Rif_9_de_Septiembre_de_1.jpg",
    "source": "https://commons.wikimedia.org/wiki/File%3AAlhucemas%2C_Telegrama_del_Rif%2C_9_de_Septiembre_de_1.925.jpg",
-   "credit": "Historia del Protectorado de España en Marruecos",
+   "credit": "El Telegrama del Rif (Melilla)",
    "license": "Public domain",
-   "date": "2015-11-26",
+   "date": "1925-09-09",
    "license_ok": true
   },
   {
    "id": "P10",
-   "what": "Abdelkrim entouré de journalistes, août 1926 (légende de l'agence : « Abdel Krim, reporter du Times »)",
+   "what": "Abdelkrim captif, août 1926 (légende de l'agence : « Abdel Krim, reporter du Times »)",
    "kind": "photo",
    "commons": "File:Abdel Krim, reporter du \"Times\" - btv1b90259045.jpg",
    "file": "P10_Abdel_Krim_1926_Meurisse_btv1b90259045.jpg",
@@ -146,9 +146,9 @@
    "commons": "File:Guerre du Maroc - ravitaillement en obus par mulet - btv1b9024896r.jpg",
    "file": "P11_Guerre_du_Maroc_ravitaillement_en_obus_par_mulet.jpg",
    "source": "https://commons.wikimedia.org/wiki/File%3AGuerre_du_Maroc_-_ravitaillement_en_obus_par_mulet_-_btv1b9024896r.jpg",
-   "credit": "Agence de presse Meurisse. Agence photographique (commanditaire)",
+   "credit": "Agence Meurisse / Bibliothèque nationale de France",
    "license": "Public domain",
-   "date": "1925date QS:P571,+1925-00-00T00:00:00Z/9",
+   "date": "1925",
    "license_ok": true,
    "crop": [
     0.03,
@@ -164,9 +164,9 @@
    "commons": "File:Abdel Krim (CNews) - btv1b53142299x.jpg",
    "file": "P12_Abdel_Krim_CNews_btv1b53142299x.jpg",
    "source": "https://commons.wikimedia.org/wiki/File%3AAbdel_Krim_%28CNews%29_-_btv1b53142299x.jpg",
-   "credit": "Agence Rol. Agence photographique (commanditaire)",
+   "credit": "Agence Rol / Bibliothèque nationale de France",
    "license": "Public domain",
-   "date": "1925date QS:P571,+1925-00-00T00:00:00Z/9",
+   "date": "1925",
    "license_ok": true,
    "crop": [
     0.02,
@@ -176,5 +176,11 @@
    ]
   }
  ],
- "recreations": []
+ "recreations": [
+  "Carte : fond Natural Earth (domaine public). L'étendue de la République du Rif est une approximation dessinée pour le film ; elle a varié selon les années.",
+  "Tampons, étiquettes, fils et carton « Ypérite » : éléments graphiques créés pour le film, ce ne sont pas des documents d'archives.",
+  "Voix : voix de synthèse (Google AI Studio).",
+  "Musique et bruitages : originaux, synthétisés par programme pour ce film (films/rif/musique/composer.py), sans échantillon.",
+  "Photos recadrées, passées en noir et blanc et vieillies ; aucun visage ni aucune scène n'a été modifié."
+ ]
 }

@@ -102,7 +102,7 @@ def build_film(doc):
 
     # ============================================================ ANOUAL (9-14)
     cue("riser", L(9) - 1.2, 0.45, dur=1.1)
-    silv = add(Print("P04", 3900, 2300, 2900, rot=-1.0, t_in=W(9, "général") - 0.15, label="GÉNÉRAL FERNÁNDEZ SILVESTRE", label_t=W(9, "Silvestre")))
+    silv = add(Print("P04", 3900, 2300, 2900, rot=-1.0, t_in=L(9) - 0.25, label="GÉNÉRAL FERNÁNDEZ SILVESTRE", label_t=W(9, "Silvestre")))
     add(under(Route(melilla, (anoual[0] + 150, anoual[1] - 40), t_in=W(9, "avance") - 0.1, dur=1.3, bend=-0.32, width=46, rgb=STAMP_RED), 28))
     post = add(Print("P05", 100, 2300, 2700, rot=1.4, t_in=W(10, "postes") - 0.15, label="IGHRIBEN, 1921", label_t=W(10, "loin")))
     add(XMarker(*ighriben, "IGHRIBEN", t_in=W(10, "isolés"), side="left", **LBL))
@@ -121,7 +121,8 @@ def build_film(doc):
     for k in range(4):
         cue("heartbeat", L(13) + 0.2 + k * 0.95, 0.5)
 
-    shot(W(9, "général") + 0.55, 3900, 2660, 0.73, -0.5, radius=2400)
+    shot(L(9) - 0.35, 760, -2380, 0.63, -0.4, radius=2900, strength=0.5)
+    shot(W(9, "mille") + 0.45, 3900, 2660, 0.73, -0.5, radius=2400)
     shot(W(9, "avance") - 0.1, 3900, 2650, 0.75, -0.4, radius=2400)
     shot(W(9, "baie"), 3700, -1500, 0.46, 0.0, radius=4300, strength=0.42)
     shot(E(9) + 0.1, 3300, -1500, 0.49, 0.1, radius=4200, strength=0.42)
@@ -156,7 +157,7 @@ def build_film(doc):
     news = add(Print("P09", -900, -6150, 2500, rot=0.8, t_in=W(19, "ancien") - 0.35, paper=True))
     nx, ny = doc.on(news, 0.5, 0.1295)
     add(PenMark("highlight", nx, ny, 0.93 * 2500, 0, t_in=W(19, "Abdelkrim") - 0.2, dur=0.6, width=190, rot=0.8))
-    train = add(Print("P10", -5900, 4500, 2150, rot=-1.2, t_in=W(20, "Abdelkrim") - 0.45, label="ABDELKRIM CAPTIF, 1926", label_t=W(20, "Abdelkrim") + 0.2))
+    train = add(Print("P10", -5900, 4500, 2150, rot=-1.2, t_in=L(20) - 0.3, label="ABDELKRIM CAPTIF, 1926", label_t=W(20, "Abdelkrim") + 0.2))
 
     shot(W(15, "rassemblent") + 0.2, -4650, -5610, 0.68, -0.5, radius=2500)
     shot(W(15, "proclament"), -4640, -5600, 0.69, -0.4, radius=2500)
@@ -176,7 +177,7 @@ def build_film(doc):
     shot(W(19, "Hoceïma") + 0.35, 100, -3100, 0.46, -0.2, radius=4500, strength=0.4)
     shot(W(19, "journal"), -900, -6900, 0.86, 0.5, radius=1900, strength=0.58)
     shot(E(19) + 0.2, -900, -7100, 1.08, 0.8, radius=1600, strength=0.6)
-    shot(W(20, "Abdelkrim") + 0.1, -5900, 5010, 0.555, -0.3, radius=2700, strength=0.52)
+    shot(W(20, "mille") + 0.15, -5900, 5010, 0.555, -0.3, radius=2700, strength=0.52)
     shot(E(20) + 0.5, -5900, 5000, 0.585, -0.7, radius=2300, strength=0.58)
 
     # ============================================================ FINAL (21-23)

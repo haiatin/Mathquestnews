@@ -82,7 +82,7 @@ def main():
     ln = (f"loudnorm=I={a.lufs}:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     out = resolve(proj, a.out)
-    run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", premix + "," + ln + ",aresample=48000", "-c:a", "aac", "-b:a", "256k", str(out)])
+    run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", premix + "," + ln + ",aresample=192000,alimiter=limit=0.8:attack=2:release=60:level=disabled,aresample=48000", "-c:a", "aac", "-b:a", "256k", str(out)])
     print(f"mix: {out}  (measured {m['input_i']} LUFS -> {a.lufs})")
     if a.stems and a.music:
         stem = out.with_name(out.stem + "_music.wav")
