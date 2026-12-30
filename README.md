@@ -7,7 +7,7 @@ Films narrés, dessinés image par image en Python et Skia avec le skill
 
 | Dossier | Film | Étape |
 | --- | --- | --- |
-| `films/rif/` | La République du Rif | Découpage à valider |
+| `films/rif/` | La République du Rif | Style et brouillon à valider |
 
 ## Fichiers d'un projet
 

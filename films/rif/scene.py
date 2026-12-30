@@ -13,7 +13,7 @@ LBL = dict(size=2.0, label_size=175)
 STAMP_RED = (206, 44, 36)
 GREY = (134, 130, 122)
 BRICK = (146, 48, 30)                       # the Republic on the map
-MAP = dict(sheet=(172, 160, 136), water=(46, 66, 74), land=(122, 106, 80), border=(64, 52, 38), relief=0.13, neighbor=(104, 92, 72),
+MAP = dict(sheet=(172, 160, 136), water=(46, 66, 74), land=(122, 106, 80), border=(64, 52, 38), relief=0.10, neighbor=(104, 92, 72),
            neighbor_line=(64, 52, 38), dark=(84, 74, 60), dark_line=(56, 46, 34), frame=(52, 42, 30))
 
 
@@ -51,10 +51,10 @@ def build_film(doc):
     rif = add(GeoMap(data, K, look=MAP))
     rif.region_paths["Rif"] = _rings_path(zone, rif.w)
     anoual, ighriben, melilla = rif.place("Anoual"), rif.place("Ighriben"), rif.place("Melilla")
-    ajdir, hoceima, arruit, fes = rif.place("Ajdir"), rif.place("Al Hoceïma"), rif.place("Monte Arruit"), rif.place("Fès")
+    ajdir, hoceima, arruit = rif.place("Ajdir"), rif.place("Al Hoceïma"), rif.place("Monte Arruit")
 
     # ============================================================ OUVERTURE (1-4)
-    add(BigText("1921", -250, -3350, 1700, W(1, "mille") - 0.1, t_out=E(1) - 0.1, rgb=(244, 240, 232), hit=0.5))
+    add(BigText("1921", -250, -3230, 1450, W(1, "mille") - 0.1, t_out=E(1) - 0.1, rgb=(244, 240, 232), hit=0.5))
     add(XMarker(*anoual, "ANOUAL", t_in=W(1, "Anoual") - 0.1, side="right", **LBL))
     camp = add(Print("P01", 2500, -5900, 2800, rot=-1.2, t_in=W(2, "armée") - 0.15, label="ANOUAL, 1921", label_t=W(2, "camp")))
     add(StringLine(anoual, (3650, -5130), t_in=W(2, "armée"), dur=0.6, sag=0.02, width=16, persist=True))
@@ -112,7 +112,7 @@ def build_film(doc):
     for k, rot in enumerate((42, -42)):
         add(PenMark("strike", anoual[0], anoual[1], 620, 40, t_in=W(12, "tombe") - 0.1 + 0.16 * k, dur=0.22, width=46, rot=rot,
                     rgb=STAMP_RED, seed=6 + k))
-    well = add(Print("P06", 7900, 2300, 2500, rot=1.2, t_in=W(13, "Monte") - 0.1, label="MONTE ARRUIT, ÉTÉ 1921", label_t=W(13, "Arruit") + 0.2))
+    well = add(Print("P06", 7900, 2300, 3050, rot=1.2, t_in=W(13, "Monte") - 0.1, label="MONTE ARRUIT, OCTOBRE 1921", label_t=W(13, "Arruit") + 0.2))
     t_dark = W(13, "tués")
     well.dim = lambda t: 0.42 * ramp(t, t_dark, 0.9)
     add(XMarker(*arruit, "MONTE ARRUIT", t_in=W(13, "Monte"), side="right", **LBL))
@@ -142,7 +142,7 @@ def build_film(doc):
     chiefs = add(Print("P07", -4700, -6000, 2900, rot=-1.3, t_in=W(15, "tribus") - 0.1, label="ABDELKRIM À AJDIR, 1925", label_t=W(15, "rassemblent")))
     add(RegionFill(rif, ["Rif"], BRICK, W(15, "indépendance") + 0.2, to_rgb=GREY, t_change=W(22, "moins") - 0.1, alpha=0.88))
     cue("impact", W(15, "république"), 0.4)
-    add(Card(-4300, 350, 3000, 1720, W(16, "gaz") - 0.15, title="YPÉRITE, 1923-1927", lines=("GAZ MOUTARDE LARGUÉ PAR AVION.", "JAMAIS RECONNU OFFICIELLEMENT", "PAR L'ESPAGNE."),
+    add(Card(-4300, 350, 3000, 1720, W(16, "gaz") - 0.15, title="YPÉRITE, 1923-1927", lines=("GAZ MOUTARDE LARGUÉ PAR AVION.", "2007 : LES DÉPUTÉS ESPAGNOLS", "REFUSENT DE RECONNAÎTRE SON USAGE."),
              rgb=(26, 23, 21), text_rgb=(240, 232, 214), accent=HILITE, rot=-1.0, title_size=380, body_size=190))
     add(under(Route((ajdir[0] - 500, ajdir[1] + 500), (-2200, 2450), t_in=W(17, "attaque") - 0.2, dur=1.2, bend=0.08, width=60), 6))
     add(BigText("ZONE FRANÇAISE", -3560, 2580, 330, W(17, "française") - 0.45))
@@ -156,8 +156,7 @@ def build_film(doc):
     news = add(Print("P09", -900, -6150, 2500, rot=0.8, t_in=W(19, "ancien") - 0.35, paper=True))
     nx, ny = doc.on(news, 0.5, 0.1295)
     add(PenMark("highlight", nx, ny, 0.93 * 2500, 0, t_in=W(19, "Abdelkrim") - 0.2, dur=0.6, width=190, rot=0.8))
-    train = add(Print("P10", -5900, 4300, 3000, rot=-1.2, t_in=W(20, "Abdelkrim") - 0.45, label="FÈS, 1926", label_t=W(20, "Abdelkrim") + 0.2))
-    add(XMarker(*fes, "FÈS", t_in=W(20, "Abdelkrim") - 0.2, side="right", **LBL))
+    train = add(Print("P10", -5900, 4500, 2150, rot=-1.2, t_in=W(20, "Abdelkrim") - 0.45, label="ABDELKRIM CAPTIF, 1926", label_t=W(20, "Abdelkrim") + 0.2))
 
     shot(W(15, "rassemblent") + 0.2, -4650, -5610, 0.68, -0.5, radius=2500)
     shot(W(15, "proclament"), -4640, -5600, 0.69, -0.4, radius=2500)
@@ -177,12 +176,12 @@ def build_film(doc):
     shot(W(19, "Hoceïma") + 0.35, 100, -3100, 0.46, -0.2, radius=4500, strength=0.4)
     shot(W(19, "journal"), -900, -6900, 0.86, 0.5, radius=1900, strength=0.58)
     shot(E(19) + 0.2, -900, -7100, 1.08, 0.8, radius=1600, strength=0.6)
-    shot(W(20, "Abdelkrim") + 0.1, -5900, 4560, 0.66, -0.3, radius=2700, strength=0.52)
-    shot(E(20) + 0.5, -5900, 4640, 0.745, -0.7, radius=2300, strength=0.58)
+    shot(W(20, "Abdelkrim") + 0.1, -5900, 5010, 0.555, -0.3, radius=2700, strength=0.52)
+    shot(E(20) + 0.5, -5900, 5000, 0.585, -0.7, radius=2300, strength=0.58)
 
     # ============================================================ FINAL (21-23)
     add(Print("P12", -14700, 4300, 1950, rot=1.4, t_in=L(21) + 0.05))
-    add(StringLine((-7330, 3480), (-14700, 3060), t_in=L(21) - 0.1, dur=0.7, sag=0.02, width=15))
+    add(StringLine((-6960, 3420), (-14700, 3060), t_in=L(21) - 0.1, dur=0.7, sag=0.02, width=15))
     for y, year, what, t in ((3880, "1926", "EXIL", W(21, "vingt") - 0.1), (5080, "1947", "ÉVASION", W(21, "échappe") - 0.1)):
         add(BigText(year, -12650, y, 640, t, rgb=(30, 26, 22), bar=HILITE, bar_h=0.92, shadow=False))
         add(BigText(what, -12650, y + 370, 250, t + 0.25))

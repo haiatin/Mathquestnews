@@ -69,9 +69,15 @@
   },
   {
    "id": "P06",
-   "what": "Corvée d'eau à Monte Arruit, été 1921",
+   "what": "Porte du fort de Monte Arruit après la reprise espagnole, octobre 1921",
    "kind": "photo",
-   "commons": "File:Aguada Monte Arruit 1921.jpg"
+   "commons": "File:Monte Arruit Puerta del Arco oct. 1921.jpg",
+   "file": "P06_Monte_Arruit_Puerta_del_Arco_oct_1921.jpg",
+   "credit": "Auteur inconnu",
+   "date": "1921-10",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMonte_Arruit_Puerta_del_Arco_oct._1921.jpg",
+   "license": "Public domain",
+   "license_ok": true
   },
   {
    "id": "P07",
@@ -95,7 +101,13 @@
    "id": "P08",
    "what": "Couverture de Time, 17 août 1925",
    "kind": "color",
-   "commons": "File:Abd el-Krim TIME 1925.jpg"
+   "commons": "File:Abd el-Krim TIME 1925.jpg",
+   "file": "P08_Abd_el_Krim_TIME_1925.jpg",
+   "credit": "TIME, photo non créditée",
+   "date": "1925-08-17",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAbd_el-Krim_TIME_1925.jpg",
+   "license": "Public domain",
+   "license_ok": true
   },
   {
    "id": "P09",
@@ -111,9 +123,21 @@
   },
   {
    "id": "P10",
-   "what": "Abdelkrim montant dans le train à Fès, 1926",
+   "what": "Abdelkrim entouré de journalistes, août 1926 (légende de l'agence : « Abdel Krim, reporter du Times »)",
    "kind": "photo",
-   "commons": "File:Abd el-Krim, Fes 1926.jpg"
+   "commons": "File:Abdel Krim, reporter du \"Times\" - btv1b90259045.jpg",
+   "file": "P10_Abdel_Krim_1926_Meurisse_btv1b90259045.jpg",
+   "credit": "Agence Meurisse / Bibliothèque nationale de France",
+   "date": "1926-08-08",
+   "crop": [
+    0.018,
+    0.045,
+    0.968,
+    0.95
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File%3AAbdel_Krim%2C_reporter_du_%22Times%22_-_btv1b90259045.jpg",
+   "license": "Public domain",
+   "license_ok": true
   },
   {
    "id": "P11",
