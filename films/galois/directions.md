@@ -8,7 +8,7 @@ Images d'ouverture : `python films/galois/directions.py` (sortie dans `films/gal
 | A | Le mensonge | « On vous a menti sur la nuit la plus célèbre des maths. » | Un mur d'enquête : la légende, les preuves, les tampons | Curiosité |
 | B | Vingt ans | « Il a vingt ans à vivre. La bougie est déjà allumée. » | Un seul plan : une bougie graduée fond pendant tout le film | Urgence |
 | C | L'équation interdite | « Cette équation a cinq solutions. Aucune formule ne les donne. » | Cinq billes lumineuses échangent leurs places | Vertige |
-| D | Tout ce gâchis | « La veille de sa mort, il demande qu'on déchiffre ses gribouillis. » | Le gribouillis se démêle et devient un ballon de foot | Émerveillement |
+| D | Tout ce gâchis | « La veille de son duel, il espère que quelqu'un déchiffrera ses gribouillis. » | Le gribouillis se démêle et devient un ballon de foot | Émerveillement |
 
 ## Faits vérifiés
 
