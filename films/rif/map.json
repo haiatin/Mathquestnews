@@ -1,0 +1,12 @@
+{
+ "maps": [{
+  "name": "rif",
+  "source": "films/rif/map/rif.geojson",
+  "keep": ["Maroc", "Rif"],
+  "projection": {"type": "equirect", "lon0": -4.0, "lat0": 34.9},
+  "neighbors": {"source": "films/rif/map/rif.geojson", "keep": ["Algérie", "Espagne"], "dark": ["Algérie", "Espagne"]},
+  "frame": [-5.9, 33.75, -2.0, 36.05],
+  "places": {"Melilla": [35.292, -2.938], "Anoual": [35.120, -3.583], "Ighriben": [35.072, -3.570], "Ajdir": [35.201, -3.917],
+             "Al Hoceïma": [35.247, -3.932], "Monte Arruit": [35.007, -3.008], "Fès": [34.034, -5.000]}
+ }]
+}

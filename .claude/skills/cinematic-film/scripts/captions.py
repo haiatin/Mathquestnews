@@ -14,38 +14,75 @@ import re
 import numpy as np
 import skia
 
-from engine import HILITE, Res, ease_out_cubic, paint, ramp, text_width, draw_text
+from engine import HILITE, Res, ease_out_cubic, paint, ramp, spoken_time, text_width, draw_text
 
-MAX_WORDS = {"highlighter": 6, "clean": 9, "paper": 8, "redbar": 5}
+MAX_WORDS = {"highlighter": 8, "clean": 9, "paper": 8, "redbar": 5}
+
+
+UNITS = ("zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize "
+         "dix-sept dix-huit dix-neuf").split()
+TENS = {2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante", 7: "soixante", 8: "quatre-vingt", 9: "quatre-vingt"}
+
+
+def number_fr(n):
+    """A number as it is spoken in French (0 to 9999), so that "1921" gets the time it really takes to say."""
+    if n >= 1000:
+        head = "mille" if n < 2000 else number_fr(n // 1000) + " mille"
+        return head + (" " + number_fr(n % 1000) if n % 1000 else "")
+    if n >= 100:
+        head = "cent" if n < 200 else UNITS[n // 100] + " cent"
+        return head + (" " + number_fr(n % 100) if n % 100 else "")
+    if n < 20:
+        return UNITS[n]
+    t, u = divmod(n, 10)
+    if t in (7, 9):
+        u += 10
+    return TENS[t] + (" et" if u in (1, 11) and t < 8 else "") + (" " + UNITS[u] if u else "")
 
 
 def words_with_times(seg):
     """[(word as displayed, start time)] for one line: display text, spoken-text timing."""
-    disp = seg["caption"].replace('"', "").split()
-    lens = []
-    for w in disp:
-        letters = len(re.sub(r"[^A-Za-z]", "", w))
-        if re.search(r"\d", w):                      # 1929 is long when spoken ("nineteen twenty-nine")
-            letters = max(letters, 6 * len(re.sub(r"[^0-9]", "", w)) // 2 + 4)
-        lens.append(max(1, letters))
+    disp = []
+    for w in seg["caption"].replace('"', "").split():
+        if w in ":;!?" and disp:                     # French puts a space before these: keep them on the word
+            disp[-1] += "\u00a0" + w
+        else:
+            disp.append(w)
+    spoken = [re.sub(r"\d+", lambda m: number_fr(int(m.group())), w) for w in disp]
+    lens = [max(1, sum(ch.isalpha() for ch in w)) for w in spoken]
     s = sum(lens); acc = 0; out = []
-    dur = seg["end"] - seg["start"]
     for w, l in zip(disp, lens):
-        out.append((w, seg["start"] + dur * acc / s)); acc += l
+        out.append((w, spoken_time(seg, acc / s))); acc += l
+    return out
+
+
+def _split(ws, mx, max_chars=44):
+    """Best cut of one line into chunks: break after punctuation, never leave a lone word, never end on a small word."""
+    n = len(ws); best = {n: (0.0, None)}
+    for i in range(n - 1, -1, -1):
+        for j in range(i + 1, min(n, i + mx + 1) + 1):
+            txt = " ".join(w for w, _ in ws[i:j])
+            if j not in best or (len(txt) > max_chars and j > i + 1):
+                continue
+            last = ws[j - 1][0]
+            cost = 10 + (len(txt) - 28) ** 2 / 60.0
+            cost += 25 if j == i + 1 and len(txt) < 10 else 0
+            cost -= 9 if last[-1] in ".!?:" else 6 if last[-1] in ",;" else 0
+            cost += 9 if j < n and len(last.strip(",.")) <= 3 else 0
+            cost += 14 * sum(w[-1] in ".!?" for w, _ in ws[i:j - 1])       # two sentences on one card read badly
+            if best.get(i) is None or cost + best[j][0] < best[i][0]:
+                best[i] = (cost + best[j][0], j)
+    out, i = [], 0
+    while i < n:
+        j = best[i][1]; out.append(ws[i:j]); i = j
     return out
 
 
 def chunks_for(timing, style):
     """[{'words': [(w, t)], 't0', 't1'}], breaking at punctuation where possible."""
-    mx = MAX_WORDS[style]
     out = []
     for seg in timing["segments"]:
-        ws = words_with_times(seg)
-        cur, line = [], []
-        for i, (w, t) in enumerate(ws):
-            cur.append((w, t))
-            if len(cur) >= mx or (w[-1] in ".,?!;:" and len(cur) >= max(2, mx // 2)) or i == len(ws) - 1:
-                line.append({"words": cur, "t0": cur[0][1]}); cur = []
+        line = [{"words": c, "t0": c[0][1]} for c in _split(words_with_times(seg), MAX_WORDS[style])]
         for a, b in zip(line, line[1:]):
             a["t1"] = b["t0"]
         line[-1]["t1"] = seg["end"] + 0.25

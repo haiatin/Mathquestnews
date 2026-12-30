@@ -1,18 +1,156 @@
 {
  "grade": "bw",
  "photos": [
-  {"id": "P01", "what": "Camp espagnol d'Anoual, vue aérienne, 1921", "kind": "photo", "commons": "File:Annual Posición española Vista aérea 1921.jpg"},
-  {"id": "P02", "what": "Abdelkrim, portrait, vers 1921", "kind": "photo", "commons": "File:Abd el-Krim, portrait.jpg"},
-  {"id": "P03", "what": "Académie d'arabe de Melilla, 1918 : Abdelkrim assis à gauche", "kind": "photo", "commons": "File:Academia de árabe Melilla 1918.jpg"},
-  {"id": "P04", "what": "Général Fernández Silvestre à Afrau, janvier 1921", "kind": "photo", "commons": "File:Afrau 1921 General Fernández Silvestre.jpg"},
-  {"id": "P05", "what": "Position d'Ighriben, vue aérienne après sa prise, 1921", "kind": "photo", "commons": "File:Ighriben Posición española 1921.jpg"},
-  {"id": "P06", "what": "Corvée d'eau à Monte Arruit, été 1921", "kind": "photo", "commons": "File:Aguada Monte Arruit 1921.jpg"},
-  {"id": "P07", "what": "Abdelkrim et ses proches à Ajdir, 1925", "kind": "photo", "commons": "File:Riffian insurgents in Ajdir, 1925.jpg"},
-  {"id": "P08", "what": "Couverture de Time, 17 août 1925", "kind": "color", "commons": "File:Abd el-Krim TIME 1925.jpg"},
-  {"id": "P09", "what": "El Telegrama del Rif, 9 septembre 1925", "kind": "paper", "commons": "File:Alhucemas, Telegrama del Rif, 9 de Septiembre de 1.925.jpg"},
-  {"id": "P10", "what": "Abdelkrim montant dans le train à Fès, 1926", "kind": "photo", "commons": "File:Abd el-Krim, Fes 1926.jpg"},
-  {"id": "P11", "what": "Ravitaillement en obus par mulet, zone française, 1925", "kind": "photo", "commons": "File:Guerre du Maroc - ravitaillement en obus par mulet - btv1b9024896r.jpg"},
-  {"id": "P12", "what": "Abdelkrim, portrait Agence Rol, 1925", "kind": "photo", "commons": "File:Abdel Krim (CNews) - btv1b53142299x.jpg"}
+  {
+   "id": "P01",
+   "what": "Camp espagnol d'Anoual, vue aérienne, 1921",
+   "kind": "photo",
+   "commons": "File:Annual Posición española Vista aérea 1921.jpg",
+   "file": "P01_Annual_Posici_n_espa_ola_Vista_a_rea_1921.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnnual_Posici%C3%B3n_espa%C3%B1ola_Vista_a%C3%A9rea_1921.jpg",
+   "credit": "Auteur inconnu",
+   "license": "Public domain",
+   "date": "1921",
+   "license_ok": true
+  },
+  {
+   "id": "P02",
+   "what": "Abdelkrim, portrait, vers 1921",
+   "kind": "photo",
+   "commons": "File:Abd el-Krim, portrait.jpg",
+   "file": "P02_Abd_el_Krim_portrait.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAbd_el-Krim%2C_portrait.jpg",
+   "credit": "Auteur inconnu",
+   "license": "Public domain",
+   "date": "circa 1921date QS:P,+1921-00-00T00:00:00Z/9,P1480,Q5727902",
+   "license_ok": true,
+   "crop": [
+    0.0,
+    0.022,
+    0.985,
+    0.985
+   ]
+  },
+  {
+   "id": "P03",
+   "what": "Académie d'arabe de Melilla, 1918 : Abdelkrim assis à gauche",
+   "kind": "photo",
+   "commons": "File:Academia de árabe Melilla 1918.jpg",
+   "file": "P03_Academia_de_rabe_Melilla_1918.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAcademia_de_%C3%A1rabe_Melilla_1918.jpg",
+   "credit": "Auteur inconnu",
+   "license": "Public domain",
+   "date": "1918",
+   "license_ok": true
+  },
+  {
+   "id": "P04",
+   "what": "Général Fernández Silvestre à Afrau, janvier 1921",
+   "kind": "photo",
+   "commons": "File:Afrau 1921 General Fernández Silvestre.jpg",
+   "file": "P04_Afrau_1921_General_Fern_ndez_Silvestre.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAfrau_1921_General_Fern%C3%A1ndez_Silvestre.jpg",
+   "credit": "Auteur inconnu",
+   "license": "Public domain",
+   "date": "1921-01",
+   "license_ok": true
+  },
+  {
+   "id": "P05",
+   "what": "Position d'Ighriben, vue aérienne après sa prise, 1921",
+   "kind": "photo",
+   "commons": "File:Ighriben Posición española 1921.jpg",
+   "file": "P05_Ighriben_Posici_n_espa_ola_1921.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File%3AIghriben_Posici%C3%B3n_espa%C3%B1ola_1921.jpg",
+   "credit": "Auteur inconnu",
+   "license": "Public domain",
+   "date": "1921",
+   "license_ok": true
+  },
+  {
+   "id": "P06",
+   "what": "Corvée d'eau à Monte Arruit, été 1921",
+   "kind": "photo",
+   "commons": "File:Aguada Monte Arruit 1921.jpg"
+  },
+  {
+   "id": "P07",
+   "what": "Abdelkrim et ses proches à Ajdir, 1925",
+   "kind": "photo",
+   "commons": "File:Riffian insurgents in Ajdir, 1925.jpg",
+   "file": "P07_Riffian_insurgents_in_Ajdir_1925.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARiffian_insurgents_in_Ajdir%2C_1925.jpg",
+   "credit": "Auteur inconnu",
+   "license": "Public domain",
+   "date": "1925",
+   "license_ok": true,
+   "crop": [
+    0,
+    0,
+    1,
+    0.985
+   ]
+  },
+  {
+   "id": "P08",
+   "what": "Couverture de Time, 17 août 1925",
+   "kind": "color",
+   "commons": "File:Abd el-Krim TIME 1925.jpg"
+  },
+  {
+   "id": "P09",
+   "what": "El Telegrama del Rif, 9 septembre 1925",
+   "kind": "paper",
+   "commons": "File:Alhucemas, Telegrama del Rif, 9 de Septiembre de 1.925.jpg",
+   "file": "P09_Alhucemas_Telegrama_del_Rif_9_de_Septiembre_de_1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAlhucemas%2C_Telegrama_del_Rif%2C_9_de_Septiembre_de_1.925.jpg",
+   "credit": "Historia del Protectorado de España en Marruecos",
+   "license": "Public domain",
+   "date": "2015-11-26",
+   "license_ok": true
+  },
+  {
+   "id": "P10",
+   "what": "Abdelkrim montant dans le train à Fès, 1926",
+   "kind": "photo",
+   "commons": "File:Abd el-Krim, Fes 1926.jpg"
+  },
+  {
+   "id": "P11",
+   "what": "Ravitaillement en obus par mulet, zone française, 1925",
+   "kind": "photo",
+   "commons": "File:Guerre du Maroc - ravitaillement en obus par mulet - btv1b9024896r.jpg",
+   "file": "P11_Guerre_du_Maroc_ravitaillement_en_obus_par_mulet.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGuerre_du_Maroc_-_ravitaillement_en_obus_par_mulet_-_btv1b9024896r.jpg",
+   "credit": "Agence de presse Meurisse. Agence photographique (commanditaire)",
+   "license": "Public domain",
+   "date": "1925date QS:P571,+1925-00-00T00:00:00Z/9",
+   "license_ok": true,
+   "crop": [
+    0.03,
+    0.02,
+    0.965,
+    0.965
+   ]
+  },
+  {
+   "id": "P12",
+   "what": "Abdelkrim, portrait Agence Rol, 1925",
+   "kind": "photo",
+   "commons": "File:Abdel Krim (CNews) - btv1b53142299x.jpg",
+   "file": "P12_Abdel_Krim_CNews_btv1b53142299x.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAbdel_Krim_%28CNews%29_-_btv1b53142299x.jpg",
+   "credit": "Agence Rol. Agence photographique (commanditaire)",
+   "license": "Public domain",
+   "date": "1925date QS:P571,+1925-00-00T00:00:00Z/9",
+   "license_ok": true,
+   "crop": [
+    0.02,
+    0.035,
+    0.965,
+    0.935
+   ]
+  }
  ],
  "recreations": []
 }

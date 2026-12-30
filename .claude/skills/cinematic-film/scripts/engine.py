@@ -128,6 +128,15 @@ class Spline:
 
 
 # ---------------------------------------------------------------- project context
+def spoken_time(seg, f):
+    """Time at fraction f of a line's letters, using the real pauses when align_pauses.py has found them."""
+    pts = [(0.0, seg["start"], seg["start"]), *seg.get("knots", []), (1.0, seg["end"], seg["end"])]
+    for (f0, _, t0), (f1, t1, _) in zip(pts, pts[1:]):
+        if f < f1 - 0.004:
+            return t0 + (t1 - t0) * max(0.0, f - f0) / max(1e-6, f1 - f0)
+    return seg["end"]
+
+
 class Doc:
     """A project folder: voiceover timing, photo sizes, maps. Passed to scene.build_film(doc)."""
 
@@ -156,7 +165,6 @@ class Doc:
         """When `word` is spoken in line i, by its letter share of the line (pauses spread evenly).
         Search the SPOKEN text: "1929" is spoken "nineteen twenty-nine", so ask for "nineteen"."""
         vo = self.seg[i]["vo"]
-        letters = re.sub(r"[^a-z]", "", vo.lower())
         idx, start = -1, 0
         for _ in range(nth + 1):
             idx = vo.lower().find(word.lower(), start); start = idx + 1
@@ -164,8 +172,8 @@ class Doc:
                 break
         if idx < 0:
             raise ValueError(f"{word!r} (occurrence {nth}) is not in the spoken text of line {i}: {vo!r}")
-        before = len(re.sub(r"[^a-z]", "", vo[:idx].lower()))
-        return self.L(i) + (self.E(i) - self.L(i)) * before / max(1, len(letters)) + 0.04
+        before = sum(ch.isalpha() for ch in vo[:idx]); total = sum(ch.isalpha() for ch in vo)
+        return spoken_time(self.seg[i], before / max(1, total)) + 0.04
 
     def on(self, pr, fx, fy):
         """World point at a fractional position (0..1, 0..1) inside a print's image area."""
