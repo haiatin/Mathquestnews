@@ -1,0 +1,213 @@
+{
+ "title": "La République du Rif",
+ "takes": [
+  {
+   "take": "T01_ouverture",
+   "lines": [
+    {
+     "id": 1,
+     "text": "22 juillet 1921. Anoual, dans les montagnes du Rif.",
+     "spoken": "Vingt-deux juillet mille neuf cent vingt et un. Anoual, dans les montagnes du Rif.",
+     "hero": "l'épingle d'Anoual se plante sur la carte du Rif",
+     "typed": "ANOUAL"
+    },
+    {
+     "id": 2,
+     "text": "Au matin, l'armée espagnole abandonne son camp.",
+     "spoken": "Au matin, l'armée espagnole abandonne son camp.",
+     "hero": "P01, la vue aérienne du camp d'Anoual, tombe sur le mur",
+     "typed": ""
+    },
+    {
+     "id": 3,
+     "text": "La retraite tourne à la débâcle.",
+     "spoken": "La retraite tourne à la débâcle.",
+     "hero": "tampon sur la photo du camp, au mot « débâcle »",
+     "typed": "tampon DÉSASTRE"
+    },
+    {
+     "id": 4,
+     "text": "L'homme qui les a vaincus avait travaillé pour eux.",
+     "spoken": "L'homme qui les a vaincus avait travaillé pour eux.",
+     "hero": "P02, le portrait d'Abdelkrim ; puis le titre du film",
+     "typed": "titre LA RÉPUBLIQUE DU RIF",
+     "gap_after": 1.4
+    }
+   ]
+  },
+  {
+   "take": "T02_melilla",
+   "lines": [
+    {
+     "id": 5,
+     "text": "Une quinzaine d'années plus tôt, à Melilla, ville espagnole.",
+     "spoken": "Une quinzaine d'années plus tôt, à Melilla, ville espagnole.",
+     "hero": "le fil rouge file du portrait jusqu'à Melilla sur la carte",
+     "typed": "MELILLA"
+    },
+    {
+     "id": 6,
+     "text": "Mohamed ben Abdelkrim El Khattabi y devient journaliste, professeur, puis juge.",
+     "spoken": "Mohamed ben Abdelkrim El Khattabi y devient journaliste, professeur, puis juge.",
+     "hero": "P03, l'académie d'arabe de 1918 ; cercle au crayon autour de lui, assis à gauche",
+     "typed": "ABDELKRIM, 1918"
+    },
+    {
+     "id": 7,
+     "text": "Pendant la Grande Guerre, les Espagnols le jettent en prison.",
+     "spoken": "Pendant la Grande Guerre, les Espagnols le jettent en prison.",
+     "hero": "on reste sur son visage ; tampon au mot « prison »",
+     "typed": "tampon DÉTENU"
+    },
+    {
+     "id": 8,
+     "text": "En 1919, il quitte Melilla et rentre chez lui, à Ajdir.",
+     "spoken": "En mille neuf cent dix-neuf, il quitte Melilla et rentre chez lui, à Ajdir.",
+     "hero": "la route se trace sur la carte, de Melilla à Ajdir",
+     "typed": "AJDIR · 1919"
+    }
+   ]
+  },
+  {
+   "take": "T03_anoual",
+   "lines": [
+    {
+     "id": 9,
+     "text": "Début 1921, le général Silvestre avance vers la baie d'Al Hoceïma.",
+     "spoken": "Début mille neuf cent vingt et un, le général Silvestre avance vers la baie d'Al Hoceïma.",
+     "hero": "P04, Silvestre à Afrau en janvier 1921",
+     "typed": "GÉNÉRAL FERNÁNDEZ SILVESTRE"
+    },
+    {
+     "id": 10,
+     "text": "Ses postes sont isolés, perchés, loin de l'eau.",
+     "spoken": "Ses postes sont isolés, perchés, loin de l'eau.",
+     "hero": "P05, la position d'Ighriben vue du ciel",
+     "typed": "IGHRIBEN"
+    },
+    {
+     "id": 11,
+     "text": "À Ighriben, trois cents hommes sont assiégés. Une trentaine en réchappe.",
+     "spoken": "À Ighriben, trois cents hommes sont assiégés. Une trentaine en réchappe.",
+     "hero": "deux chiffres sous la photo : 300 puis environ 30",
+     "typed": "300 · ≈ 30"
+    },
+    {
+     "id": 12,
+     "text": "Le lendemain, Anoual tombe à son tour.",
+     "spoken": "Le lendemain, Anoual tombe à son tour.",
+     "hero": "retour sur la carte : trait d'Ighriben à Anoual, croix sur Anoual",
+     "typed": ""
+    },
+    {
+     "id": 13,
+     "text": "À Monte Arruit, deux mille soldats au moins sont tués après s'être rendus.",
+     "spoken": "À Monte Arruit, deux mille soldats au moins sont tués après s'être rendus.",
+     "hero": "P06, la corvée d'eau à Monte Arruit, été 1921 ; la lumière baisse",
+     "typed": "MONTE ARRUIT · 9 AOÛT 1921"
+    },
+    {
+     "id": 14,
+     "text": "Bilan officiel espagnol : plus de treize mille morts.",
+     "spoken": "Bilan officiel espagnol. Plus de treize mille morts.",
+     "hero": "compteur qui monte jusqu'à 13 000",
+     "typed": "+ 13 000",
+     "gap_after": 1.1
+    }
+   ]
+  },
+  {
+   "take": "T04_republique",
+   "lines": [
+    {
+     "id": 15,
+     "text": "Les tribus se rassemblent et proclament l'indépendance. Le Rif devient une république.",
+     "spoken": "Les tribus se rassemblent et proclament l'indépendance. Le Rif devient une république.",
+     "hero": "la région du Rif se colore sur la carte",
+     "typed": ""
+    },
+    {
+     "id": 16,
+     "text": "L'Espagne répond par le gaz moutarde, jusque sur les marchés.",
+     "spoken": "L'Espagne répond par le gaz moutarde, jusque sur les marchés.",
+     "hero": "fiche sobre posée sur la carte ; aucun faux document",
+     "typed": "YPÉRITE · 1923-1927"
+    },
+    {
+     "id": 17,
+     "text": "En 1925, Abdelkrim attaque aussi la zone française. Le monde entier apprend son nom.",
+     "spoken": "En mille neuf cent vingt-cinq, Abdelkrim attaque aussi la zone française. Le monde entier apprend son nom.",
+     "hero": "P08, la couverture de Time du 17 août 1925",
+     "typed": ""
+    },
+    {
+     "id": 18,
+     "text": "Paris envoie Pétain. Deux armées européennes, plus de deux cent mille soldats.",
+     "spoken": "Paris envoie Pétain. Deux armées européennes, plus de deux cent mille soldats.",
+     "hero": "P11, le convoi d'obus ; compteur jusqu'à 200 000",
+     "typed": "+ 200 000"
+    },
+    {
+     "id": 19,
+     "text": "Le 8 septembre, l'Espagne débarque à Al Hoceïma. L'ancien journal d'Abdelkrim l'annonce.",
+     "spoken": "Le huit septembre, l'Espagne débarque à Al Hoceïma. L'ancien journal d'Abdelkrim l'annonce.",
+     "hero": "P09, El Telegrama del Rif du 9 septembre 1925 ; surligneur sur le titre",
+     "typed": ""
+    },
+    {
+     "id": 20,
+     "text": "Le 27 mai 1926, Abdelkrim se rend.",
+     "spoken": "Le vingt-sept mai mille neuf cent vingt-six, Abdelkrim se rend.",
+     "hero": "P10, il monte dans le train à Fès, en route vers l'exil",
+     "typed": "FÈS, 1926",
+     "gap_after": 1.1
+    }
+   ]
+  },
+  {
+   "take": "T05_final",
+   "lines": [
+    {
+     "id": 21,
+     "text": "Exilé plus de vingt ans à La Réunion, il s'échappe en Égypte.",
+     "spoken": "Exilé plus de vingt ans à La Réunion, il s'échappe en Égypte.",
+     "hero": "deux dates se posent sur son portrait de 1925 (P12)",
+     "typed": "1926 → 1947"
+    },
+    {
+     "id": 22,
+     "text": "Sa république a duré moins de cinq ans.",
+     "spoken": "Sa république a duré moins de cinq ans.",
+     "hero": "la couleur s'éteint sur la carte du Rif",
+     "typed": ""
+    },
+    {
+     "id": 23,
+     "text": "Un siècle plus tard, son nom résonne encore dans le Rif.",
+     "spoken": "Un siècle plus tard, son nom résonne encore dans le Rif.",
+     "hero": "recul final : tout le mur, relié par le fil rouge",
+     "typed": ""
+    }
+   ]
+  }
+ ],
+ "fact_notes": [
+  "L1-2. Anoual, 22 juillet 1921 : départ de la colonne vers 10 h (Wikipédia EN, Battle of Annual ; Universalis). Hérodote donne le 20 juillet, d'autres le 21 : à garder au 22.",
+  "L4, L6. Abdelkrim à Melilla : enseignant 1907-1913, chronique dans El Telegrama del Rif 1907-1915, secrétaire-interprète 1910, cadi chef 1914 (Wikipédia FR, Bataille d'Anoual). Universalis place ses débuts au journal en 1906, d'où « une quinzaine d'années ».",
+  "L6. Photo P03 : la légende de Commons le situe assis à gauche, en djellaba blanche (1918).",
+  "L7. Emprisonné pendant la guerre, libéré en août 1916 (Wikipédia FR). Wikipédia EN dit 1916-1918 : aucune date n'est donc donnée.",
+  "L8. Quitte l'administration et se fixe à Ajdir en 1919 (Universalis).",
+  "L9-10. Offensive de Silvestre début 1921 vers la baie d'Al Hoceïma ; postes en hauteur, loin de l'eau (Wikipédia EN).",
+  "L11. Ighriben : garnison d'environ 300 hommes, évacuée le 21 juillet. Survivants : 25, 33 ou 34 selon les sources (Wikipédia EN ; El Faro de Melilla), d'où « une trentaine ».",
+  "L13. Monte Arruit, reddition le 9 août 1921. Tués après la reddition : de 2 000 à 3 000 selon les sources (Wikipédia EN), d'où « deux mille au moins ».",
+  "L14. 13 363 morts selon le rapport Picasso, dont 2 390 Marocains (Wikipédia FR, Guerre du Rif) ; 13 192 devant les Cortes (Wikipédia EN). Pertes rifaines mal connues.",
+  "L15. Date de la république contestée : indépendance le 18 septembre 1921 (Wikipédia EN), 1er février 1922 (Hérodote), 1er février 1923 (Wikipédia FR). Aucune date dans la narration.",
+  "L16. Gaz moutarde : première livraison en 1923, usage massif en 1924-1925, marchés et civils visés (S. Balfour, Deadly Embrace ; Kunz et Müller, 1990, cités par Wikipédia EN). Jamais reconnu officiellement par l'Espagne. Aucun lien avec les cancers n'est affirmé : il n'est pas démontré.",
+  "L17. Attaque de la zone française en avril 1925 ; couverture de Time du 17 août 1925.",
+  "L18. De 200 000 à 250 000 soldats français et espagnols selon les sources (Wikipédia EN) ; Hérodote et d'autres donnent plus.",
+  "L19. Débarquement d'Al Hoceïma le 8 septembre 1925 (Wikipédia EN). El Telegrama del Rif du 9 septembre : P09.",
+  "L20. Reddition le 27 mai 1926 (Universalis, Hérodote). Wikipédia EN (Abd el-Krim) dit le 26.",
+  "L21. Quitte Fès le 27 août 1926 ; s'échappe lors de l'escale en Égypte, asile au Caire le 31 mai 1947 (Universalis).",
+  "L22. De l'été 1921 à mai 1926 : moins de cinq ans, quelle que soit la date de proclamation retenue."
+ ]
+}

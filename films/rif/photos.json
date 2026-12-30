@@ -1,0 +1,18 @@
+{
+ "grade": "bw",
+ "photos": [
+  {"id": "P01", "what": "Camp espagnol d'Anoual, vue aérienne, 1921", "kind": "photo", "commons": "File:Annual Posición española Vista aérea 1921.jpg"},
+  {"id": "P02", "what": "Abdelkrim, portrait, vers 1921", "kind": "photo", "commons": "File:Abd el-Krim, portrait.jpg"},
+  {"id": "P03", "what": "Académie d'arabe de Melilla, 1918 : Abdelkrim assis à gauche", "kind": "photo", "commons": "File:Academia de árabe Melilla 1918.jpg"},
+  {"id": "P04", "what": "Général Fernández Silvestre à Afrau, janvier 1921", "kind": "photo", "commons": "File:Afrau 1921 General Fernández Silvestre.jpg"},
+  {"id": "P05", "what": "Position d'Ighriben, vue aérienne après sa prise, 1921", "kind": "photo", "commons": "File:Ighriben Posición española 1921.jpg"},
+  {"id": "P06", "what": "Corvée d'eau à Monte Arruit, été 1921", "kind": "photo", "commons": "File:Aguada Monte Arruit 1921.jpg"},
+  {"id": "P07", "what": "Abdelkrim et ses proches à Ajdir, 1925", "kind": "photo", "commons": "File:Riffian insurgents in Ajdir, 1925.jpg"},
+  {"id": "P08", "what": "Couverture de Time, 17 août 1925", "kind": "color", "commons": "File:Abd el-Krim TIME 1925.jpg"},
+  {"id": "P09", "what": "El Telegrama del Rif, 9 septembre 1925", "kind": "paper", "commons": "File:Alhucemas, Telegrama del Rif, 9 de Septiembre de 1.925.jpg"},
+  {"id": "P10", "what": "Abdelkrim montant dans le train à Fès, 1926", "kind": "photo", "commons": "File:Abd el-Krim, Fes 1926.jpg"},
+  {"id": "P11", "what": "Ravitaillement en obus par mulet, zone française, 1925", "kind": "photo", "commons": "File:Guerre du Maroc - ravitaillement en obus par mulet - btv1b9024896r.jpg"},
+  {"id": "P12", "what": "Abdelkrim, portrait Agence Rol, 1925", "kind": "photo", "commons": "File:Abdel Krim (CNews) - btv1b53142299x.jpg"}
+ ],
+ "recreations": []
+}
