@@ -9,6 +9,7 @@ Films narrés, dessinés image par image en Python et Skia avec le skill
 | --- | --- | --- |
 | `films/rif/` | La République du Rif | Version finale, 93 s |
 | `films/galois/` | Génies des maths, pilote Galois | Quatre directions à choisir |
+| `films/champions/` | L'objet du destin, épisode 1 Messi | Texte et commandes d'images prêts, voix et images à créer |
 
 ## Fichiers d'un projet
 
