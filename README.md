@@ -8,6 +8,7 @@ Films narrés, dessinés image par image en Python et Skia avec le skill
 | Dossier | Film | Étape |
 | --- | --- | --- |
 | `films/rif/` | La République du Rif | Version finale, 93 s |
+| `films/galois/` | Génies des maths, pilote Galois | Quatre directions à choisir |
 
 ## Fichiers d'un projet
 

@@ -1,0 +1,6 @@
+Polices issues du dépôt Google Fonts (https://github.com/google/fonts)
+cond.ttf     Bebas Neue         SIL Open Font License 1.1
+main.ttf     La Belle Aurore    SIL Open Font License 1.1
+serif.ttf    EB Garamond        SIL Open Font License 1.1
+italic.ttf   EB Garamond Italic SIL Open Font License 1.1
+machine.ttf  Special Elite      Apache License 2.0
