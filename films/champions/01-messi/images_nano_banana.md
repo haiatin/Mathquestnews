@@ -19,6 +19,13 @@ afin de garder le même style. Faites 2 ou 3 essais par image et gardez le meill
 | 5 | L'océan | `A tiny paper plane-like airliner crossing a vast ocean made of layered blue paper waves, a small suitcase and a football hanging below it by a red thread.` |
 | 6 | Les bureaux | `A long office table with six tall faceless wooden figurines in suits turned away from each other, one empty very small chair at the end, a big paper clock on the wall.` |
 | 7 | La signature | `A café table in a tennis club, three faceless wooden hands leaning over one white paper napkin, one hand holding a blue pen, coffee cups, a tennis court blurred behind.` |
-| 8 | La fin | `The very small wooden figurine seen from behind, facing an immense stadium made of thousands of paper lights, a white paper napkin floating down like snow.` |
+| 8 | La fin | `The very small wooden figurine seen from behind in the centre of the frame, facing an immense stadium made of thousands of paper lights, a white paper napkin floating down like snow.` |
+
+## Cadrage
+
+- **Quart du haut :** laissez-le presque vide, c'est la place des titres.
+- **Sujet :** au centre de l'image, entre le quart et les deux tiers de la hauteur.
+- **Bas de l'image :** rien d'important, les sous-titres et les boutons de TikTok le recouvrent.
+- **Noms des fichiers :** `image_1` à `image_8`, en PNG ou JPG. Sinon, envoyez-les simplement dans l'ordre.
 
 J'ajoute moi-même tous les textes, dates et chiffres : les générateurs font souvent des fautes d'écriture.

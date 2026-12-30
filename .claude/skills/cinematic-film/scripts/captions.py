@@ -65,7 +65,7 @@ def _split(ws, mx, max_chars=44):
             if j not in best or (len(txt) > max_chars and j > i + 1):
                 continue
             last = ws[j - 1][0]
-            cost = 10 + (len(txt) - 28) ** 2 / 60.0
+            cost = 10 + (len(txt) - max_chars * 0.64) ** 2 / (60.0 if max_chars > 30 else 20.0)
             cost += 25 if j == i + 1 and len(txt) < 10 else 0
             cost -= 9 if last[-1] in ".!?:" else 6 if last[-1] in ",;" else 0
             cost += 9 if j < n and len(last.strip(",.")) <= 3 else 0
@@ -78,11 +78,11 @@ def _split(ws, mx, max_chars=44):
     return out
 
 
-def chunks_for(timing, style):
+def chunks_for(timing, style, portrait=False):
     """[{'words': [(w, t)], 't0', 't1'}], breaking at punctuation where possible."""
     out = []
     for seg in timing["segments"]:
-        line = [{"words": c, "t0": c[0][1]} for c in _split(words_with_times(seg), MAX_WORDS[style])]
+        line = [{"words": c, "t0": c[0][1]} for c in _split(words_with_times(seg), min(5, MAX_WORDS[style]) if portrait else MAX_WORDS[style], 22 if portrait else 44)]
         for a, b in zip(line, line[1:]):
             a["t1"] = b["t0"]
         line[-1]["t1"] = seg["end"] + 0.25
@@ -93,9 +93,11 @@ def chunks_for(timing, style):
 class Captions:
     def __init__(self, style, width, height, timing, fonts_dir=None):
         self.style, self.W, self.H = style, width, height
-        self.k = width / 1920.0
+        portrait = height > width                    # vertical: bigger type, above the TikTok / Reels / Shorts buttons
+        self.k = width / 1080.0 * 1.28 if portrait else width / 1920.0
+        self.base = 0.735 if portrait else 0.897
         self.res = Res(width / 3840.0, None, fonts_dir)
-        self.chunks = chunks_for(timing, style)
+        self.chunks = chunks_for(timing, style, portrait)
         self.surface = skia.Surface.MakeRaster(skia.ImageInfo.Make(width, height, skia.ColorType.kRGBA_8888_ColorType, skia.AlphaType.kPremul_AlphaType))
 
     def active(self, t):
@@ -119,7 +121,7 @@ class Captions:
         return txt.upper() if upper else txt
 
     def _highlighter(self, cv, c, t):
-        k = self.k; size = 66 * k; y = self.H * 0.897; f = "cond"
+        k = self.k; size = 66 * k; y = self.H * self.base; f = "cond"
         words = [w.upper() for w, _ in c["words"]]
         gap = size * 0.28
         widths = [text_width(self.res, w, size, f, 0.03) for w in words]

@@ -1,0 +1,141 @@
+{
+ "title": "L'objet du destin : la serviette",
+ "takes": [
+  {
+   "take": "T01_accroche",
+   "lines": [
+    {
+     "id": 1,
+     "text": "Cette serviette en papier s'est vendue près d'un million de dollars.",
+     "spoken": "Cette serviette en papier s'est vendue près d'un million de dollars.",
+     "hero": "M1 : la serviette, et le prix qui monte",
+     "typed": ""
+    },
+    {
+     "id": 2,
+     "text": "Dessus, il n'y a que quelques lignes, au stylo bleu.",
+     "spoken": "Dessus, il n'y a que quelques lignes, au stylo bleu.",
+     "hero": "la serviette de près, le stylo court",
+     "typed": ""
+    },
+    {
+     "id": 3,
+     "text": "Elle a changé l'histoire du football.",
+     "spoken": "Elle a changé l'histoire du football.",
+     "hero": "le titre de la série sur la serviette",
+     "typed": "",
+     "gap_after": 0.9
+    }
+   ]
+  },
+  {
+   "take": "T02_enfant",
+   "lines": [
+    {
+     "id": 4,
+     "text": "Rosario, en Argentine. Un garçon joue mieux que tous les autres.",
+     "spoken": "Rosario, en Argentine. Un garçon joue mieux que tous les autres.",
+     "hero": "M2 : le terrain, ROSARIO",
+     "typed": ""
+    },
+    {
+     "id": 5,
+     "text": "Mais son corps a presque cessé de grandir.",
+     "spoken": "Mais son corps a presque cessé de grandir.",
+     "hero": "M3 : la toise qui s'arrête",
+     "typed": ""
+    },
+    {
+     "id": 6,
+     "text": "Il lui manque une hormone. Alors chaque soir, il se pique lui-même, dans les jambes.",
+     "spoken": "Il lui manque une hormone. Alors chaque soir, il se pique lui-même, dans les jambes.",
+     "hero": "M3 puis M4 : la table de nuit",
+     "typed": ""
+    },
+    {
+     "id": 7,
+     "text": "Le traitement coûte une fortune. En Argentine, aucun club ne veut tout payer.",
+     "spoken": "Le traitement coûte une fortune. En Argentine, aucun club ne veut tout payer.",
+     "hero": "M4 : tampon TROP CHER",
+     "typed": "",
+     "gap_after": 0.9
+    }
+   ]
+  },
+  {
+   "take": "T03_attente",
+   "lines": [
+    {
+     "id": 8,
+     "text": "Septembre 2000. Il a treize ans, et il traverse l'océan pour un essai à Barcelone.",
+     "spoken": "Septembre deux mille. Il a treize ans, et il traverse l'océan pour un essai à Barcelone.",
+     "hero": "M5 : l'avion, 13 ANS",
+     "typed": ""
+    },
+    {
+     "id": 9,
+     "text": "Sur le terrain, c'est une évidence. Dans les bureaux, on hésite.",
+     "spoken": "Sur le terrain, c'est une évidence. Dans les bureaux, on hésite.",
+     "hero": "M2 de près, puis M6 : les bureaux",
+     "typed": ""
+    },
+    {
+     "id": 10,
+     "text": "Les semaines passent. Toujours pas de contrat.",
+     "spoken": "Les semaines passent. Toujours pas de contrat.",
+     "hero": "M6 : tampon EN ATTENTE",
+     "typed": ""
+    },
+    {
+     "id": 11,
+     "text": "Le 14 décembre, dans un club de tennis, un dirigeant prend ce qu'il a sous la main : une serviette.",
+     "spoken": "Le quatorze décembre, dans un club de tennis, un dirigeant prend ce qu'il a sous la main : une serviette.",
+     "hero": "M7 : 14 DÉCEMBRE 2000",
+     "typed": ""
+    },
+    {
+     "id": 12,
+     "text": "Il écrit qu'il engage le garçon, sous sa responsabilité, malgré les avis contraires.",
+     "spoken": "Il écrit qu'il engage le garçon, sous sa responsabilité, malgré les avis contraires.",
+     "hero": "la serviette s'écrit, le nom reste caché",
+     "typed": ""
+    },
+    {
+     "id": 13,
+     "text": "Trois hommes signent. Et le club paiera le traitement.",
+     "spoken": "Trois hommes signent. Et le club paiera le traitement.",
+     "hero": "trois paraphes",
+     "typed": "",
+     "gap_after": 1.0
+    }
+   ]
+  },
+  {
+   "take": "T04_revelation",
+   "lines": [
+    {
+     "id": 14,
+     "text": "La suite ? 672 buts pour Barcelone.",
+     "spoken": "La suite ? Six cent soixante-douze buts pour Barcelone.",
+     "hero": "M8 : le stade, compteur 672",
+     "typed": ""
+    },
+    {
+     "id": 15,
+     "text": "Le garçon trop petit s'appelait Lionel Messi.",
+     "spoken": "Le garçon trop petit s'appelait Lionel Messi.",
+     "hero": "M8 : LIONEL MESSI",
+     "typed": "",
+     "gap_after": 1.5
+    },
+    {
+     "id": 16,
+     "text": "Et vous, quel champion mérite le prochain épisode ?",
+     "spoken": "Et vous, quel champion mérite le prochain épisode ?",
+     "hero": "recul sur les douze panneaux",
+     "typed": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "grade": "natural",
+ "photos": [
+  {
+   "id": "M1",
+   "what": "La serviette sous la lumière",
+   "kind": "color",
+   "file": "attente_1.png",
+   "credit": "Maquette créée avec une IA (Nano Banana)",
+   "license": "Image du projet",
+   "license_ok": true
+  },
+  {
+   "id": "M2",
+   "what": "Le terrain de Rosario",
+   "kind": "color",
+   "file": "attente_2.png",
+   "credit": "Maquette créée avec une IA (Nano Banana)",
+   "license": "Image du projet",
+   "license_ok": true
+  },
+  {
+   "id": "M3",
+   "what": "La toise sur la porte",
+   "kind": "color",
+   "file": "attente_3.png",
+   "credit": "Maquette créée avec une IA (Nano Banana)",
+   "license": "Image du projet",
+   "license_ok": true
+  },
+  {
+   "id": "M4",
+   "what": "La table de nuit",
+   "kind": "color",
+   "file": "attente_4.png",
+   "credit": "Maquette créée avec une IA (Nano Banana)",
+   "license": "Image du projet",
+   "license_ok": true
+  },
+  {
+   "id": "M5",
+   "what": "La traversée de l'océan",
+   "kind": "color",
+   "file": "attente_5.png",
+   "credit": "Maquette créée avec une IA (Nano Banana)",
+   "license": "Image du projet",
+   "license_ok": true
+  },
+  {
+   "id": "M6",
+   "what": "Les bureaux",
+   "kind": "color",
+   "file": "attente_6.png",
+   "credit": "Maquette créée avec une IA (Nano Banana)",
+   "license": "Image du projet",
+   "license_ok": true
+  },
+  {
+   "id": "M7",
+   "what": "La signature au café",
+   "kind": "color",
+   "file": "attente_7.png",
+   "credit": "Maquette créée avec une IA (Nano Banana)",
+   "license": "Image du projet",
+   "license_ok": true
+  },
+  {
+   "id": "M8",
+   "what": "Le stade de papier",
+   "kind": "color",
+   "file": "attente_8.png",
+   "credit": "Maquette créée avec une IA (Nano Banana)",
+   "license": "Image du projet",
+   "license_ok": true
+  }
+ ]
+}

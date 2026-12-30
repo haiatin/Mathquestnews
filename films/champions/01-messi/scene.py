@@ -1,0 +1,261 @@
+"""L'OBJET DU DESTIN, épisode 1 : la serviette en papier. Vertical 1080x1920, 60 à 70 s.
+
+Douze panneaux 9:16 posés en grille (3 colonnes, 4 rangées) ; la caméra passe de l'un à l'autre en serpent,
+puis recule à la fin pour montrer tout le chemin. M1 à M8 sont les maquettes ; la serviette est dessinée ici.
+Tous les temps viennent de la voix : L(i) = début de la ligne i, W(i, "mot") = le mot prononcé.
+"""
+import math
+import random
+
+import skia
+
+from engine import (BigText, Counter, Film, Item, SAMPLING, Stamp, clamp, draw_label, draw_text, ease_out_cubic, paint,
+                    partial_path, ramp)
+
+PW, PH, GAP = 4000, 7111, 620                # un panneau remplit l'écran à zoom 0.96
+CREAM, GOLD, INK = (248, 242, 228), (255, 196, 72), (30, 62, 158)
+LOOK = dict(board="charcoal.png", bg=(12, 10, 9), grade=(1.015, 1.0, 0.975), grain=0.016, glow=0.20, vignette=0.42, curve=0.18)
+
+
+def cell(col, row):
+    return (col - 1) * (PW + GAP), (row - 1.5) * (PH + GAP)
+
+
+class Panel(Item):
+    """Une maquette plein écran, avec un bord de carton."""
+    z = 5
+
+    def __init__(self, key, at, crop=None):
+        super().__init__(-1, sfx=False)
+        self.key, (self.x, self.y), self.crop = key, at, crop
+
+    def bounds(self, res):
+        return skia.Rect.MakeXYWH(self.x - PW / 2 - 80, self.y - PH / 2 - 80, PW + 160, PH + 160)
+
+    def draw(self, c, res, t):
+        r = skia.Rect.MakeXYWH(self.x - PW / 2, self.y - PH / 2, PW, PH)
+        c.drawRect(r.makeOutset(46, 46), paint((0, 0, 0), 0.6, blur=60))
+        c.drawRect(r.makeOutset(34, 34), paint((214, 196, 164)))
+        im = res.image(self.key, px=int(PH * res.scale * 1.2 * (1 / (self.crop[2] - self.crop[0]) if self.crop else 1)))
+        w, h = im.width(), im.height()
+        k = max(PW / w, PH / h)                                   # remplir sans déformer
+        sw, sh = PW / k, PH / k
+        src = skia.Rect.MakeXYWH((w - sw) / 2, (h - sh) / 2, sw, sh)
+        if self.crop:
+            a = self.crop
+            src = skia.Rect.MakeLTRB(src.left() + sw * a[0], src.top() + sh * a[1], src.left() + sw * a[2], src.top() + sh * a[3])
+        c.drawImageRect(im, src, r, SAMPLING, skia.Paint(AntiAlias=True))
+        # un voile en haut : les titres restent lisibles sur n'importe quelle image
+        g = skia.GradientShader.MakeLinear([skia.Point(0, r.top()), skia.Point(0, r.top() + PH * 0.36)],
+                                           [skia.Color(8, 7, 10, 170), skia.Color(8, 7, 10, 0)])
+        p = skia.Paint()
+        p.setShader(g)
+        c.drawRect(r, p)
+
+
+class Napkin(Item):
+    """La serviette, vue de près. lines = [(texte ou None pour un gribouillis, y, taille, début, durée)]."""
+    z = 5
+
+    def __init__(self, at, lines, signs=(), seed=3):
+        super().__init__(-1, sfx=False)
+        (self.x, self.y), self.lines, self.signs, self.seed = at, lines, signs, seed
+
+    def bounds(self, res):
+        return skia.Rect.MakeXYWH(self.x - PW / 2 - 80, self.y - PH / 2 - 80, PW + 160, PH + 160)
+
+    def scribble(self, x, y, w, rnd):
+        p = skia.Path()
+        p.moveTo(x, y)
+        while x < w:
+            n = rnd.randint(3, 8)                                 # un « mot »
+            for _ in range(n):
+                d, h = rnd.uniform(46, 80), rnd.choice((70, 80, 95, 95, 190))
+                p.cubicTo(x + d * 0.2, y - h, x + d * 0.75, y - h * 1.05, x + d * 0.62, y - h * 0.2)
+                p.cubicTo(x + d * 0.55, y + 14, x + d * 0.9, y + 10, x + d, y - 8)
+                x += d
+            x += rnd.uniform(90, 130)
+            p.moveTo(x, y + rnd.uniform(-10, 10))
+        return p
+
+    def draw(self, c, res, t):
+        r = skia.Rect.MakeXYWH(self.x - PW / 2, self.y - PH / 2, PW, PH)
+        c.drawRect(r.makeOutset(34, 34), paint((214, 196, 164)))
+        c.save()
+        c.clipRect(r)
+        g = skia.GradientShader.MakeRadial(skia.Point(self.x - 300, self.y - 700), 5200,
+                                           [skia.Color(104, 66, 40), skia.Color(58, 34, 22), skia.Color(20, 12, 9)], [0, 0.55, 1])
+        p = skia.Paint()
+        p.setShader(g)
+        c.drawRect(r, p)
+        rnd = random.Random(11)
+        for i in range(46):                                       # veines du bois
+            yy = r.top() + i * PH / 45 + rnd.uniform(-40, 40)
+            w = skia.Path()
+            w.moveTo(r.left(), yy)
+            w.cubicTo(self.x - 900, yy + rnd.uniform(-70, 70), self.x + 900, yy + rnd.uniform(-70, 70), r.right(), yy + rnd.uniform(-30, 30))
+            c.drawPath(w, paint((14, 8, 5), rnd.uniform(0.10, 0.34), stroke=rnd.uniform(5, 16)))
+        c.translate(self.x, self.y - 420)
+        c.rotate(-2.4)
+        S = 3560
+        q = skia.Rect.MakeXYWH(-S / 2, -S / 2, S, S)
+        c.drawRect(q.makeOffset(50, 90), paint((0, 0, 0), 0.62, blur=90))
+        c.drawRect(q, paint((246, 243, 236)))
+        for m, a in ((120, 0.20), (230, 0.14)):                   # gaufrage du bord
+            c.drawRect(q.makeInset(m, m), paint((150, 146, 138), a, stroke=9))
+        for i in range(0, 40):
+            for a in range(4):
+                u = -S / 2 + 175 + i * (S - 350) / 39
+                x, y = ((u, -S / 2 + 175), (u, S / 2 - 175), (-S / 2 + 175, u), (S / 2 - 175, u))[a]
+                c.drawCircle(x, y, 15, paint((156, 152, 144), 0.34))
+        for x0, y0, x1, y1 in ((0, -S / 2, 0, S / 2), (-S / 2, 0, S / 2, 0)):   # plis
+            c.drawLine(x0, y0, x1, y1, paint((120, 116, 108), 0.26, stroke=22, blur=12))
+            c.drawLine(x0 + 9, y0 + 9, x1 + 9, y1 + 9, paint((255, 255, 255), 0.8, stroke=9))
+        rnd = random.Random(self.seed)
+        for txt, y, size, t0, dur in self.lines:
+            u = ramp(t, t0, dur)
+            if txt is None:
+                path = self.scribble(-1330, y, size, rnd)
+                if u > 0:
+                    c.save()                                      # le stylo avance de gauche à droite
+                    c.clipRect(skia.Rect.MakeLTRB(-1700, y - 400, -1400 + (size + 1500) * u, y + 300))
+                    c.drawPath(path, paint(INK, 0.92, stroke=19))
+                    c.restore()
+            elif u > 0:
+                room = 1680 if txt.endswith("joueur") else 2720           # le texte reste sur la serviette
+                size = min(size, size * room / res.font("hand", size).measureText(txt))
+                draw_text(c, res, txt, -1360, y, size, "hand", INK, 0.95, 0.0, "left", reveal=len(txt) * u + 0.999)
+                if txt.endswith("joueur"):                        # le nom reste caché jusqu'à la fin
+                    x = -1360 + res.font("hand", size).measureText(txt) + 100
+                    c.drawRect(skia.Rect.MakeXYWH(x, y - size * 0.62, 960 * ramp(t, t0 + dur, 0.25), size * 0.74), paint((22, 20, 24), 0.96))
+        for k, (x, y, t0) in enumerate(self.signs):               # trois paraphes abstraits, pas les vraies signatures
+            u = ease_out_cubic(ramp(t, t0, 0.45))
+            if u > 0:
+                s = skia.Path()
+                s.moveTo(x - 330, y + 30)
+                rs = random.Random(70 + k)
+                for j in range(5):
+                    xx = x - 330 + (j + 1) * 125
+                    s.cubicTo(xx - 160, y - rs.uniform(160, 330), xx + 60, y - rs.uniform(120, 300), xx - 40, y + rs.uniform(0, 60))
+                s.quadTo(x + 100, y + 150, x + 420, y - 30)
+                c.drawPath(partial_path(s, u), paint(INK, 0.95, stroke=20))
+        c.restore()
+        draw_text(c, res, "RECONSTITUTION", self.x - PW / 2 + 260, self.y + 1640, 120, "cond", (236, 224, 200), 0.62, 0.10, "left")
+
+
+class Title(BigText):
+    """Titre plein cadre, sans usure, avec une ombre douce pour rester lisible sur une image."""
+
+    def __init__(self, text, x, y, size, t_in, t_out=None, **kw):
+        kw.setdefault("rgb", CREAM)
+        super().__init__(text, x, y, size, t_in, t_out, grunge=False, **kw)
+
+    def draw(self, c, res, t):
+        a = ramp(t, self.t_in, 0.35) * self.fade(t)
+        if a > 0 and self.bar is None:
+            f = res.font("cond", self.size)
+            w = f.measureText(self.text) * 1.08
+            c.drawString(self.text, self.x - w / 2, self.y + 16, f, paint((0, 0, 0), 0.75 * a, blur=60))
+        super().draw(c, res, t)
+
+
+class CounterFR(Counter):
+    def draw(self, c, res, t):
+        a = ramp(t, self.t_in, 0.2) * self.fade(t)
+        if a <= 0:
+            return
+        v = int(round(self.value * ease_out_cubic(ramp(t, self.t_in, self.dur))))
+        txt = f"{self.prefix}{v:,}{self.suffix}".replace(",", " ")
+        f = res.font("cond", self.size)
+        w = f.measureText(txt) * 1.06
+        c.drawString(txt, self.x - w / 2, self.y + 20, f, paint((0, 0, 0), 0.8 * a, blur=70))
+        draw_text(c, res, txt, self.x, self.y, self.size, "cond", self.rgb, a, 0.02, "center")
+        if self.caption:
+            ca = ramp(t, self.t_in + self.dur * 0.5, 0.3) * self.fade(t)
+            draw_text(c, res, self.caption, self.x, self.y + self.size * 0.36, 270, "cond", CREAM, 0.95 * ca, 0.08, "center")
+
+
+def build_film(doc):
+    L, E, W = doc.L, doc.E, doc.W
+    film = Film(doc.duration, fps=30, look=LOOK)
+    film.fade_in, film.fade_out = 0.0, 0.5                        # la première image est déjà l'accroche
+    add, cue = film.add, film.cue
+
+    grid = [cell(0, 0), cell(1, 0), cell(2, 0), cell(2, 1), cell(1, 1), cell(0, 1),
+            cell(0, 2), cell(1, 2), cell(2, 2), cell(2, 3), cell(1, 3), cell(0, 3)]
+    expo, nap1, rosario, porte, soin, ocean, terrain, bureaux, table, nap2, stade, fin = grid
+    for key, at, crop in (("M1", expo, None), ("M2", rosario, None), ("M3", porte, None), ("M4", soin, None), ("M5", ocean, None),
+                          ("M2", terrain, (0.2, 0.28, 0.8, 0.88)), ("M6", bureaux, None), ("M7", table, None), ("M8", stade, None)):
+        add(Panel(key, at, crop))
+
+    def top(at, dy=0):                                            # zone de titre : le quart haut, sous les boutons
+        return at[0], at[1] - 2050 + dy
+
+    def pose(at, t0, t1, z0=0.985, z1=1.06, dx=0, dy=0, r0=0.0, r1=0.0):
+        """La caméra est posée sur un panneau de t0 à t1, en avançant doucement."""
+        film.cam(t0, at[0], at[1], z0, r0)
+        film.cam(t1, at[0] + dx, at[1] + dy, z1, r1)
+
+    GO = 0.50                                                     # durée d'un passage d'un panneau à l'autre
+
+    # ============================================================ 1. L'accroche (1-3)
+    add(CounterFR(*top(expo, 120), 980, 965000, W(1, "million") - 0.75, dur=0.95, suffix=" $", caption="VENDUE AUX ENCHÈRES EN 2024", rgb=GOLD))
+    cue("impact", W(1, "million") + 0.15, 0.7)
+    pose(expo, 0.0, L(2) - 0.12, 1.0, 1.13, dy=-60)
+
+    t = L(2) + 0.25
+    add(Napkin(nap1, [(None, -930 + i * 430, 1280 - (i == 4) * 900, t + i * 0.42, 0.55) for i in range(5)]))
+    cue("pencil", t, 0.7)
+    pose(nap1, L(2) - 0.12 + GO, L(4) - GO, 0.985, 1.05, dy=-120, r1=0.5)
+    add(Title("L'OBJET DU DESTIN", *top(nap1, -420), 490, W(3, "changé") - 0.1, rgb=(20, 17, 15), bar=GOLD, bar_h=0.98))
+    cue("impact", W(3, "changé") - 0.05, 0.6)
+
+    # ============================================================ 2. L'enfant (4-7)
+    add(Title("ROSARIO", *top(rosario), 860, L(4) + 0.05))
+    add(Title("ARGENTINE", *top(rosario, 380), 330, L(4) + 0.35, rgb=GOLD, track=0.16))
+    pose(rosario, L(4), L(5) - 0.15, 0.985, 1.09, dy=140, r1=-0.4)
+
+    pose(porte, L(5) - 0.15 + GO, W(6, "chaque") - 0.35, 0.985, 1.08, dy=120)
+    add(Title("HORMONE DE CROISSANCE", *top(porte, 60), 340, W(6, "hormone") - 0.1, rgb=(20, 17, 15), bar=GOLD, bar_h=0.98))
+
+    pose(soin, W(6, "chaque") - 0.35 + GO, L(8) - GO - 0.05, 0.985, 1.10, dy=80, r1=0.4)
+    add(Stamp("TROP CHER", *top(soin, 350), size=640, rot=-7, t_in=W(7, "fortune") - 0.05, rgb=(240, 66, 50)))
+
+    # ============================================================ 3. L'attente (8-10)
+    add(Title("SEPTEMBRE 2000", *top(ocean, -220), 440, L(8) + 0.1, rgb=GOLD))
+    add(Title("13 ANS", *top(ocean, 560), 1000, W(8, "treize") - 0.1, hit=0.6))
+    pose(ocean, L(8) - 0.05, L(9) - 0.2, 0.985, 1.07, dx=60, dy=-120, r1=-0.5)
+
+    pose(terrain, L(9) - 0.2 + 0.42, W(9, "bureaux") - 0.55, 0.99, 1.05)
+    pose(bureaux, W(9, "bureaux") - 0.10, L(11) - 0.25, 0.985, 1.12, dy=-60, r1=0.4)
+    add(Stamp("EN ATTENTE", *top(bureaux, 300), size=600, rot=-6, t_in=W(10, "Toujours") - 0.05, rgb=(240, 66, 50)))
+
+    # ============================================================ 4. La serviette (11-13)
+    add(Title("14 DÉCEMBRE", *top(table), 700, L(11) + 0.15))
+    add(Title("2000", *top(table, 560), 560, L(11) + 0.45, rgb=GOLD))
+    pose(table, L(11) - 0.25 + GO, L(12) - 0.2, 0.985, 1.10, dy=160)
+
+    add(Napkin(nap2, [("Barcelone, 14 décembre 2000", -1060, 300, L(12) + 0.1, 0.8),
+                      ("il engage le joueur", -560, 300, W(12, "engage") - 0.05, 0.6),
+                      ("sous sa responsabilité", -100, 330, W(12, "sous") - 0.05, 0.9),
+                      ("malgré les avis contraires", 370, 330, W(12, "malgré") - 0.05, 1.0)],
+               signs=[(-950 + i * 950, 1130, W(13, "Trois") + i * 0.32) for i in range(3)]))
+    for w in ("engage", "sous", "malgré"):
+        cue("pencil", W(12, w), 0.6)
+    cue("pencil", W(13, "Trois"), 0.8)
+    pose(nap2, L(12) - 0.2 + GO, L(14) - 0.25, 0.985, 1.06, dy=60, r1=-0.5)
+
+    # ============================================================ 5. La révélation (14-16)
+    pose(stade, L(14) - 0.25 + GO, L(16) - 0.1, 0.985, 1.12, dy=-120)
+    add(CounterFR(*top(stade, 60), 1300, 672, W(14, "cent") - 0.35, dur=1.3, caption="BUTS POUR BARCELONE", rgb=GOLD, t_out=W(15, "s'appelait") - 0.35))
+    add(Title("LIONEL", *top(stade, -240), 900, W(15, "Lionel") - 0.08))
+    add(Title("MESSI", *top(stade, 760), 1320, W(15, "Messi") - 0.12, rgb=GOLD, hit=0.9))
+
+    end = doc.duration
+    film.cam(L(16) + 0.95, 0, 0, 0.215, 0.0)
+    film.cam(end, 0, -200, 0.200, 0.5)
+    fx, fy = fin
+    add(Title("L'OBJET", fx, fy - 700, 1150, 0.0, sfx=False))
+    add(Title("DU DESTIN", fx, fy + 420, 930, 0.0, rgb=GOLD, sfx=False))
+    add(Title("ÉPISODE 1", fx, fy + 1150, 420, 0.0, sfx=False))
+    return film

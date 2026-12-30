@@ -207,13 +207,14 @@ class Res:
         mp = self.prep / "photos" / "meta.json" if self.prep else None
         self.meta = json.loads(mp.read_text()) if mp and mp.exists() else {}
 
-    def image(self, key, max_side=None):
+    def image(self, key, max_side=None, px=None):
+        """px = exact longest side to keep, for an image that fills the whole frame (vertical films)."""
         if key not in self.imgs:
             path = self.prep / key if "." in key else self.prep / "photos" / f"{key}.jpg"
             if not path.exists():
                 raise SystemExit(f"image {key!r} not found at {path}: run prep_assets.py")
             im = Image.open(path).convert("RGBA")
-            lim = int(min(max_side or 3200, 2200) * max(self.scale, 0.35))
+            lim = int(px or min(max_side or 3200, 2200) * max(self.scale, 0.35))
             if max(im.size) > lim:
                 im.thumbnail((lim, lim), Image.LANCZOS)
             arr = np.ascontiguousarray(np.asarray(im))

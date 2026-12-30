@@ -25,3 +25,13 @@ Univers visuel : des maquettes miniatures en papier et en bois, avec des figurin
 - Traitement, clubs argentins, essai de septembre 2000, accord du Barça : Irish Times (« Messi's tall tale »).
 - Piqûres du soir : entretien repris par Sportskeeda.
 - 672 buts en 778 matchs : FC Barcelone.
+
+## Monter l'épisode quand la voix et les images arrivent
+
+Depuis la racine, avec `S=.claude/skills/cinematic-film/scripts` et `P=films/champions/01-messi` :
+
+1. Voix découpée en quatre prises dans `$P/audio/takes/` (noms dans `preparer.py`), images dans `$P/assets/photos/image_1` à `image_8`.
+2. `python $P/preparer.py && python $S/prep_assets.py --project $P`
+3. `python $S/split_takes.py --project $P && python $S/build_narration.py --project $P --tail 3 && python $S/align_pauses.py --project $P`
+4. `python $S/render.py --project $P --cues && python $S/build_sfx.py --project $P`, puis la musique et `mix_soundtrack.py`
+5. `python $S/render.py --project $P --size 1080x1920 --out out/final.mp4`, puis `burn_captions.py`
