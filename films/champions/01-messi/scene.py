@@ -140,7 +140,7 @@ class Napkin(Item):
                 s.quadTo(x + 100, y + 150, x + 420, y - 30)
                 c.drawPath(partial_path(s, u), paint(INK, 0.95, stroke=20))
         c.restore()
-        draw_text(c, res, "RECONSTITUTION", self.x - PW / 2 + 260, self.y + 1640, 120, "cond", (236, 224, 200), 0.62, 0.10, "left")
+        draw_text(c, res, "RECONSTITUTION", self.x - PW / 2 + 260, self.y + 2080, 120, "cond", (236, 224, 200), 0.62, 0.10, "left")
 
 
 class Title(BigText):
