@@ -27,6 +27,9 @@ def cadre(at):
     return skia.Rect.MakeXYWH(at[0] - PW / 2, at[1] - PH / 2, PW, PH)
 
 
+CREDITS_A_L_IMAGE = False      # les auteurs et les licences sont dans la description (publication.md)
+
+
 class Case(Item):
     """Base d'un panneau : bord de carton, contenu coupé au cadre."""
     z = 5
@@ -63,7 +66,7 @@ class Image(Case):
         g = skia.GradientShader.MakeLinear([skia.Point(0, r.top()), skia.Point(0, r.top() + PH * 0.42)], [skia.Color(8, 7, 10, self.voile), skia.Color(8, 7, 10, 0)])
         p = skia.Paint(); p.setShader(g)
         c.drawRect(r, p)
-        if self.credit:
+        if self.credit and CREDITS_A_L_IMAGE:
             draw_text(c, res, self.credit, r.left() + 334, r.top() + 245, 70, "cond", (0, 0, 0), 0.7, 0.05, "left")
             draw_text(c, res, self.credit, r.left() + 330, r.top() + 240, 70, "cond", (240, 234, 222), 0.92, 0.05, "left")
 
@@ -251,6 +254,8 @@ class Tirage(Print):
         c.drawImageRect(res.image(self.key, px=1500), skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), SAMPLING, ip)
         base = h / 2 + foot * 0.70
         draw_text(c, res, self.annee, -w / 2, base, self.fs * 1.5, "cond", (24, 22, 20), a, 0.02, "left")
+        if not CREDITS_A_L_IMAGE:
+            c.restore(); return
         x = -w / 2 + res.font("cond", self.fs * 1.5).measureText(self.annee) + self.fs * 0.8
         fs = min(self.fs * .8, self.fs * .8 * (w / 2 - x) / max(1, res.font("cond", self.fs * .8).measureText(self.credit) * 1.06))
         draw_text(c, res, self.credit, x, base, fs, "cond", (70, 66, 60), a, 0.03, "left")

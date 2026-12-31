@@ -17,7 +17,7 @@ Film long (6 min 43 s, 1920x1080) et trois vidéos verticales : le trajet de Lio
 | `decor.py`, `scene.py` | le décor et la mise en scène |
 | `verifier_titres.py`, `verifier_cadres.py` | aucun texte coupé, aucun bord de panneau visible |
 | `musique/niveaux.py` | assemble la musique et règle son volume |
-| `creer_credits.py` | `credits.md` et `publication.md` |
+| `creer_credits.py` | `credits.md`, `publication.md` et les textes à copier dans `descriptions/` (les crédits ne sont pas dans l'image) |
 
 Ordre : voix, `preparer.py`, `split_takes`, `build_narration --lead 0.3 --tail 4.5`, `align_pauses`, `make_map`, `prep_assets`, `monter_ouverture.py`, `preparer_videos.py`, vérifications,
 `son.sh`, `rendre.sh`, `burn_captions` (scripts du skill `cinematic-film`).

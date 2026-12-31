@@ -356,7 +356,7 @@ def build_film(doc):
     haut = -3.5 * 2870 - PH / 2
     add(Etoile(-1000, haut - 3700, 640, tr + .5)); add(Etoile(1000, haut - 4200, 640, tr + .7, ph=1.6))
     add(Titre("LE DOIGT VERS LE CIEL", 0, haut - 750, 2300, tr + .9, rgb=GOLD, sfx=False))
-    add(Titre("MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA · PHOTOS RÉELLES CRÉDITÉES", 0, -haut + 1300, 860, tr + 1.2, sfx=False))
+    add(Titre("MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA · AUTEURS DES PHOTOS EN DESCRIPTION", 0, -haut + 1300, 860, tr + 1.2, sfx=False))
 
     plans.sort(key=lambda p: p[0]); film.plans = plans
     for i, (t, go, a, b) in enumerate(plans):

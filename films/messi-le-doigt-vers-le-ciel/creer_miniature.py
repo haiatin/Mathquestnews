@@ -1,4 +1,4 @@
-"""Trois miniatures à tester (1920x1080) : miniature.jpg, miniature_b.jpg (même vraie photo du geste) et miniature_c.jpg (la maquette)."""
+"""Trois miniatures à tester (1920x1080) : miniature.jpg, miniature_b.jpg (même vraie photo du geste) et miniature_c.jpg (la maquette). Crédits : descriptions/film.txt."""
 import pathlib
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 H = pathlib.Path(__file__).resolve().parent
@@ -16,7 +16,6 @@ def miniature(nom, photo, textes, zoom=None):
     for s, x, y, k, _ in L: o.text((x + 6, y + 8), s, 230, font=ImageFont.truetype(str(f), k), anchor="mm")
     im.paste((0, 0, 0), mask=ombre.filter(ImageFilter.GaussianBlur(14))); t = ImageDraw.Draw(im)
     for s, x, y, k, c in L: t.text((x, y), s, c, font=ImageFont.truetype(str(f), k), anchor="mm")
-    if "geste" in photo: t.text((1890, 1056), "PHOTO KIRILL VENEDIKTOV (SOCCER.RU) · CC BY-SA 3.0", (225, 220, 210), font=ImageFont.truetype(str(f), 26), anchor="rm")
     im.save(H / nom, quality=92)
 
 

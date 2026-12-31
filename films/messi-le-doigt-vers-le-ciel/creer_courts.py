@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; S = HERE.parents[1] / ".claude/skills/cinematic-film/scripts"; sys.path.insert(0, str(S))
 SR, FPS, W, H = 48000, 30, 1080, 1920
+CREDITS_A_L_IMAGE = False      # auteurs et licences : dans la description (publication.md)
 PLUS = {201: "Messi a perdu quatre finales avec l'Argentine. Et il a tout arrêté.", 202: "Toute l'histoire est dans le film complet, sur la chaîne."}
 TIM = {s["id"]: s for s in json.loads((HERE / "audio/timing.json").read_text())["segments"]}
 C = {   # titre, phrases, silence avant certaines phrases, plans (phrase, mot de départ, genre, nom, (cx, cy, hauteur) début -> fin, gros texte, son mot)
@@ -144,7 +145,7 @@ def image(n, planche=False, debut=None, plan=0):
         if choc: cv.drawRect(D, skia.Paint(Color4f=skia.Color4f(1, .97, .9, .32 * choc ** 2)))
         if p["gros"] and t >= p["gros"][1]:
             k = min(1, (t - p["gros"][1]) / .16); s = 1 + .35 * (1 - k) ** 2; gx, gy = W / 2, Y0 + (1010 if p["g"] == "c" else 610 if p["nom"] == "deux" else 1010 if p["nom"] == "larmes" else 235); cv.save(); cv.translate(gx, gy); cv.scale(s, s); L = p["gros"][0]; texte(cv, L, 0, 0, 250 if len(L) < 7 else 165, OR, k, W - 120); cv.restore()
-        if p["g"] == "p": f = skia.Font(police, 25); cv.drawString(f"PHOTO {R[p['nom']]['court']} · {R[p['nom']]['license']} · {R[p['nom']]['annee']}".upper(), 26, Y0 + 40, f, skia.Paint(Color4f=skia.Color4f(1, 1, 1, .85), AntiAlias=True))
+        if p["g"] == "p" and CREDITS_A_L_IMAGE: f = skia.Font(police, 25); cv.drawString(f"PHOTO {R[p['nom']]['court']} · {R[p['nom']]['license']} · {R[p['nom']]['annee']}".upper(), 26, Y0 + 40, f, skia.Paint(Color4f=skia.Color4f(1, 1, 1, .85), AntiAlias=True))
         cv.restore(); cv.drawRect(skia.Rect.MakeXYWH(0, Y0 + HF, W * t / fin, 9), skia.Paint(Color4f=skia.Color4f(*OR, 1))); cv.drawRect(skia.Rect.MakeXYWH(0, Y0 - 5, W, 5), skia.Paint(Color4f=skia.Color4f(*OR, 1)))
         k = 1 + .06 * max(0, 1 - t / .35); cv.save(); cv.translate(W / 2, 250); cv.scale(k, k); texte(cv, c["titre"][0], 0, -62, 108, BL, 1, W - 100); texte(cv, c["titre"][1], 0, 52, 112, OR, 1, W - 100); cv.restore(); a = surf.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3].astype(np.float32); s = cap.layer(t)
         if s is not None: a = a * (1 - s[..., 3:4] / 255.0) + s[..., :3]
@@ -154,9 +155,11 @@ def image(n, planche=False, debut=None, plan=0):
         T = [min(fin - .05, (p["t"] + p["fin"]) / 2 + .2) for p in P] + [0.02]; G = Image.new("RGB", (7 * 274, -(-len(T) // 7) * 486))
         for k, t in enumerate(sorted(T)): G.paste(Image.fromarray(dessine(t)).resize((270, 480)), (k % 7 * 274, k // 7 * 486))
         G.save(HERE / f"out/planche_{n}.jpg", quality=88); return print("planche", n, f"{fin:.1f} s")
-    if debut:                                        # ne refait qu'un plan : images brutes en PNG
-        pathlib.Path(debut).mkdir(parents=True, exist_ok=True); A, K = int(np.ceil(P[plan]["t"] * FPS)), int(np.ceil(P[plan]["fin"] * FPS))
-        for k in range(A, K): Image.fromarray(dessine(k / FPS)).save(f"{debut}/{k:04d}.png", compress_level=1)
+    if debut:                                        # ne refait qu'un plan, rangé sous le numéro de sa première image
+        A, K = int(np.ceil(P[plan]["t"] * FPS)), int(np.ceil(P[plan]["fin"] * FPS)); pathlib.Path(debut).mkdir(parents=True, exist_ok=True)
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "8", "-pix_fmt", "yuv420p", f"{debut}/{A:05d}.mp4"], stdin=subprocess.PIPE)
+        for k in range(A, K): ff.stdin.write(dessine(k / FPS).tobytes())
+        ff.stdin.close(); ff.wait()
         return print(A, K)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(HERE / f"courts/{n}/audio/mix.m4a"), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(HERE / f"out/court_{n}.mp4")], stdin=subprocess.PIPE)
     for k in range(F): ff.stdin.write(dessine(k / FPS).tobytes())
