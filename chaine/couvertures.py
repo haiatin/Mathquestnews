@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Couvertures TikTok en 1080x1920. Le profil ne montre que le centre (3:4, de y = 240 à y = 1680) : le visage et le titre y tiennent en entier.
-  couvertures.py messi          écrit films/<film>/couvertures/*.jpg et planche.jpg (ce que montre le profil)"""
+  couvertures.py messi djokovic écrit films/<film>/couvertures/*.jpg et planche.jpg (ce que montre le profil)"""
 import pathlib, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 R = pathlib.Path(__file__).resolve().parents[1]; POLICE = str(R / "films/messi-le-doigt-vers-le-ciel/fonts/cond.ttf"); W, H, HI = 1080, 1920, 1500      # HI : hauteur occupée par l'image, au-dessus du titre
@@ -9,7 +9,12 @@ FILMS = {"messi": ("messi-le-doigt-vers-le-ciel", {      # nom : (image, centre 
     "film": (("reelles/portrait.jpg", .5, .3, .7), "MESSI · FILM COMPLET", [("À QUI PARLE-T-IL", CREME), ("DANS LE CIEL ?", JAUNE)]),
     "vertical_1": (("tireur.jpg", .45, .5, 1), "MESSI · 1", [("À QUI PARLE-T-IL", CREME), ("AVANT LE PENALTY ?", JAUNE)]),
     "vertical_2": (("mamie.jpg", .5, .5, 1), "MESSI · 2", [("2 MOTS DE MAMIE", JAUNE), ("ONT TOUT CHANGÉ", CREME)]),
-    "vertical_3": (("reelles/larmes.jpg", .42, .5, 1), "MESSI · 3", [("4 FINALES PERDUES", JAUNE), ("IL ARRÊTE TOUT", CREME)], 230)})}
+    "vertical_3": (("reelles/larmes.jpg", .42, .5, 1), "MESSI · 3", [("4 FINALES PERDUES", JAUNE), ("IL ARRÊTE TOUT", CREME)], 230)}),
+    "djokovic": ("djokovic-le-mur", {
+    "film": (("reelles/or_paris.jpg", .57, .42, .95), "DJOKOVIC · FILM COMPLET", [("SON PARTENAIRE", CREME), ("ÉTAIT UN MUR", JAUNE)], 130),
+    "vertical_1": (("entree.jpg", .5, .6, .86), "DJOKOVIC · 1", [("IL JOUAIT LÀ OÙ", CREME), ("LES BOMBES TOMBAIENT", JAUNE)]),
+    "vertical_2": (("sac.jpg", .47, .52, .86), "DJOKOVIC · 2", [("LE SAC DE SES 6 ANS", JAUNE), ("A TOUT CHANGÉ", CREME)]),
+    "vertical_3": (("stade.jpg", .44, .56, .8), "DJOKOVIC · 3", [("ILS CRIENT « ROGER »", CREME), ("IL ENTEND « NOVAK »", JAUNE)])})}
 
 
 def couverture(src, cx, cy, part, etiquette, lignes, bas=0):

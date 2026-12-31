@@ -69,7 +69,7 @@ pose(A, "tele", L(40) - .4, L(41) - .1, -23, .4, .5); pose(A, "ovation", L(42) -
 # --- le dernier appel
 coup("telephone", .05, L(46) - .75, -22, 1.6); pose(A, "nuit", L(46) - .2, L(47) - .2, -25, .5, .5); pose(A, "ovation", L(47) - .3, W(47, "Au vestiaire"), -25, .4, 1.0, 1.0); coup("interrupteur", .79, L(48) - .45, -15); pose(A, "souffle_court", L(49) - .5, L(50) - .4, -27, .6, .6)
 pose(A, "public", L(50) - .4, W(50, "neuf") + .2, -24, .4, .5); pose(A, "oh", W(50, "neuf") - .1, L(51) - .1, -20, .1, 1.0); pose(A, "ovation", W(51, "Wimbledonne") - .2, W(51, "Ce titre"), -22, .3, 1.2, 1.0); pose(A, "public", L(52) - .3, W(52, "Roland") + .2, -24, .4, .4)
-pose(A, "ovation", W(52, "enfin") - .12, L(54) - .5, -13, .05, 2.0, 1.0); pose(X, "stylo", W(53, "il dessine") - .1, W(53, "il dessine") + 1.6, -27, .1, .4)
+pose(A, "ovation", W(52, "enfin") - .12, L(53) + .3, -14, .05, .6, 1.0); pose(A, "ovation", L(53) - .3, L(54) - .5, -18, .5, 2.0, 3.0); pose(X, "stylo", W(53, "il dessine") - .1, W(53, "il dessine") + 1.6, -27, .1, .4)
 # --- seul contre le stade
 pose(A, "public", L(54) - .4, L(55) + .4, -22, .7, .6); pose(A, "coeur", L(55) - .3, W(56, "la deuxième"), -17, .5, .05); pose(A, "surprise", W(56, "la première") + .1, W(56, "la deuxième") - .02, -17, .03, .1); pose(A, "surprise", W(56, "la deuxième") + .1, L(57) + .3, -13, .03, 1.0)
 for m in ("la première", "la deuxième"): raquette(W(56, m), -12)
@@ -78,7 +78,7 @@ pose(A, "aeroport", L(59) - .3, L(60) - .1, -22, .5, .6); coup("tampon", .23, W(
 pose(A, "public", L(62) - .5, L(63) - .3, -22, .6, .9, 2)
 # --- la terre de Paris
 pose(A, "nuit", L(64) - .4, L(65) - .3, -26, .5, .5); pose(A, "public", L(65) - .4, L(67) - .3, -23, .6, .3, 4); pose(A, "coeur", L(65) + .2, L(67) - .45, -17, 1.0, .05); pose(X, "montee", L(67) - 3.9, L(67) - .35, -21, .1, .05)
-pose(A, "ovation", L(67) - .35, L(68) + .2, -12, .04, 2.5, .9); coup("interrupteur", .79, L(68) - .3, -20); pose(A, "nuit", L(68) - .3, W(68, "Cette fois"), -25, .5, .6); pose(A, "ovation", W(68, "Cette fois") - .3, L(69) - .7, -22, .8, 1.2, 2.0)
+pose(A, "ovation", L(67) - .35, L(67) + 1.3, -12, .04, 1.1, .9); pose(A, "ovation", L(67) + .2, E(67) + .4, -20, 1.0, .5, 1.5); pose(A, "ovation", E(67) - .1, L(68) + .3, -14, .3, 1.0, 2.0); coup("interrupteur", .79, L(68) - .3, -20); pose(A, "nuit", L(68) - .3, W(68, "Cette fois"), -25, .5, .6); pose(A, "ovation", W(68, "Cette fois") - .3, L(69) - .7, -22, .8, 1.2, 2.0)
 # --- 2026
 pose(A, "nuit", L(69) - .6, L(70) - .2, -23, .5, .4); pose(A, "public", L(70) - .3, W(70, "Sinneur"), -23, .3, .3, 2); pose(A, "ovation", W(70, "Sinneur") - .1, L(71) - .2, -18, .15, 2.0, 1.0); pose(A, "oh", W(71, "perd") - .1, W(71, "À New") + .2, -21, .1, .8); pose(A, "oh", W(71, "premier") - .1, L(72) - .2, -23, .1, .8)
 pose(A, "ovation", W(72, "gagne") - .1, L(73) - .1, -18, .15, 1.5, 1.0); pose(A, "rallye", L(73) - .1, L(74) - .4, -23, .4, .8, 8); pose(A, "public", L(74) - .4, L(75) - .7, -25, .5, 1.2, 2)

@@ -1,0 +1,91 @@
+{
+ "title": "verticale 2",
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 201,
+     "text": "Ce sac appartient à un enfant de 6 ans. Et il va changer l'histoire du tennis.",
+     "spoken": "Ce sac appartient à un enfant de six ans. Et il va changer l'histoire du tennis.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.45
+    },
+    {
+     "id": 202,
+     "text": "Été 1993, une montagne, en Serbie. Une entraîneuse remarque un petit garçon, accroché au grillage.",
+     "spoken": "Été mille neuf cent quatre-vingt-treize, une montagne, en Serbie. Une entraîneuse remarque un petit garçon, accroché au grillage.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 203,
+     "text": "Elle l'invite. Le lendemain, il arrive avec un grand sac.",
+     "spoken": "Elle l'invite. Le lendemain, il arrive avec un grand sac.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 204,
+     "text": "Dedans : une raquette, une serviette, de l'eau, une banane, un t-shirt sec, un bandeau et une casquette.",
+     "spoken": "Dedans : une raquette, une serviette, de l'eau, une banane, un t-shirt sec, un bandeau et une casquette.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 205,
+     "text": "« Qui a préparé ton sac ? Ta mère ? » « Non. C'est moi qui joue au tennis, pas ma mère. »",
+     "spoken": "« Qui a préparé ton sac ? Ta mère ? » « Non. C'est moi qui joue au tennis, pas ma mère. »",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 206,
+     "text": "Elle va voir ses parents. « Vous avez un enfant en or. »",
+     "spoken": "Elle va voir ses parents. « Vous avez un enfant en or. »",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 207,
+     "text": "Elle s'appelle Jelena Genčić. Elle va l'entraîner pendant 6 ans. Même pendant la guerre.",
+     "spoken": "Elle s'appelle Yéléna Guèntchitch. Elle va l'entraîner pendant six ans. Même pendant la guerre.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 208,
+     "text": "En 2013, avant Roland-Garros, elle lui dit au téléphone : « Concentre-toi. Ce tournoi, tu dois le gagner. »",
+     "spoken": "En deux mille treize, avant Roland-Garros, elle lui dit au téléphone : « Concentre-toi. Ce tournoi, tu dois le gagner. »",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 209,
+     "text": "Deux semaines plus tard, il gagne son match à Paris. Au vestiaire, son équipe l'attend. Jelena est morte.",
+     "spoken": "Deux semaines plus tard, il gagne son match à Paris. Au vestiaire, son équipe l'attend. Yéléna est morte.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.9
+    },
+    {
+     "id": 210,
+     "text": "Cette année-là, il perd. Mais trois ans après, il gagne Roland-Garros. Et en 2024, sur ces mêmes courts, il gagne l'or olympique. À genoux, dans la terre.",
+     "spoken": "Cette année-là, il perd. Mais trois ans après, il gagne Roland-Garros. Et en deux mille vingt-quatre, sur ces mêmes courts, il gagne l'or olympique. À genoux, dans la terre.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.55
+    },
+    {
+     "id": 211,
+     "text": "Et vous, qui a cru en vous avant tout le monde ? Écrivez son prénom.",
+     "spoken": "Et vous, qui a cru en vous avant tout le monde ? Écrivez son prénom.",
+     "hero": "",
+     "typed": ""
+    }
+   ]
+  }
+ ]
+}

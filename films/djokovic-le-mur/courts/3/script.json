@@ -1,0 +1,101 @@
+{
+ "title": "verticale 3",
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 301,
+     "text": "Presque tout le stade veut qu'il perde. Et son adversaire a deux balles de match.",
+     "spoken": "Presque tout le stade veut qu'il perde. Et son adversaire a deux balles de match.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.45
+    },
+    {
+     "id": 302,
+     "text": "Wimbledon, juillet 2019. D'un côté du filet, Roger Federer, le chouchou du public. De l'autre, Novak Djokovic.",
+     "spoken": "Wimbledonne, juillet deux mille dix-neuf. D'un côté du filet, Rodgeur Fédéreur, le chouchou du public. De l'autre, Novak Djokovitch.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 303,
+     "text": "Le stade crie « Roger ! Roger ! »",
+     "spoken": "Le stade crie « Rodgeur ! Rodgeur ! »",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.45
+    },
+    {
+     "id": 304,
+     "text": "Alors il utilise un truc. « Quand ils crient Roger, moi, j'entends Novak. »",
+     "spoken": "Alors il utilise un truc. « Quand ils crient Rodgeur, moi, j'entends Novak. »",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 305,
+     "text": "Pour tenir comme ça, il faut avoir connu pire. Lui, à 11 ans, s'entraînait là où les bombes étaient tombées la veille.",
+     "spoken": "Pour tenir comme ça, il faut avoir connu pire. Lui, à onze ans, s'entraînait là où les bombes étaient tombées la veille.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 306,
+     "text": "Un jour, son père a posé un billet de 10 marks sur la table. « C'est tout ce qu'on a. »",
+     "spoken": "Un jour, son père a posé un billet de dix marks sur la table. « C'est tout ce qu'on a. »",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 307,
+     "text": "Et enfant, il fabriquait la coupe de Wimbledon, avec ce qu'il trouvait dans sa chambre.",
+     "spoken": "Et enfant, il fabriquait la coupe de Wimbledonne, avec ce qu'il trouvait dans sa chambre.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 308,
+     "text": "Première balle de match. Sauvée.",
+     "spoken": "Première balle de match. Sauvée.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.35
+    },
+    {
+     "id": 309,
+     "text": "Deuxième balle de match. Sauvée.",
+     "spoken": "Deuxième balle de match. Sauvée.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 310,
+     "text": "Après 4 heures et 57 minutes, il gagne. C'est la plus longue finale de l'histoire du tournoi.",
+     "spoken": "Après quatre heures et cinquante-sept minutes, il gagne. C'est la plus longue finale de l'histoire du tournoi.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 311,
+     "text": "Et la coupe, cette fois, c'est la vraie.",
+     "spoken": "Et la coupe, cette fois, c'est la vraie.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.45
+    },
+    {
+     "id": 312,
+     "text": "Alors, la prochaine fois qu'on crie contre vous, faites comme lui. Entendez votre prénom. Le film complet est sur la chaîne.",
+     "spoken": "Alors, la prochaine fois qu'on crie contre vous, faites comme lui. Entendez votre prénom. Le film complet est sur la chaîne.",
+     "hero": "",
+     "typed": ""
+    }
+   ]
+  }
+ ]
+}
