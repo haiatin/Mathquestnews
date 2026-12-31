@@ -86,7 +86,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("numeros", nargs="*", type=int)
     ap.add_argument("--essais", type=int, default=1)
-    ap.add_argument("--modele", default="gemini-3-pro-image")
+    ap.add_argument("--modele", default="gemini-nano-banana-3")
     ap.add_argument("--taille", default="2K")
     ap.add_argument("--modeles", action="store_true")
     ap.add_argument("--choisir", nargs=2, metavar=("N", "ESSAI"))
