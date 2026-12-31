@@ -46,6 +46,22 @@ COURTS = {1: ("À qui parle Messi avant le penalty ?", "Regardez bien ses yeux a
           2: ("Deux mots de sa grand-mère ont tout changé", "« Mets-le. » Tout part de là. Toute l'histoire est dans le film complet, sur la chaîne.", ["portrait", "egypte", "geste"], "#Messi #Football #Shorts"),
           3: ("4 finales perdues. Il a tout arrêté.", "Puis il est revenu. Toute l'histoire est dans le film complet, sur la chaîne.", ["larmes", "finale14", "retour"], "#Messi #CoupeDuMonde #Shorts")}
 D = H / "descriptions"; D.mkdir(exist_ok=True); (D / "film.txt").write_text(FILM)
+# TikTok peut limiter la description à 2200 caractères : même crédits, regroupés par auteur, avec le nom exact du fichier d'origine
+G, vus = {}, set()
+for r in R:
+    if r["source"] in vus: continue
+    vus.add(r["source"]); G.setdefault((r["court"], r["license"]), []).append(r["titre"].rsplit(".", 1)[0])
+G[("Marc Cluet", "CC BY 3.0")] = ["FC Barcelona - Chelsea FC - Messi misses a penalty (vidéo)"]
+TT = f"""Messi lève les yeux au ciel. À qui parle-t-il ? Tout commence avec sa grand-mère Celia. ⚽
+
+#Messi #Argentine #Football
+
+Images, voix et musique créées avec une IA.
+PHOTOS recadrées, sur commons.wikimedia.org (nom du fichier) :
+{chr(10).join(f"{x}, {y} : {' / '.join(f)}" for (x, y), f in G.items())}
+Licences : creativecommons.org/licenses/by/2.0, /by/3.0, /by/3.0/br, /by-sa/2.0, /by-sa/2.5/es, /by-sa/3.0, /by-sa/4.0
+"""
+(D / "film_tiktok.txt").write_text(TT); print("description TikTok :", len(TT.encode("utf-16-le")) // 2, "caractères")
 for n, (titre, texte, ids, tags) in COURTS.items(): (D / f"vertical_{n}.txt").write_text(f"{texte}\n\n{IA}\n\n{credits_photos(ids)}\n\n{tags}\n")
 (H / "publication.md").write_text(f"""# Publication
 
@@ -59,7 +75,7 @@ Les crédits des photos ne sont pas dans l'image : ils doivent donc être **en e
 
 **Miniatures à tester** : `miniature_b.jpg` (« À qui parle-t-il ? », pose la question), `miniature.jpg` (« Ce geste est pour mamie »), `miniature_c.jpg` (« 2 mots ont tout changé »).
 
-**Description** : `descriptions/film.txt` ({len(FILM)} caractères, limite YouTube 5000)
+**Description** : `descriptions/film.txt` ({len(FILM)} caractères, limite YouTube 5000) ; si TikTok la refuse : `descriptions/film_tiktok.txt`
 
 **Commentaire à épingler** : Qui a cru en vous avant tout le monde ? Écrivez son prénom ici.
 
