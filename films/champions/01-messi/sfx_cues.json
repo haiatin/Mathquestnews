@@ -1,5 +1,5 @@
 {
- "duration": 73.211,
+ "duration": 76.261,
  "cues": [
   {
    "type": "ticks",
@@ -123,7 +123,47 @@
   },
   {
    "type": "whoosh",
-   "t": 67.367,
+   "t": 66.9,
+   "gain": 0.8
+  },
+  {
+   "type": "pop",
+   "t": 67.296,
+   "gain": 0.9
+  },
+  {
+   "type": "impact",
+   "t": 67.316,
+   "gain": 0.35
+  },
+  {
+   "type": "whoosh",
+   "t": 68.3,
+   "gain": 0.8
+  },
+  {
+   "type": "pop",
+   "t": 68.416,
+   "gain": 0.9
+  },
+  {
+   "type": "impact",
+   "t": 68.436,
+   "gain": 0.35
+  },
+  {
+   "type": "pop",
+   "t": 69.536,
+   "gain": 0.9
+  },
+  {
+   "type": "impact",
+   "t": 69.556,
+   "gain": 0.35
+  },
+  {
+   "type": "whoosh",
+   "t": 70.967,
    "gain": 0.8
   }
  ],

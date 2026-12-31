@@ -9,8 +9,8 @@ import random
 
 import skia
 
-from engine import (BigText, Counter, Film, Item, SAMPLING, Stamp, clamp, draw_label, draw_text, ease_out_cubic, paint,
-                    partial_path, ramp)
+from engine import (BigText, Counter, Film, Item, Print, SAMPLING, Stamp, draw_text, drop_anim, ease_out_cubic, paint, partial_path,
+                    ramp)
 
 PW, PH, GAP = 4000, 7111, 620                # un panneau remplit l'écran à zoom 0.96
 CREAM, GOLD, INK = (248, 242, 228), (255, 196, 72), (30, 62, 158)
@@ -95,6 +95,9 @@ class Napkin(Item):
             w.moveTo(r.left(), yy)
             w.cubicTo(self.x - 900, yy + rnd.uniform(-70, 70), self.x + 900, yy + rnd.uniform(-70, 70), r.right(), yy + rnd.uniform(-30, 30))
             c.drawPath(w, paint((14, 8, 5), rnd.uniform(0.10, 0.34), stroke=rnd.uniform(5, 16)))
+        if getattr(self, "bare", False):
+            c.restore()
+            return
         c.translate(self.x, self.y - 420)
         c.rotate(-2.4)
         S = 3560
@@ -166,6 +169,48 @@ class Dust(Item):
             if k > 0.02:
                 c.drawCircle(px, self.y + (yy - 0.5) * PH, r * (1.7 if self.gold else 1), paint((255, 214, 120) if self.gold else (255, 236, 206), k, blur=r * 0.55))
         c.restore()
+
+
+class Photo(Print):
+    """Vraie photo, entière et sans retouche, sur un tirage à bord blanc avec l'année, l'auteur et la licence."""
+    z = 12
+
+    def __init__(self, key, x, y, w, rot, t_in, year, credit, size):
+        super().__init__(key, x, y, w, rot, t_in, pin=False)
+        self.year, self.credit, self.fs = year, credit, size
+
+    def cues(self):
+        return [("pop", self.t_in, 0.9, {}), ("impact", self.t_in + 0.02, 0.35, {})]
+
+    def draw(self, c, res, t):
+        s, a, lift = drop_anim(t, self.t_in, 0.32)
+        if a <= 0:
+            return
+        w, h = self.size(res)
+        m, foot = 70, self.fs * 2.1
+        c.save()
+        c.translate(self.x, self.y)
+        c.rotate(self.rot + 4 * lift)
+        c.scale(s, s)
+        card = skia.Rect.MakeLTRB(-w / 2 - m, -h / 2 - m, w / 2 + m, h / 2 + foot)
+        c.drawRect(card.makeOffset(26, 40 + 70 * lift), paint((0, 0, 0), 0.6 * a, blur=40 + 40 * lift))
+        c.drawRect(card, paint((248, 245, 238), a))
+        ip = skia.Paint(AntiAlias=True)
+        ip.setAlphaf(a)
+        c.drawImageRect(res.image(self.key, px=1800), skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), SAMPLING, ip)
+        base = h / 2 + foot * 0.70
+        draw_text(c, res, self.year, -w / 2, base, self.fs * 1.65, "cond", (24, 22, 20), a, 0.02, "left")
+        x = -w / 2 + res.font("cond", self.fs * 1.65).measureText(self.year) + self.fs * 0.9
+        draw_text(c, res, self.credit, x, base, self.fs * 0.86, "cond", (70, 66, 60), a, 0.03, "left")
+        c.restore()
+
+
+class Table(Napkin):
+    """Le même bois que sous la serviette, sans la serviette."""
+
+    def __init__(self, at):
+        super().__init__(at, [])
+        self.bare = True
 
 
 class Title(BigText):
@@ -291,17 +336,29 @@ def build_film(doc):
     film.cam(E(14), stade[0], stade[1] - 20, 1.04)
     film.cam(W(15, "s'appelait") - 0.1, stade[0], stade[1] + 760, 1.62, 0.6)   # le garçon trop petit
     film.cam(W(15, "Lionel") - 0.02, *stade, 1.0)
-    film.cam(L(16) - 0.1, stade[0], stade[1] - 90, 1.08, -0.3)
+    film.cam(E(15) + 0.95, stade[0], stade[1] - 60, 1.07, -0.3)
+
+    # ============================================================ 6. Le vrai Messi : trois photos libres, entières, créditées
+    album, p0 = fin, E(15) + 1.25
+    add(Table(album))
+    ax, ay = album
+    add(Photo("R2005", ax - 960, ay - 1700, 1780, -3.0, p0, "2005", "PHOTO JOSEP TOMÀS · CC BY-SA 4.0", 84))
+    add(Photo("R2011", ax + 960, ay - 1640, 1780, 2.6, p0 + 1.12, "2011", "PHOTO CHRISTOPHER JOHNSON · CC BY-SA 2.0", 84))
+    add(Photo("R2015", ax, ay + 400, 3120, -1.2, p0 + 2.24, "2015", "PHOTO JUSTINE MAGNY · CC BY-SA 2.0", 120))
+    film.cam(p0 + 0.12, ax - 900, ay - 1430, 1.66, -1.5)
+    film.cam(p0 + 0.95, ax - 900, ay - 1480, 1.73, -1.5)
+    film.cam(p0 + 1.30, ax + 900, ay - 1430, 1.66, 1.2)
+    film.cam(p0 + 2.05, ax + 900, ay - 1480, 1.73, 1.2)
+    film.cam(p0 + 2.45, ax, ay - 60, 0.985, 0.0)
+    film.cam(L(16) + 0.45, ax, ay - 60, 1.02, 0.0)
     add(CounterFR(*top(stade, 60), 1300, 672, W(14, "cent") - 0.35, dur=1.3, caption="BUTS POUR BARCELONE", rgb=GOLD, t_out=L(15) - 0.1))
     add(Title("LIONEL", *top(stade, -240), 900, W(15, "Lionel") - 0.08))
     add(Title("MESSI", *top(stade, 760), 1320, W(15, "Messi") - 0.12, rgb=GOLD, hit=0.9))
 
     end = doc.duration
-    film.cam(L(16) + 0.95, 0, -1800, 0.200, 0.0)
+    film.cam(L(16) + 1.15, 0, -1800, 0.200, 0.0)
     film.cam(end, 0, -2000, 0.188, 0.5)
-    add(Title("MAQUETTES ET VOIX CRÉÉES AVEC UNE IA", 0, cell(0, 0)[1] - PH / 2 - 620, 800, L(16) + 0.2, sfx=False))
-    fx, fy = fin
-    add(Title("L'OBJET", fx, fy - 700, 1150, 0.0, sfx=False))
-    add(Title("DU DESTIN", fx, fy + 420, 930, 0.0, rgb=GOLD, sfx=False))
-    add(Title("ÉPISODE 1", fx, fy + 1150, 420, 0.0, sfx=False))
+    head = cell(0, 0)[1] - PH / 2
+    add(Title("L'OBJET DU DESTIN · ÉPISODE 1", 0, head - 1500, 1450, L(16) + 0.3, rgb=GOLD, sfx=False))
+    add(Title("MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA · PHOTOS RÉELLES", 0, head - 480, 640, L(16) + 0.3, sfx=False))
     return film

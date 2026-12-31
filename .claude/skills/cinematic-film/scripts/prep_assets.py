@@ -44,6 +44,8 @@ def duotone(gray, shadow, light):
 
 
 def grade(im, kind, look):
+    if kind == "raw":                     # shown exactly as published (licensed archive photos)
+        return im.convert("RGB")
     if GRADES[look] is None:              # natural: gentle contrast and a shared, slightly warm balance
         a = np.asarray(ImageOps.autocontrast(im.convert("RGB"), cutoff=0.5), np.float32)
         lum = a.mean(axis=2, keepdims=True)

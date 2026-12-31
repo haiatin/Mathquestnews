@@ -18,7 +18,11 @@ HERO = ["M1 : la serviette, et le prix qui monte", "la serviette de près, le st
         "M5 : l'avion, 13 ANS", "M2 de près, puis M6 : les bureaux", "M6 : tampon EN ATTENTE", "M7 : 14 DÉCEMBRE 2000",
         "la serviette s'écrit, le nom reste caché", "trois paraphes", "M8 : le stade, compteur 672", "M8 : LIONEL MESSI",
         "recul sur les douze panneaux"]
-GAPS = {3: 0.9, 7: 0.9, 13: 1.0, 15: 1.5}          # silences voulus : le nom doit rester à l'écran
+GAPS = {3: 0.9, 7: 0.9, 13: 1.0, 15: 4.55}         # silences voulus ; après le nom, les vraies photos
+REELLES = [("R2005", "messi_2005.jpg", "Contre Málaga, 26 octobre 2005", "Josep Tomàs", "CC BY-SA 4.0", "Leo_messi_barce_2005.jpg"),
+           ("R2011", "messi_2011.jpg", "Coupe du monde des clubs, 18 décembre 2011", "Christopher Johnson", "CC BY-SA 2.0",
+            "Lionel_Messi_Player_of_the_Year_3,_2011.jpg"),
+           ("R2015", "messi_2015.jpg", "Contre l'AS Rome, 5 août 2015", "Justine Magny", "CC BY-SA 2.0", "Messi_v_AS_Roma_2015.jpg")]
 TAKES = ["T01_accroche", "T02_enfant", "T03_attente", "T04_revelation"]
 
 
@@ -64,6 +68,12 @@ def main():
             im.save(f)
         photos.append({"id": f"M{i}", "what": what, "kind": "color", "file": f.name, "credit": "Maquette créée avec une IA (Nano Banana)",
                        "license": "Image du projet", "license_ok": True})
+    for pid, f, what, author, lic, page in REELLES:              # vraies photos : ni recadrées, ni retouchées
+        if not (PHOTOS / "reelles" / f).exists():
+            waiting.append(pid)
+            Image.new("RGB", (1500, 1000) if pid == "R2015" else (1000, 1400), (90, 100, 110)).save(PHOTOS / f"attente_{pid}.png")
+        photos.append({"id": pid, "what": what, "kind": "raw", "file": f"attente_{pid}.png" if pid in waiting else f"reelles/{f}", "credit": author,
+                       "license": lic, "source": f"https://commons.wikimedia.org/wiki/File:{page}", "license_ok": True})
     (HERE / "photos.json").write_text(json.dumps({"grade": "natural", "photos": photos}, ensure_ascii=False, indent=1))
     print(f"{n} lignes ; images d'attente : {waiting or 'aucune'}")
 

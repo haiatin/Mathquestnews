@@ -2,6 +2,7 @@
 """Musique de l'épisode avec ElevenLabs Music, section par section, calée sur audio/timing.json.
 
   python composer.py --sortie audio/musique --versions 3
+  python composer.py --sortie audio/final --versions 3 --final     seulement l'explosion, à poser sur « Lionel »
 
 L'explosion tombe sur « Lionel Messi ». La clé est ajoutée par le réglage réseau de l'environnement.
 """
@@ -32,14 +33,14 @@ STYLE = [
 
 
 def make(args):
-    k, out = args
+    k, out, last = args
     ms = [round(c * 1000) for c in CUTS]
     plan = {
         "positive_global_styles": ["instrumental cinematic documentary score", "emotional", "felt piano, warm strings, soft percussion",
                                    "D minor to D major", "92 bpm", "leaves room for a narrator"],
         "negative_global_styles": ["vocals", "choir words", "EDM", "harsh synths", "ukulele"],
         "sections": [{"section_name": n, "duration_ms": b - a, "positive_local_styles": p, "negative_local_styles": q, "lines": []}
-                     for (n, p, q), a, b in zip(STYLE, ms, ms[1:])]}
+                     for (n, p, q), a, b in list(zip(STYLE, ms, ms[1:]))[-1 if last else 0:]]}
     req = urllib.request.Request("https://api.elevenlabs.io/v1/music?output_format=mp3_44100_192",
                                  data=json.dumps({"composition_plan": plan, "model_id": "music_v1"}).encode(), headers={"Content-Type": "application/json"})
     try:
@@ -55,10 +56,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sortie", default="audio/musique")
     ap.add_argument("--versions", type=int, default=1)
+    ap.add_argument("--final", action="store_true")
     a = ap.parse_args()
     out = HERE / a.sortie
     out.mkdir(parents=True, exist_ok=True)
     print("coupes :", [round(c, 2) for c in CUTS])
     with ThreadPoolExecutor(3) as ex:
-        for r in ex.map(make, [(k, out) for k in range(1, a.versions + 1)]):
+        for r in ex.map(make, [(k, out, a.final) for k in range(1, a.versions + 1)]):
             print(r)

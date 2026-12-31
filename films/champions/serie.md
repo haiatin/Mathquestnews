@@ -35,6 +35,6 @@ Depuis la racine, avec `S=.claude/skills/cinematic-film/scripts` et `P=films/cha
 3. `python $P/preparer.py && python $S/prep_assets.py --project $P && python $S/split_takes.py --project $P`
 4. `python $S/build_narration.py --project $P --lead 0.15 --tail 2.8 && python $S/align_pauses.py --project $P`
 5. `python $S/render.py --project $P --cues && python $S/build_sfx.py --project $P`
-6. Musique : `python $P/musique/composer.py --versions 3`, copier la meilleure dans `$P/musique/musique.mp3`, puis `python $P/musique/niveaux.py`
+6. Musique : `python $P/musique/composer.py --versions 3`, copier la meilleure dans `$P/musique/musique.mp3`, `--final` pour l'explosion (`$P/musique/explosion.mp3`), puis `python $P/musique/niveaux.py`
 7. `python $S/mix_soundtrack.py --project $P --music audio/musique.wav --music-db -6.5 --sfx-db -8 --duck-ratio 2.5 --duck-threshold 0.04 --music-eq-dip 4 --fade-in 0.05 --fade-out 0.3 --lufs -14.5 --out audio/mix.m4a`
 8. `python $S/render.py --project $P --size 1080x1920 --crf 15 --out out/final_brut.mp4`, puis `python $S/burn_captions.py --project $P --video out/final_brut.mp4 --audio audio/mix.m4a --out out/final.mp4`

@@ -127,9 +127,9 @@ Le garçon trop petit
 s'appelait Lionel Messi.
 
 33
-00:01:07,546 --> 00:01:09,043
+00:01:10,596 --> 00:01:12,093
 Et vous, quel champion
 
 34
-00:01:09,043 --> 00:01:10,661
+00:01:12,093 --> 00:01:13,711
 mérite le prochain épisode ?
