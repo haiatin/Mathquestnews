@@ -3,7 +3,7 @@
 Une chaîne pour tous les sportifs, à tour de rôle. Un sportif = un film complet + trois verticales.
 
 - **Nom** : Avant la gloire
-- **Nom d'utilisateur** : avantlagloire (sinon : avantlagloire.fr, avant.la.gloire, avantlagloire_sport)
+- **Nom d'utilisateur** : avantlagloire.sport (avantlagloire est pris ; sinon : avantlagloire.fr, avant.la.gloire, avantlagloire.tv)
 - **Biographie** : L’histoire vraie des légendes du sport, avant la gloire ⚽🎾🏀
 - **Photo** : `avatar.jpg` (maillot blanc à étoile, sans équipe ni sport précis)
 
