@@ -12,7 +12,7 @@ Film long (6 min 43 s, 1920x1080) et trois vidéos verticales : le trajet de Lio
 | `sons/creer_sons.py`, `sons/placer.py`, `sons/alleger.py` | ambiances et bruitages, posés mot par mot |
 | `son.sh` | toute la bande-son en une commande |
 | `creer_courts.py` | les trois vidéos verticales : `voix`, `son N`, `planche N`, `image N` |
-| `creer_miniature.py` | trois miniatures à tester |
+| `../../chaine/miniatures.py messi` | trois affiches YouTube, avec l'étiquette « FILM COMPLET » |
 | `preparer.py` | écrit `script.json` et `photos.json` |
 | `decor.py`, `scene.py` | le décor et la mise en scène |
 | `verifier_titres.py`, `verifier_cadres.py` | aucun texte coupé, aucun bord de panneau visible |

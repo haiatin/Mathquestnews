@@ -15,7 +15,7 @@ Film long (7 min 22 s, 1920x1080) et trois vidéos verticales : la vie de Novak 
 | `finir.sh` | sous-titres, son, signature, version HD et version TikTok |
 | `son.sh` | toute la bande-son en une commande (`musique/niveaux.py`, `sons/alleger.py`, `sons/placer.py`) |
 | `decouper_courts.py`, `son_courts.py`, `creer_courts.py` | les trois verticales : voix, son, image |
-| `creer_miniature.py` | deux miniatures YouTube à tester |
+| `../../chaine/miniatures.py djokovic` | deux affiches YouTube, avec l'étiquette « FILM COMPLET » |
 | `creer_credits.py` | `credits.md`, `publication.md` et les textes à copier dans `descriptions/` |
 
 Ordre : `voix.py`, `preparer.py`, `split_takes`, `build_narration`, `align_pauses`, `make_map`, `corriger_carte.py`, `prep_assets`, `preparer_videos.py`, vérifications, `son.sh`, `rendre.sh`, `burn_captions`, puis `chaine/signer.py` pour la signature et la version TikTok.

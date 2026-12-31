@@ -42,6 +42,7 @@ FILM = f"""Un seul penalty. Messi lève les yeux au ciel et murmure quelque chos
 {chr(10).join(ch)}
 
 {IA} Carte : Natural Earth.
+Affiche : photo de Kirill Venediktov (soccer.ru), CC BY-SA 3.0, recadrée, titre ajouté, même licence.
 
 {credits_photos([r["id"] for r in R], True)}
 
@@ -80,7 +81,7 @@ Les crédits des photos ne sont pas dans l'image : ils doivent donc être **en e
 
 **Titres à tester** : Deux mots de sa grand-mère ont tout changé · Pourquoi Messi montre toujours le ciel · 4 finales perdues, puis il lève les yeux au ciel
 
-**Miniatures à tester** : `miniature_b.jpg` (« À qui parle-t-il ? », pose la question), `miniature.jpg` (« Ce geste est pour mamie »), `miniature_c.jpg` (« 2 mots ont tout changé »).
+**Miniatures à tester** : `miniature.jpg` (« À qui parle-t-il dans le ciel ? », vraie photo, à utiliser d'abord), `miniature_b.jpg` (« Ce geste est pour mamie »), `miniature_c.jpg` (« 2 mots ont tout changé »). Elles se refont avec `python chaine/miniatures.py messi`. Le crédit de la photo de l'affiche est dans la description.
 
 **Description** : `descriptions/film.txt` ({len(FILM)} caractères, limite YouTube 5000) ; si TikTok la refuse : `descriptions/film_tiktok.txt`
 
