@@ -7,7 +7,7 @@ FIN = {"La bombe d'hier": 1.8, "La montagne": 1.3, "La coupe": 1.5, "78 jours": 
 APRES = {"cette nuit.": .8, "aucun autre homme.": .7, "accroché au grillage.": .7, "pas ma mère. »": .8, "Il a 6 ans.": .9, "champion de Wimbledon. »": .8, "un avion passe.": 1.1, "choisit le court.": .7, "continue quand même.": 1.0, "Il a 12 ans.": .9, "10 marks.": .8,
          "tout ce qu'on a. »": 1.1, "6 défaites.": .7, "Roland-Garros.": .6, "l'attend.": 1.0, "pour le lui dire.": 1.4, "deuxième mère. »": 1.0, "Puis la deuxième.": .9, "j'entends Novak. »": .7, "il craque.": .8, "L'or olympique.": .7, "Il pleure.": 1.1,
          "le disent fini.": .8, "Il a 39 ans.": .7, "du mur ?": .8, "Criblé de trous.": .8, "ne rate jamais.": .7, "il tape la balle.": 1.6, "tout renvoyé.": .8}
-GARDE = {"bombe": "bombe_b", "entree": "bombe_c", "sac": "sac_b", "grillage": "grillage_b", "coupe_or": "coupe_b"}      # les autres : essai a
+GARDE = {"bombe": "bombe_b", "entree": "bombe_c", "sac": "sac_b", "grillage": "grillage_b", "coupe_or": "coupe_b", "deux": "deux_b"}      # les autres : essai a
 
 
 def main():
