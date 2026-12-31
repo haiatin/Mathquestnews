@@ -9,3 +9,9 @@ Une chaîne pour tous les sportifs, à tour de rôle. Un sportif = un film compl
 
 Ordre des publications : le film complet d'abord, épinglé en haut du profil (les verticales y renvoient), `vertical_1.mp4` le même jour, `vertical_2.mp4` deux jours après, `vertical_3.mp4` encore deux jours après.
 À chaque fois : copier la description du dossier `descriptions/` et activer « contenu généré par IA ».
+
+## Couvertures, signature et épinglage
+
+- **Couverture** : 1080 × 1920. Le profil n'en montre que le centre (3:4, 1080 × 1440) : titre et visage y restent. `python chaine/couvertures.py messi` les crée dans `couvertures/`.
+- **Signature** : « AVANT LA GLOIRE », discrète, dans l'image. `python chaine/signer.py entree.mp4 sortie.mp4` (ajouter `--max 68` pour un envoi depuis un téléphone).
+- **Épingler** : le film complet sur le profil (trois vidéos au plus) et un commentaire par vidéo (textes dans `publication.md` de chaque film).

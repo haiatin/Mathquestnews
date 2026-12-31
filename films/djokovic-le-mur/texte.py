@@ -10,21 +10,21 @@ CHAPITRES = [
  ("Et son meilleur partenaire n'était pas un joueur. C'était un mur.", None, "titre : LE MUR"),
 ]),
 ("La montagne", [
- ("Novak Djokovic naît à Belgrade, le 22 mai 1987.", "Novak Djokovic naît à Belgrade, le vingt-deux mai mille neuf cent quatre-vingt-sept.", "carte : Belgrade"),
+ ("Novak Djokovic naît à Belgrade, le 22 mai 1987.", "Novak Djokovitch naît à Belgrade, le vingt-deux mai mille neuf cent quatre-vingt-sept.", "carte : Belgrade"),
  ("Ses parents tiennent une pizzeria à la montagne, à Kopaonik.", None, "carte : Kopaonik ; maquette : le petit restaurant, la fumée du four"),
  ("Juste devant, il y a trois courts de tennis. Et un mur.", None, "maquette : les courts, le mur au fond"),
  ("Été 1993. Une entraîneuse remarque un petit garçon, accroché au grillage.", "Été mille neuf cent quatre-vingt-treize. Une entraîneuse remarque un petit garçon, accroché au grillage.", "maquette : l'enfant de dos, les mains sur le grillage"),
  ("Elle s'appelle Jelena Genčić. Elle a déjà formé Monica Seles.", "Elle s'appelle Yéléna Guèntchitch. Elle a déjà formé Monica Sélèche.", "maquette : l'entraîneuse, cheveux gris, survêtement"),
  ("Elle l'invite. Le lendemain, il arrive avec un sac.", None, "un grand sac, un tout petit garçon"),
  ("Dedans : une raquette, une serviette, de l'eau, une banane, un t-shirt sec, un bandeau et une casquette.", None, "maquette vue du dessus : les objets se posent un par un"),
- ("« C'est ta mère qui l'a préparé ? » Il se vexe. « C'est moi qui joue au tennis, pas ma mère. »", None, "la réplique, en grand"),
+ ("« Qui a préparé ton sac ? Ta mère ? » « Non. C'est moi qui joue au tennis, pas ma mère. »", None, "la réplique, en grand"),
  ("Il a 6 ans.", "Il a six ans.", "le chiffre 6, seul"),
  ("Elle va voir ses parents. « Vous avez un enfant en or. »", None, "maquette : la table du restaurant, la lampe s'allume sur l'enfant"),
 ]),
 ("La coupe", [
- ("Cet été-là, à la télé, un homme gagne Wimbledon. Il s'appelle Pete Sampras.", "Cet été-là, à la télé, un homme gagne Wimbledonne. Il s'appelle Pite Sammprasse.", "maquette : un vieux téléviseur, l'enfant assis devant"),
+ ("Cet été-là, à la télé, un homme gagne Wimbledon. Il s'appelle Pete Sampras.", "Cet été-là, à la télé, un homme gagne Wimbledonne. Il s'appelle Pite Sammprass.", "maquette : un vieux téléviseur, l'enfant assis devant"),
  ("Alors, dans sa chambre, Novak fabrique la coupe. Avec ce qu'il trouve.", None, "maquette : une coupe bricolée"),
- ("Devant le miroir, il la lève : « Je suis Novak Djokovic, champion de Wimbledon. »", None, "le miroir : l'enfant et sa coupe, de dos"),
+ ("Devant le miroir, il la lève : « Je suis Novak Djokovic, champion de Wimbledon. »", "Devant le miroir, il la lève : « Je suis Novak Djokovitch, champion de Wimbledonne. »", "le miroir : l'enfant et sa coupe, de dos"),
  ("Jelena l'entraîne pendant 6 ans. Elle lui apprend les coups. Et elle lui apprend à penser.", "Yéléna l'entraîne pendant six ans. Elle lui apprend les coups. Et elle lui apprend à penser.", "maquette : l'entraîneuse et l'enfant, côte à côte"),
  ("À Belgrade, l'hiver, un club vide sa piscine. Au fond, on déroule un tapis, et on pose un filet.", None, "maquette : la piscine se vide, le tapis vert se déroule"),
  ("Les enfants jouent entre les murs, à 45 centimètres des lignes. Novak est l'un d'eux.", "Les enfants jouent entre les murs, à quarante-cinq centimètres des lignes. Novak est l'un d'eux.", "la caméra descend dans la piscine vide"),
@@ -59,7 +59,7 @@ CHAPITRES = [
 ]),
 ("Le dernier appel", [
  ("Il lui manque un seul grand tournoi. Roland-Garros.", None, "quatre cases, une vide"),
- ("Mai 2013. Au téléphone, Jelena lui dit : « Concentre-toi. Donne tout à ce tournoi. »", "Mai deux mille treize. Au téléphone, Yéléna lui dit : « Concentre-toi. Donne tout à ce tournoi. »", "maquette : le téléphone, la même lampe qu'au début"),
+ ("Mai 2013. Au téléphone, Jelena lui dit : « Concentre-toi. Ce tournoi, tu dois le gagner. »", "Mai deux mille treize. Au téléphone, Yéléna lui dit : « Concentre-toi. Ce tournoi, tu dois le gagner. »", "maquette : le téléphone, la même lampe qu'au début"),
  ("Deux semaines plus tard, à Paris, il gagne son troisième tour. Au vestiaire, son équipe l'attend.", None, "maquette : un couloir, une porte"),
  ("Jelena est morte. Ils ont attendu la fin du match pour le lui dire.", "Yéléna est morte. Ils ont attendu la fin du match pour le lui dire.", "silence ; la lampe s'éteint"),
  ("Il s'effondre. « Elle était comme ma deuxième mère. »", None, "maquette : le banc du vestiaire, la figurine de dos"),
@@ -85,21 +85,21 @@ CHAPITRES = [
  ("En finale, Carlos Alcaraz. 21 ans.", "En finale, Carlos Alcarasse. Vingt et un ans.", "37 contre 21"),
  ("Et la finale se joue où ? À Roland-Garros.", None, "la terre ocre, le même court"),
  ("7-6, 7-6. Il tombe à genoux. Ses mains tremblent. Il pleure.", "Sept-six, sept-six. Il tombe à genoux. Ses mains tremblent. Il pleure.", "maquette : la figurine à genoux dans la terre, une médaille d'or"),
- ("Onze ans plus tôt, pour ces mêmes courts, Jelena lui avait dit : « Donne tout. »", "Onze ans plus tôt, pour ces mêmes courts, Yéléna lui avait dit : « Donne tout. »", "la petite lampe se rallume"),
+ ("Onze ans plus tôt, sur ces mêmes courts, il apprenait la mort de Jelena. Cette fois, il pleure de joie.", "Onze ans plus tôt, sur ces mêmes courts, il apprenait la mort de Yéléna. Cette fois, il pleure de joie.", "la petite lampe se rallume"),
 ]),
 ("2026", [
  ("Il aurait pu s'arrêter là.", None, "le court vide, le soir"),
  ("Janvier 2026. À 38 ans, il bat Sinner en cinq sets. Il devient le plus vieux finaliste de l'Open d'Australie, dans l'ère moderne.", "Janvier deux mille vingt-six. À trente-huit ans, il bat Sinneur en cinq sets. Il devient le plus vieux finaliste de l'Open d'Australie, dans l'ère moderne.", "vraie photo récente"),
  ("Il perd la finale. À New York, il tombe dès le premier tour. Certains le disent fini.", None, "deux cases s'éteignent"),
  ("Le 6 octobre, à Pékin, il gagne son 102e titre. Il a 39 ans.", "Le six octobre, à Pékin, il gagne son cent deuxième titre. Il a trente-neuf ans.", "compteur 102"),
- ("Le 30 décembre, il joue encore une finale, en match d'exhibition. Près de 3 heures. Perdue au dernier tie-break.", "Le trente décembre, il joue encore une finale, en match d'exhibition. Près de trois heures. Perdue au dernier taille-brèque.", "carte : Riyad ; le score du dernier set"),
+ ("Le 30 décembre, il joue encore une finale, en match d'exhibition. Près de 3 heures. Perdue au dernier tie-break.", "Le trente décembre, il joue encore une finale, en match d'exhibition. Près de trois heures. Perdue au dernier taï-brèk.", "carte : Riyad ; le score du dernier set"),
  ("Son rêve : finir aux Jeux de 2028, avec le drapeau de son pays sur les épaules.", "Son rêve : finir aux Jeux de deux mille vingt-huit, avec le drapeau de son pays sur les épaules.", "carte : Los Angeles"),
 ]),
 ("Le mur", [
  ("Mais revenons à la montagne. Vous vous souvenez du mur ?", None, "la caméra retraverse tout le trajet, en arrière"),
  ("En 2016, Novak y retourne. Les trois courts ont disparu sous les herbes.", "En deux mille seize, Novak y retourne. Les trois courts ont disparu sous les herbes.", "maquette : les herbes, un poteau, un bout de grillage"),
  ("Le mur, lui, est toujours debout. Criblé de trous.", None, "maquette : le mur, la lumière passe par les trous"),
- ("« Il a survécu aux bombes. C'est le meilleur partenaire qu'on puisse avoir. »", None, "la phrase, en grand"),
+ ("« Il a survécu aux bombes », dit-il. Et un mur, c'est un partenaire qui ne rate jamais.", None, "la phrase, en grand"),
  ("Alors il sort une raquette. Et il tape la balle.", None, "le bruit de la balle"),
  ("Le mur la renvoie. Comme quand il avait 6 ans.", "Le mur la renvoie. Comme quand il avait six ans.", "l'adulte et l'enfant, côte à côte, de dos"),
  ("Les bombes, les dettes, les sifflets. Toute sa vie, il a tout renvoyé.", None, "les scènes du film défilent"),
@@ -127,12 +127,12 @@ COURTS = [
  "Été 1993, une montagne, en Serbie. Une entraîneuse remarque un petit garçon, accroché au grillage.",
  "Elle l'invite. Le lendemain, il arrive avec un grand sac.",
  "Dedans : une raquette, une serviette, de l'eau, une banane, un t-shirt sec, un bandeau et une casquette.",
- "« C'est ta mère qui l'a préparé ? » Il se vexe. « C'est moi qui joue au tennis, pas ma mère. »",
+ "« Qui a préparé ton sac ? Ta mère ? » « Non. C'est moi qui joue au tennis, pas ma mère. »",
  "Elle va voir ses parents. « Vous avez un enfant en or. »",
  "Elle s'appelle Jelena Genčić. Elle va l'entraîner pendant 6 ans. Même pendant la guerre.",
- "En 2013, il est numéro 1 mondial. Au téléphone, elle lui dit : « Donne tout à Roland-Garros. »",
+ "En 2013, avant Roland-Garros, elle lui dit au téléphone : « Concentre-toi. Ce tournoi, tu dois le gagner. »",
  "Deux semaines plus tard, il gagne son match à Paris. Au vestiaire, son équipe l'attend. Jelena est morte.",
- "Il perd le tournoi. Mais 11 ans après, sur ces mêmes courts, il gagne l'or olympique. À genoux, dans la terre.",
+ "Cette année-là, il perd. Mais trois ans après, il gagne Roland-Garros. Et en 2024, sur ces mêmes courts, il gagne l'or olympique. À genoux, dans la terre.",
  "Et vous, qui a cru en vous avant tout le monde ? Écrivez son prénom.",
 ]),
 ("Quand ils crient « Roger », il entend « Novak »", [
@@ -150,6 +150,18 @@ COURTS = [
  "Alors, la prochaine fois qu'on crie contre vous, faites comme lui. Entendez votre prénom. Le film complet est sur la chaîne.",
 ]),
 ]
+
+DIRE = [("Jelena Genčić", "Yéléna Guèntchitch"), ("Jelena", "Yéléna"), ("Djokovic", "Djokovitch"), ("Wimbledon", "Wimbledonne"), ("Roger", "Rodgeur"), ("Federer", "Fédéreur"), ("OTAN", "Otan"),
+        ("1999", "mille neuf cent quatre-vingt-dix-neuf"), ("1993", "mille neuf cent quatre-vingt-treize"), ("2013", "deux mille treize"), ("2016", "deux mille seize"), ("2019", "deux mille dix-neuf"), ("2024", "deux mille vingt-quatre"),
+        ("4 heures et 57 minutes", "quatre heures et cinquante-sept minutes"), ("24 titres", "vingt-quatre titres"), ("Le 22 mai", "Le vingt-deux mai"), ("11 ans", "onze ans"), ("12 ans", "douze ans"), ("20 ans", "vingt ans"),
+        ("10 marks", "dix marks"), ("5 heures", "cinq heures"), ("6 ans", "six ans")]
+
+
+def dit(t):
+    for a, b in DIRE: t = t.replace(a, b)
+    assert not any(c.isdigit() for c in t), t
+    return t
+
 
 if __name__ == "__main__":
     import pathlib

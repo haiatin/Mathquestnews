@@ -1,0 +1,675 @@
+{
+ "title": "Le mur",
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "Une bombe est tombée ici, cette nuit.",
+     "spoken": "Une bombe est tombée ici, cette nuit.",
+     "hero": "maquette : un court de tennis au petit matin, un cratère, la poussière. Texte : BELGRADE, 1999",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 2,
+     "text": "Et ce matin, un garçon de 11 ans vient y jouer au tennis.",
+     "spoken": "Et ce matin, un garçon de onze ans vient y jouer au tennis.",
+     "hero": "le petit joueur entre, sa raquette à la main",
+     "typed": ""
+    },
+    {
+     "id": 3,
+     "text": "Ce n'est pas un hasard. C'est le plan de son entraîneuse.",
+     "spoken": "Ce n'est pas un hasard. C'est le plan de son entraîneuse.",
+     "hero": "maquette : une femme aux cheveux gris regarde une carte de la ville",
+     "typed": ""
+    },
+    {
+     "id": 4,
+     "text": "Si on a bombardé ici hier, se disent-ils, on ne bombardera sans doute pas aujourd'hui.",
+     "spoken": "Si on a bombardé ici hier, se disent-ils, on ne bombardera sans doute pas aujourd'hui.",
+     "hero": "carte de Belgrade : un point rouge, puis un court dessiné dessus",
+     "typed": ""
+    },
+    {
+     "id": 5,
+     "text": "Ce garçon va gagner plus de Grands Chelems qu'aucun autre homme.",
+     "spoken": "Ce garçon va gagner plus de Grands Chelems qu'aucun autre homme.",
+     "hero": "vraie photo : Djokovic avec une coupe ; compteur 24",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 6,
+     "text": "Et son meilleur partenaire n'était pas un joueur. C'était un mur.",
+     "spoken": "Et son meilleur partenaire n'était pas un joueur. C'était un mur.",
+     "hero": "titre : LE MUR",
+     "typed": "",
+     "gap_after": 1.8
+    }
+   ]
+  },
+  {
+   "take": "T02",
+   "lines": [
+    {
+     "id": 7,
+     "text": "Novak Djokovic naît à Belgrade, le 22 mai 1987.",
+     "spoken": "Novak Djokovitch naît à Belgrade, le vingt-deux mai mille neuf cent quatre-vingt-sept.",
+     "hero": "carte : Belgrade",
+     "typed": ""
+    },
+    {
+     "id": 8,
+     "text": "Ses parents tiennent une pizzeria à la montagne, à Kopaonik.",
+     "spoken": "Ses parents tiennent une pizzeria à la montagne, à Kopaonik.",
+     "hero": "carte : Kopaonik ; maquette : le petit restaurant, la fumée du four",
+     "typed": ""
+    },
+    {
+     "id": 9,
+     "text": "Juste devant, il y a trois courts de tennis. Et un mur.",
+     "spoken": "Juste devant, il y a trois courts de tennis. Et un mur.",
+     "hero": "maquette : les courts, le mur au fond",
+     "typed": ""
+    },
+    {
+     "id": 10,
+     "text": "Été 1993. Une entraîneuse remarque un petit garçon, accroché au grillage.",
+     "spoken": "Été mille neuf cent quatre-vingt-treize. Une entraîneuse remarque un petit garçon, accroché au grillage.",
+     "hero": "maquette : l'enfant de dos, les mains sur le grillage",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 11,
+     "text": "Elle s'appelle Jelena Genčić. Elle a déjà formé Monica Seles.",
+     "spoken": "Elle s'appelle Yéléna Guèntchitch. Elle a déjà formé Monica Sélèche.",
+     "hero": "maquette : l'entraîneuse, cheveux gris, survêtement",
+     "typed": ""
+    },
+    {
+     "id": 12,
+     "text": "Elle l'invite. Le lendemain, il arrive avec un sac.",
+     "spoken": "Elle l'invite. Le lendemain, il arrive avec un sac.",
+     "hero": "un grand sac, un tout petit garçon",
+     "typed": ""
+    },
+    {
+     "id": 13,
+     "text": "Dedans : une raquette, une serviette, de l'eau, une banane, un t-shirt sec, un bandeau et une casquette.",
+     "spoken": "Dedans : une raquette, une serviette, de l'eau, une banane, un t-shirt sec, un bandeau et une casquette.",
+     "hero": "maquette vue du dessus : les objets se posent un par un",
+     "typed": ""
+    },
+    {
+     "id": 14,
+     "text": "« Qui a préparé ton sac ? Ta mère ? » « Non. C'est moi qui joue au tennis, pas ma mère. »",
+     "spoken": "« Qui a préparé ton sac ? Ta mère ? » « Non. C'est moi qui joue au tennis, pas ma mère. »",
+     "hero": "la réplique, en grand",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 15,
+     "text": "Il a 6 ans.",
+     "spoken": "Il a six ans.",
+     "hero": "le chiffre 6, seul",
+     "typed": "",
+     "gap_after": 0.9
+    },
+    {
+     "id": 16,
+     "text": "Elle va voir ses parents. « Vous avez un enfant en or. »",
+     "spoken": "Elle va voir ses parents. « Vous avez un enfant en or. »",
+     "hero": "maquette : la table du restaurant, la lampe s'allume sur l'enfant",
+     "typed": "",
+     "gap_after": 1.3
+    }
+   ]
+  },
+  {
+   "take": "T03",
+   "lines": [
+    {
+     "id": 17,
+     "text": "Cet été-là, à la télé, un homme gagne Wimbledon. Il s'appelle Pete Sampras.",
+     "spoken": "Cet été-là, à la télé, un homme gagne Wimbledonne. Il s'appelle Pite Sammprass.",
+     "hero": "maquette : un vieux téléviseur, l'enfant assis devant",
+     "typed": ""
+    },
+    {
+     "id": 18,
+     "text": "Alors, dans sa chambre, Novak fabrique la coupe. Avec ce qu'il trouve.",
+     "spoken": "Alors, dans sa chambre, Novak fabrique la coupe. Avec ce qu'il trouve.",
+     "hero": "maquette : une coupe bricolée",
+     "typed": ""
+    },
+    {
+     "id": 19,
+     "text": "Devant le miroir, il la lève : « Je suis Novak Djokovic, champion de Wimbledon. »",
+     "spoken": "Devant le miroir, il la lève : « Je suis Novak Djokovitch, champion de Wimbledonne. »",
+     "hero": "le miroir : l'enfant et sa coupe, de dos",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 20,
+     "text": "Jelena l'entraîne pendant 6 ans. Elle lui apprend les coups. Et elle lui apprend à penser.",
+     "spoken": "Yéléna l'entraîne pendant six ans. Elle lui apprend les coups. Et elle lui apprend à penser.",
+     "hero": "maquette : l'entraîneuse et l'enfant, côte à côte",
+     "typed": ""
+    },
+    {
+     "id": 21,
+     "text": "À Belgrade, l'hiver, un club vide sa piscine. Au fond, on déroule un tapis, et on pose un filet.",
+     "spoken": "À Belgrade, l'hiver, un club vide sa piscine. Au fond, on déroule un tapis, et on pose un filet.",
+     "hero": "maquette : la piscine se vide, le tapis vert se déroule",
+     "typed": ""
+    },
+    {
+     "id": 22,
+     "text": "Les enfants jouent entre les murs, à 45 centimètres des lignes. Novak est l'un d'eux.",
+     "spoken": "Les enfants jouent entre les murs, à quarante-cinq centimètres des lignes. Novak est l'un d'eux.",
+     "hero": "la caméra descend dans la piscine vide",
+     "typed": "",
+     "gap_after": 1.5
+    }
+   ]
+  },
+  {
+   "take": "T04",
+   "lines": [
+    {
+     "id": 23,
+     "text": "24 mars 1999. C'est la guerre du Kosovo. L'OTAN bombarde la Yougoslavie.",
+     "spoken": "Vingt-quatre mars mille neuf cent quatre-vingt-dix-neuf. C'est la guerre du Kosovo. L'Otan bombarde la Yougoslavie.",
+     "hero": "carte ; la lumière s'éteint",
+     "typed": ""
+    },
+    {
+     "id": 24,
+     "text": "En pleine nuit, une explosion réveille la famille. Tout le monde court vers un abri.",
+     "spoken": "En pleine nuit, une explosion réveille la famille. Tout le monde court vers un abri.",
+     "hero": "maquette : l'immeuble, une fenêtre s'éclaire en orange",
+     "typed": ""
+    },
+    {
+     "id": 25,
+     "text": "Novak se retrouve seul, dans la rue noire. Au-dessus du toit, un avion passe.",
+     "spoken": "Novak se retrouve seul, dans la rue noire. Au-dessus du toit, un avion passe.",
+     "hero": "maquette : l'enfant minuscule, l'ombre d'un triangle",
+     "typed": "",
+     "gap_after": 1.1
+    },
+    {
+     "id": 26,
+     "text": "Le jour, Jelena cherche où les bombes sont tombées. Et c'est là qu'elle choisit le court.",
+     "spoken": "Le jour, Yéléna cherche où les bombes sont tombées. Et c'est là qu'elle choisit le court.",
+     "hero": "retour à la carte du début",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 27,
+     "text": "Sa propre sœur a été tuée. Elle continue quand même.",
+     "spoken": "Sa propre sœur a été tuée. Elle continue quand même.",
+     "hero": "maquette : une chaise vide, un manteau",
+     "typed": "",
+     "gap_after": 1.0
+    },
+    {
+     "id": 28,
+     "text": "Ils jouent jusqu'à 5 heures par jour.",
+     "spoken": "Ils jouent jusqu'à cinq heures par jour.",
+     "hero": "le bruit de la balle, seul",
+     "typed": ""
+    },
+    {
+     "id": 29,
+     "text": "Le 22 mai, au club, on lui chante « Joyeux anniversaire ». Un raid commence. Il a 12 ans.",
+     "spoken": "Le vingt-deux mai, au club, on lui chante « Joyeux anniversaire ». Un raid commence. Il a douze ans.",
+     "hero": "maquette : le gâteau, les bougies s'éteignent d'un coup",
+     "typed": "",
+     "gap_after": 0.9
+    },
+    {
+     "id": 30,
+     "text": "Après 78 jours, les bombes s'arrêtent. À la montagne, les trois courts sont détruits.",
+     "spoken": "Après soixante-dix-huit jours, les bombes s'arrêtent. À la montagne, les trois courts sont détruits.",
+     "hero": "compteur 78 ; maquette : les courts en ruine",
+     "typed": ""
+    },
+    {
+     "id": 31,
+     "text": "Et le mur ? On y reviendra.",
+     "spoken": "Et le mur ? On y reviendra.",
+     "hero": "noir ; une balle rebondit",
+     "typed": "",
+     "gap_after": 1.8
+    }
+   ]
+  },
+  {
+   "take": "T05",
+   "lines": [
+    {
+     "id": 32,
+     "text": "Un jour, son père pose un billet sur la table. 10 marks.",
+     "spoken": "Un jour, son père pose un billet sur la table. Dix marks.",
+     "hero": "maquette : la table, un billet, cinq chaises",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 33,
+     "text": "« C'est tout ce qu'on a. »",
+     "spoken": "« C'est tout ce qu'on a. »",
+     "hero": "la phrase, en grand",
+     "typed": "",
+     "gap_after": 1.1
+    },
+    {
+     "id": 34,
+     "text": "Alors il emprunte, à des taux élevés. Pour que Novak continue.",
+     "spoken": "Alors il emprunte, à des taux élevés. Pour que Novak continue.",
+     "hero": "des feuilles de dettes s'empilent",
+     "typed": ""
+    },
+    {
+     "id": 35,
+     "text": "Jelena appelle un ami en Allemagne. Son académie refuse les moins de 14 ans. Pour Novak, il dit oui.",
+     "spoken": "Yéléna appelle un ami en Allemagne. Son académie refuse les moins de quatorze ans. Pour Novak, il dit oui.",
+     "hero": "maquette : un vieux téléphone",
+     "typed": ""
+    },
+    {
+     "id": 36,
+     "text": "Septembre 1999. Trois mois après les dernières bombes, Novak quitte la maison. Il a 12 ans.",
+     "spoken": "Septembre mille neuf cent quatre-vingt-dix-neuf. Trois mois après les dernières bombes, Novak quitte la maison. Il a douze ans.",
+     "hero": "carte : la ligne Belgrade → Munich",
+     "typed": "",
+     "gap_after": 1.4
+    }
+   ]
+  },
+  {
+   "take": "T06",
+   "lines": [
+    {
+     "id": 37,
+     "text": "À 20 ans, il gagne l'Open d'Australie. Le monde découvre son nom.",
+     "spoken": "À vingt ans, il gagne l'Open d'Australie. Le monde découvre son nom.",
+     "hero": "vraie photo de l'époque",
+     "typed": ""
+    },
+    {
+     "id": 38,
+     "text": "Mais devant lui, il y a Federer et Nadal. Et son propre corps le lâche.",
+     "spoken": "Mais devant lui, il y a Fédéreur et Nadal. Et son propre corps le lâche.",
+     "hero": "vraies photos",
+     "typed": ""
+    },
+    {
+     "id": 39,
+     "text": "2010, Melbourne. En plein match, il n'arrive plus à respirer. On parle d'asthme.",
+     "spoken": "Deux mille dix, Melbourne. En plein match, il n'arrive plus à respirer. On parle d'asthme.",
+     "hero": "maquette : la figurine pliée en deux",
+     "typed": ""
+    },
+    {
+     "id": 40,
+     "text": "Chez lui, devant sa télé, un médecin serbe n'y croit pas. Pour lui, le problème est dans l'assiette.",
+     "spoken": "Chez lui, devant sa télé, un médecin serbe n'y croit pas. Pour lui, le problème est dans l'assiette.",
+     "hero": "maquette : un salon, une télé, une assiette de pain",
+     "typed": ""
+    },
+    {
+     "id": 41,
+     "text": "Novak arrête le gluten. Et l'année suivante, tout change.",
+     "spoken": "Novak arrête le gluten. Et l'année suivante, tout change.",
+     "hero": "le pain disparaît",
+     "typed": ""
+    },
+    {
+     "id": 42,
+     "text": "2011 : 70 victoires, 6 défaites.",
+     "spoken": "Deux mille onze : soixante-dix victoires, six défaites.",
+     "hero": "compteurs 70 et 6",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 43,
+     "text": "Le 3 juillet, il bat Nadal en finale de Wimbledon. Il s'agenouille, et il mange l'herbe.",
+     "spoken": "Le trois juillet, il bat Nadal en finale de Wimbledonne. Il s'agenouille, et il mange l'herbe.",
+     "hero": "vraie photo Wimbledon 2011 ; maquette : la figurine à genoux dans l'herbe",
+     "typed": ""
+    },
+    {
+     "id": 44,
+     "text": "Le lendemain, il est numéro 1 mondial. Et la coupe, cette fois, c'est la vraie.",
+     "spoken": "Le lendemain, il est numéro un mondial. Et la coupe, cette fois, c'est la vraie.",
+     "hero": "la coupe bricolée devient dorée",
+     "typed": "",
+     "gap_after": 1.4
+    }
+   ]
+  },
+  {
+   "take": "T07",
+   "lines": [
+    {
+     "id": 45,
+     "text": "Il lui manque un seul grand tournoi. Roland-Garros.",
+     "spoken": "Il lui manque un seul grand tournoi. Roland-Garros.",
+     "hero": "quatre cases, une vide",
+     "typed": "",
+     "gap_after": 0.6
+    },
+    {
+     "id": 46,
+     "text": "Mai 2013. Au téléphone, Jelena lui dit : « Concentre-toi. Ce tournoi, tu dois le gagner. »",
+     "spoken": "Mai deux mille treize. Au téléphone, Yéléna lui dit : « Concentre-toi. Ce tournoi, tu dois le gagner. »",
+     "hero": "maquette : le téléphone, la même lampe qu'au début",
+     "typed": ""
+    },
+    {
+     "id": 47,
+     "text": "Deux semaines plus tard, à Paris, il gagne son troisième tour. Au vestiaire, son équipe l'attend.",
+     "spoken": "Deux semaines plus tard, à Paris, il gagne son troisième tour. Au vestiaire, son équipe l'attend.",
+     "hero": "maquette : un couloir, une porte",
+     "typed": "",
+     "gap_after": 1.0
+    },
+    {
+     "id": 48,
+     "text": "Jelena est morte. Ils ont attendu la fin du match pour le lui dire.",
+     "spoken": "Yéléna est morte. Ils ont attendu la fin du match pour le lui dire.",
+     "hero": "silence ; la lampe s'éteint",
+     "typed": "",
+     "gap_after": 1.4
+    },
+    {
+     "id": 49,
+     "text": "Il s'effondre. « Elle était comme ma deuxième mère. »",
+     "spoken": "Il s'effondre. « Elle était comme ma deuxième mère. »",
+     "hero": "maquette : le banc du vestiaire, la figurine de dos",
+     "typed": "",
+     "gap_after": 1.0
+    },
+    {
+     "id": 50,
+     "text": "Cette année-là, il perd en demi-finale, 9 jeux à 7 au cinquième set.",
+     "spoken": "Cette année-là, il perd en demi-finale, neuf jeux à sept au cinquième set.",
+     "hero": "le tableau de score",
+     "typed": ""
+    },
+    {
+     "id": 51,
+     "text": "L'année suivante, il gagne Wimbledon. « Elle nous a quittés. Ce titre est pour elle. »",
+     "spoken": "L'année suivante, il gagne Wimbledonne. « Elle nous a quittés. Ce titre est pour elle. »",
+     "hero": "vraie photo Wimbledon 2014",
+     "typed": ""
+    },
+    {
+     "id": 52,
+     "text": "Et le 5 juin 2016, après trois finales perdues, Roland-Garros est enfin à lui.",
+     "spoken": "Et le cinq juin deux mille seize, après trois finales perdues, Roland-Garros est enfin à lui.",
+     "hero": "vraie photo ; la quatrième case se remplit",
+     "typed": ""
+    },
+    {
+     "id": 53,
+     "text": "Avec sa raquette, il dessine un cœur dans la terre.",
+     "spoken": "Avec sa raquette, il dessine un cœur dans la terre.",
+     "hero": "maquette vue du dessus : le cœur se trace",
+     "typed": "",
+     "gap_after": 1.6
+    }
+   ]
+  },
+  {
+   "take": "T08",
+   "lines": [
+    {
+     "id": 54,
+     "text": "Juillet 2019, Wimbledon. En face, Roger Federer. Et presque tout le stade.",
+     "spoken": "Juillet deux mille dix-neuf, Wimbledonne. En face, Rodgeur Fédéreur. Et presque tout le stade.",
+     "hero": "maquette : le court central, une seule figurine d'un côté, la foule de l'autre",
+     "typed": ""
+    },
+    {
+     "id": 55,
+     "text": "Cinquième set. Federer a deux balles de match.",
+     "spoken": "Cinquième set. Fédéreur a deux balles de match.",
+     "hero": "tableau : 8-7, 40-15",
+     "typed": ""
+    },
+    {
+     "id": 56,
+     "text": "Novak sauve la première. Puis la deuxième.",
+     "spoken": "Novak sauve la première. Puis la deuxième.",
+     "hero": "deux coups, deux lumières s'éteignent",
+     "typed": "",
+     "gap_after": 0.9
+    },
+    {
+     "id": 57,
+     "text": "Le public crie « Roger ! ». Lui dira : « Quand ils crient Roger, moi, j'entends Novak. »",
+     "spoken": "Le public crie « Rodgeur ! ». Lui dira : « Quand ils crient Rodgeur, moi, j'entends Novak. »",
+     "hero": "les lettres ROGER deviennent NOVAK",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 58,
+     "text": "Après 4 heures et 57 minutes, il gagne. C'est la plus longue finale de l'histoire du tournoi.",
+     "spoken": "Après quatre heures et cinquante-sept minutes, il gagne. C'est la plus longue finale de l'histoire du tournoi.",
+     "hero": "chronomètre 4 h 57 ; vraie photo 2019",
+     "typed": ""
+    },
+    {
+     "id": 59,
+     "text": "Janvier 2022. Il n'est pas vacciné contre le Covid. L'Australie annule son visa, et l'expulse.",
+     "spoken": "Janvier deux mille vingt-deux. Il n'est pas vacciné contre le Covid. L'Australie annule son visa, et l'expulse.",
+     "hero": "maquette : un passeport, un tampon",
+     "typed": ""
+    },
+    {
+     "id": 60,
+     "text": "Le monde se dispute à son sujet. Un an plus tard, il revient. Et il gagne.",
+     "spoken": "Le monde se dispute à son sujet. Un an plus tard, il revient. Et il gagne.",
+     "hero": "carte : le même trajet, dans l'autre sens",
+     "typed": ""
+    },
+    {
+     "id": 61,
+     "text": "Il monte dans les tribunes, prend sa mère dans ses bras, et il craque.",
+     "spoken": "Il monte dans les tribunes, prend sa mère dans ses bras, et il craque.",
+     "hero": "maquette : deux figurines, l'une dans les bras de l'autre",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 62,
+     "text": "Septembre 2023. 24 titres du Grand Chelem. Aucun homme n'a fait mieux.",
+     "spoken": "Septembre deux mille vingt-trois. Vingt-quatre titres du Grand Chelem. Aucun homme n'a fait mieux.",
+     "hero": "vraie photo 2023 ; compteur 24",
+     "typed": "",
+     "gap_after": 1.3
+    }
+   ]
+  },
+  {
+   "take": "T09",
+   "lines": [
+    {
+     "id": 63,
+     "text": "Il a tout gagné. Sauf une chose. L'or olympique.",
+     "spoken": "Il a tout gagné. Sauf une chose. L'or olympique.",
+     "hero": "une dernière case, vide",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 64,
+     "text": "Été 2024. Il a 37 ans, et un genou opéré 8 semaines plus tôt.",
+     "spoken": "Été deux mille vingt-quatre. Il a trente-sept ans, et un genou opéré huit semaines plus tôt.",
+     "hero": "maquette : le genou bandé, le calendrier",
+     "typed": ""
+    },
+    {
+     "id": 65,
+     "text": "En finale, Carlos Alcaraz. 21 ans.",
+     "spoken": "En finale, Carlos Alcarasse. Vingt et un ans.",
+     "hero": "37 contre 21",
+     "typed": ""
+    },
+    {
+     "id": 66,
+     "text": "Et la finale se joue où ? À Roland-Garros.",
+     "spoken": "Et la finale se joue où ? À Roland-Garros.",
+     "hero": "la terre ocre, le même court",
+     "typed": "",
+     "gap_after": 0.6
+    },
+    {
+     "id": 67,
+     "text": "7-6, 7-6. Il tombe à genoux. Ses mains tremblent. Il pleure.",
+     "spoken": "Sept-six, sept-six. Il tombe à genoux. Ses mains tremblent. Il pleure.",
+     "hero": "maquette : la figurine à genoux dans la terre, une médaille d'or",
+     "typed": "",
+     "gap_after": 1.1
+    },
+    {
+     "id": 68,
+     "text": "Onze ans plus tôt, sur ces mêmes courts, il apprenait la mort de Jelena. Cette fois, il pleure de joie.",
+     "spoken": "Onze ans plus tôt, sur ces mêmes courts, il apprenait la mort de Yéléna. Cette fois, il pleure de joie.",
+     "hero": "la petite lampe se rallume",
+     "typed": "",
+     "gap_after": 1.6
+    }
+   ]
+  },
+  {
+   "take": "T10",
+   "lines": [
+    {
+     "id": 69,
+     "text": "Il aurait pu s'arrêter là.",
+     "spoken": "Il aurait pu s'arrêter là.",
+     "hero": "le court vide, le soir",
+     "typed": ""
+    },
+    {
+     "id": 70,
+     "text": "Janvier 2026. À 38 ans, il bat Sinner en cinq sets. Il devient le plus vieux finaliste de l'Open d'Australie, dans l'ère moderne.",
+     "spoken": "Janvier deux mille vingt-six. À trente-huit ans, il bat Sinneur en cinq sets. Il devient le plus vieux finaliste de l'Open d'Australie, dans l'ère moderne.",
+     "hero": "vraie photo récente",
+     "typed": ""
+    },
+    {
+     "id": 71,
+     "text": "Il perd la finale. À New York, il tombe dès le premier tour. Certains le disent fini.",
+     "spoken": "Il perd la finale. À New York, il tombe dès le premier tour. Certains le disent fini.",
+     "hero": "deux cases s'éteignent",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 72,
+     "text": "Le 6 octobre, à Pékin, il gagne son 102e titre. Il a 39 ans.",
+     "spoken": "Le six octobre, à Pékin, il gagne son cent deuxième titre. Il a trente-neuf ans.",
+     "hero": "compteur 102",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 73,
+     "text": "Le 30 décembre, il joue encore une finale, en match d'exhibition. Près de 3 heures. Perdue au dernier tie-break.",
+     "spoken": "Le trente décembre, il joue encore une finale, en match d'exhibition. Près de trois heures. Perdue au dernier taï-brèk.",
+     "hero": "carte : Riyad ; le score du dernier set",
+     "typed": ""
+    },
+    {
+     "id": 74,
+     "text": "Son rêve : finir aux Jeux de 2028, avec le drapeau de son pays sur les épaules.",
+     "spoken": "Son rêve : finir aux Jeux de deux mille vingt-huit, avec le drapeau de son pays sur les épaules.",
+     "hero": "carte : Los Angeles",
+     "typed": "",
+     "gap_after": 1.4
+    }
+   ]
+  },
+  {
+   "take": "T11",
+   "lines": [
+    {
+     "id": 75,
+     "text": "Mais revenons à la montagne. Vous vous souvenez du mur ?",
+     "spoken": "Mais revenons à la montagne. Vous vous souvenez du mur ?",
+     "hero": "la caméra retraverse tout le trajet, en arrière",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 76,
+     "text": "En 2016, Novak y retourne. Les trois courts ont disparu sous les herbes.",
+     "spoken": "En deux mille seize, Novak y retourne. Les trois courts ont disparu sous les herbes.",
+     "hero": "maquette : les herbes, un poteau, un bout de grillage",
+     "typed": ""
+    },
+    {
+     "id": 77,
+     "text": "Le mur, lui, est toujours debout. Criblé de trous.",
+     "spoken": "Le mur, lui, est toujours debout. Criblé de trous.",
+     "hero": "maquette : le mur, la lumière passe par les trous",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 78,
+     "text": "« Il a survécu aux bombes », dit-il. Et un mur, c'est un partenaire qui ne rate jamais.",
+     "spoken": "« Il a survécu aux bombes », dit-il. Et un mur, c'est un partenaire qui ne rate jamais.",
+     "hero": "la phrase, en grand",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 79,
+     "text": "Alors il sort une raquette. Et il tape la balle.",
+     "spoken": "Alors il sort une raquette. Et il tape la balle.",
+     "hero": "le bruit de la balle",
+     "typed": "",
+     "gap_after": 1.6
+    },
+    {
+     "id": 80,
+     "text": "Le mur la renvoie. Comme quand il avait 6 ans.",
+     "spoken": "Le mur la renvoie. Comme quand il avait six ans.",
+     "hero": "l'adulte et l'enfant, côte à côte, de dos",
+     "typed": ""
+    },
+    {
+     "id": 81,
+     "text": "Les bombes, les dettes, les sifflets. Toute sa vie, il a tout renvoyé.",
+     "spoken": "Les bombes, les dettes, les sifflets. Toute sa vie, il a tout renvoyé.",
+     "hero": "les scènes du film défilent",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 82,
+     "text": "On croyait qu'il jouait contre un mur. Il apprenait à en devenir un.",
+     "spoken": "On croyait qu'il jouait contre un mur. Il apprenait à en devenir un.",
+     "hero": "dernière balle ; noir",
+     "typed": "",
+     "gap_after": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Le mur
 
-La vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. 82 phrases, environ 8 min 08, format horizontal, plus trois verticales. Sources : `sources.md`.
+La vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. 82 phrases, environ 8 min 11, format horizontal, plus trois verticales. Sources : `sources.md`.
 
 ## La bombe d'hier
 
@@ -33,7 +33,7 @@ La vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. 82 phrases
    _un grand sac, un tout petit garçon_
 13. Dedans : une raquette, une serviette, de l'eau, une banane, un t-shirt sec, un bandeau et une casquette.  
    _maquette vue du dessus : les objets se posent un par un_
-14. « C'est ta mère qui l'a préparé ? » Il se vexe. « C'est moi qui joue au tennis, pas ma mère. »  
+14. « Qui a préparé ton sac ? Ta mère ? » « Non. C'est moi qui joue au tennis, pas ma mère. »  
    _la réplique, en grand_
 15. Il a 6 ans.  
    _le chiffre 6, seul_
@@ -112,7 +112,7 @@ La vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. 82 phrases
 
 45. Il lui manque un seul grand tournoi. Roland-Garros.  
    _quatre cases, une vide_
-46. Mai 2013. Au téléphone, Jelena lui dit : « Concentre-toi. Donne tout à ce tournoi. »  
+46. Mai 2013. Au téléphone, Jelena lui dit : « Concentre-toi. Ce tournoi, tu dois le gagner. »  
    _maquette : le téléphone, la même lampe qu'au début_
 47. Deux semaines plus tard, à Paris, il gagne son troisième tour. Au vestiaire, son équipe l'attend.  
    _maquette : un couloir, une porte_
@@ -162,7 +162,7 @@ La vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. 82 phrases
    _la terre ocre, le même court_
 67. 7-6, 7-6. Il tombe à genoux. Ses mains tremblent. Il pleure.  
    _maquette : la figurine à genoux dans la terre, une médaille d'or_
-68. Onze ans plus tôt, pour ces mêmes courts, Jelena lui avait dit : « Donne tout. »  
+68. Onze ans plus tôt, sur ces mêmes courts, il apprenait la mort de Jelena. Cette fois, il pleure de joie.  
    _la petite lampe se rallume_
 
 ## 2026
@@ -188,7 +188,7 @@ La vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. 82 phrases
    _maquette : les herbes, un poteau, un bout de grillage_
 77. Le mur, lui, est toujours debout. Criblé de trous.  
    _maquette : le mur, la lumière passe par les trous_
-78. « Il a survécu aux bombes. C'est le meilleur partenaire qu'on puisse avoir. »  
+78. « Il a survécu aux bombes », dit-il. Et un mur, c'est un partenaire qui ne rate jamais.  
    _la phrase, en grand_
 79. Alors il sort une raquette. Et il tape la balle.  
    _le bruit de la balle_
@@ -220,18 +220,18 @@ _environ 79 secondes_
 
 ## 2. Le sac d'un enfant de 6 ans a tout changé
 
-_environ 82 secondes_
+_environ 84 secondes_
 
 - Ce sac appartient à un enfant de 6 ans. Et il va changer l'histoire du tennis.
 - Été 1993, une montagne, en Serbie. Une entraîneuse remarque un petit garçon, accroché au grillage.
 - Elle l'invite. Le lendemain, il arrive avec un grand sac.
 - Dedans : une raquette, une serviette, de l'eau, une banane, un t-shirt sec, un bandeau et une casquette.
-- « C'est ta mère qui l'a préparé ? » Il se vexe. « C'est moi qui joue au tennis, pas ma mère. »
+- « Qui a préparé ton sac ? Ta mère ? » « Non. C'est moi qui joue au tennis, pas ma mère. »
 - Elle va voir ses parents. « Vous avez un enfant en or. »
 - Elle s'appelle Jelena Genčić. Elle va l'entraîner pendant 6 ans. Même pendant la guerre.
-- En 2013, il est numéro 1 mondial. Au téléphone, elle lui dit : « Donne tout à Roland-Garros. »
+- En 2013, avant Roland-Garros, elle lui dit au téléphone : « Concentre-toi. Ce tournoi, tu dois le gagner. »
 - Deux semaines plus tard, il gagne son match à Paris. Au vestiaire, son équipe l'attend. Jelena est morte.
-- Il perd le tournoi. Mais 11 ans après, sur ces mêmes courts, il gagne l'or olympique. À genoux, dans la terre.
+- Cette année-là, il perd. Mais trois ans après, il gagne Roland-Garros. Et en 2024, sur ces mêmes courts, il gagne l'or olympique. À genoux, dans la terre.
 - Et vous, qui a cru en vous avant tout le monde ? Écrivez son prénom.
 
 ## 3. Quand ils crient « Roger », il entend « Novak »

@@ -39,7 +39,8 @@ Recherche faite le 31 décembre 2026. Chaque phrase du script renvoie à une lig
 
 ## Points de vigilance
 
-- **Lecture des sources** : les pages Wikipédia ont été lues ; les autres l'ont été à travers les résumés du moteur de recherche. À relire avant l'enregistrement : la réplique du sac, l'appel de mai 2013 et la phrase sur le mur.
+- **Lecture des sources** : les pages Wikipédia ont été lues ; les autres sites ne s'ouvrent pas depuis cet environnement. Les trois citations ont été recoupées dans plusieurs résumés de recherche, puis corrigées : le sac (Inside Tennis et Sportskeeda, d'après Christopher Clarey, 2010), l'appel de mai 2013 ([The Courier](https://thecourier.co.uk/sport/other-sports/80454/french-open-death-of-second-mother-gives-novak-djokovic-extra-incentive)), le mur ([Tennis.com](https://www.tennis.com/news/articles/emotional-novak-djokovic-returns-to-kopaonik-serbia-where-he-learned-about-tenni) et [Sportskeeda](https://www.sportskeeda.com/tennis/novak-djokovic-goes-live-on-facebook-shows-fans-the-wall-he-used-to-practice-tennis-on-during-war-in-serbia)).
+- **Le mur** : « il ne rate jamais » est dit par Djokovic sur Sportskeeda ; dans le film, le narrateur le dit, sans guillemets.
 - **La rencontre** : 1993 pour la plupart des sources, 1992 pour Inside Tennis.
 - **La piscine** : l'agence de presse cite Djokovic et Ivanović dans ce club ; les détails (hiver, tapis, 45 cm) viennent d'Ivanović. Ne pas dire que c'était pendant les bombardements.
 - **La cave** : « 78 nuits à la cave » dans son livre, « les premières nuits » ailleurs. Le script ne donne pas de nombre de nuits.
