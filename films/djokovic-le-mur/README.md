@@ -11,6 +11,8 @@ Film long (7 min 22 s, 1920x1080) et trois vidéos verticales : la vie de Novak 
 | `map.json`, `corriger_carte.py` | les trois cartes, et les contours qui passent la ligne des 180° |
 | `decor.py`, `scene.py` | le mur de briques et la mise en scène |
 | `verifier_titres.py`, `verifier_cadres.py` | aucun texte coupé, aucun bord de panneau visible |
+| `retoucher.py` | recalcule quelques secondes du film et les remet en place, sans tout rendre |
+| `finir.sh` | sous-titres, son, signature, version HD et version TikTok |
 | `son.sh` | toute la bande-son en une commande (`musique/niveaux.py`, `sons/alleger.py`, `sons/placer.py`) |
 | `decouper_courts.py`, `son_courts.py`, `creer_courts.py` | les trois verticales : voix, son, image |
 | `creer_credits.py` | `credits.md`, `publication.md` et les textes à copier dans `descriptions/` |

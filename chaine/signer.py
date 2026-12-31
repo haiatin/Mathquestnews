@@ -17,13 +17,13 @@ def marque(taille):
 
 def main():
     a = sys.argv[1:]; mx = float(a[a.index("--max") + 1]) if "--max" in a else None; q = a[a.index("--crf") + 1] if "--crf" in a else "18"; src, out = a[:2]
-    i = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height:format=duration", "-of", "json", src], capture_output=True, text=True, check=True).stdout)
-    w, h, s = i["streams"][0]["width"], i["streams"][0]["height"], float(i["format"]["duration"])
+    i = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height,r_frame_rate:format=duration", "-of", "json", src], capture_output=True, text=True, check=True).stdout)
+    w, h, s = i["streams"][0]["width"], i["streams"][0]["height"], float(i["format"]["duration"]); r = i["streams"][0]["r_frame_rate"]      # images remises à un rythme régulier
     if h > w: m = marque(int(h * .02)).rotate(90, expand=True); pos = (int(w * .022), int(h * .485 - m.height / 2))
     else: m = marque(int(h * .026)); pos = (int(w * .02), int(h * .945))
     with tempfile.TemporaryDirectory() as t:
-        m.save(f"{t}/m.png"); v = f"[0:v][1:v]overlay={pos[0]}:{pos[1]}" + (",scale=1280:720:flags=lanczos" if mx and w > 1280 else "") + ",format=yuv420p[v]"
-        base = ["ffmpeg", "-v", "error", "-y", "-i", src, "-i", f"{t}/m.png", "-filter_complex", v, "-map", "[v]", "-c:v", "libx264", "-preset", "medium"]
+        m.save(f"{t}/m.png"); v = f"[0:v]setpts=N/({r}*TB)[f];[f][1:v]overlay={pos[0]}:{pos[1]}" + (",scale=1280:720:flags=lanczos" if mx and w > 1280 else "") + ",format=yuv420p[v]"
+        base = ["ffmpeg", "-v", "error", "-y", "-i", src, "-i", f"{t}/m.png", "-filter_complex", v, "-map", "[v]", "-r", r, "-c:v", "libx264", "-preset", "medium"]
         if mx:
             k = int(mx * 8e6 / s / 1000 - 135); deux = ["-b:v", f"{k}k", "-maxrate", f"{k * 3}k", "-bufsize", f"{k * 4}k", "-passlogfile", f"{t}/p"]
             subprocess.run(base + deux + ["-pass", "1", "-an", "-f", "null", "/dev/null"], check=True)
