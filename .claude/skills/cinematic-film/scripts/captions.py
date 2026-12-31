@@ -95,7 +95,7 @@ class Captions:
         self.style, self.W, self.H = style, width, height
         portrait = height > width                    # vertical: bigger type, above the TikTok / Reels / Shorts buttons
         self.k = width / 1080.0 * 1.28 if portrait else width / 1920.0
-        self.base = 0.735 if portrait else 0.897
+        self.base = 0.785 if portrait else 0.897
         self.res = Res(width / 3840.0, None, fonts_dir)
         self.chunks = chunks_for(timing, style, portrait)
         self.surface = skia.Surface.MakeRaster(skia.ImageInfo.Make(width, height, skia.ColorType.kRGBA_8888_ColorType, skia.AlphaType.kPremul_AlphaType))

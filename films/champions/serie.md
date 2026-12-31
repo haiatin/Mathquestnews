@@ -26,13 +26,15 @@ Univers visuel : des maquettes miniatures en papier et en bois, avec des figurin
 - Piqûres du soir : entretien repris par Sportskeeda.
 - 672 buts en 778 matchs : FC Barcelone.
 
-## Monter l'épisode quand la voix et les images arrivent
+## Fabriquer un épisode
 
-Depuis la racine, avec `S=.claude/skills/cinematic-film/scripts` et `P=films/champions/01-messi` :
+Depuis la racine, avec `S=.claude/skills/cinematic-film/scripts` et `P=films/champions/01-messi`. Les clés restent dans l'environnement, jamais dans le dépôt.
 
-0. Création automatique : `python $P/creer_images.py 1 --essais 2`, puis `--choisir 1 a`, puis `creer_images.py 2 3 4 5 6 7 8` ; voix avec `python $P/creer_voix.py --voix IDENTIFIANT`. Les clés restent dans l'environnement, jamais dans le dépôt.
-1. Voix découpée en quatre prises dans `$P/audio/takes/` (noms dans `preparer.py`), images dans `$P/assets/photos/image_1` à `image_8`.
-2. `python $P/preparer.py && python $S/prep_assets.py --project $P`
-3. `python $S/split_takes.py --project $P && python $S/build_narration.py --project $P --tail 3 && python $S/align_pauses.py --project $P`
-4. `python $S/render.py --project $P --cues && python $S/build_sfx.py --project $P`, puis la musique et `mix_soundtrack.py`
-5. `python $S/render.py --project $P --size 1080x1920 --out out/final.mp4`, puis `burn_captions.py`
+1. Images : `python $P/creer_images.py 1 --essais 2`, puis `--choisir 1 a`, puis les numéros suivants. `--partir` et `--consigne` retouchent un essai.
+2. Voix : `python $P/creer_voix.py --voix IDENTIFIANT`
+3. `python $P/preparer.py && python $S/prep_assets.py --project $P && python $S/split_takes.py --project $P`
+4. `python $S/build_narration.py --project $P --lead 0.15 --tail 2.8 && python $S/align_pauses.py --project $P`
+5. `python $S/render.py --project $P --cues && python $S/build_sfx.py --project $P`
+6. Musique : `python $P/musique/composer.py --versions 3`, copier la meilleure dans `$P/musique/musique.mp3`, puis `python $P/musique/niveaux.py`
+7. `python $S/mix_soundtrack.py --project $P --music audio/musique.wav --music-db -6.5 --sfx-db -8 --duck-ratio 2.5 --duck-threshold 0.04 --music-eq-dip 4 --fade-in 0.05 --fade-out 0.3 --lufs -14.5 --out audio/mix.m4a`
+8. `python $S/render.py --project $P --size 1080x1920 --crf 15 --out out/final_brut.mp4`, puis `python $S/burn_captions.py --project $P --video out/final_brut.mp4 --audio audio/mix.m4a --out out/final.mp4`

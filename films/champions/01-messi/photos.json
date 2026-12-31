@@ -14,7 +14,7 @@
    "id": "M2",
    "what": "Le terrain de Rosario",
    "kind": "color",
-   "file": "attente_2.png",
+   "file": "image_2.jpg",
    "credit": "Maquette créée avec une IA (Nano Banana)",
    "license": "Image du projet",
    "license_ok": true
@@ -23,7 +23,7 @@
    "id": "M3",
    "what": "La toise sur la porte",
    "kind": "color",
-   "file": "attente_3.png",
+   "file": "image_3.jpg",
    "credit": "Maquette créée avec une IA (Nano Banana)",
    "license": "Image du projet",
    "license_ok": true
@@ -32,7 +32,7 @@
    "id": "M4",
    "what": "La table de nuit",
    "kind": "color",
-   "file": "attente_4.png",
+   "file": "image_4.jpg",
    "credit": "Maquette créée avec une IA (Nano Banana)",
    "license": "Image du projet",
    "license_ok": true
@@ -41,7 +41,7 @@
    "id": "M5",
    "what": "La traversée de l'océan",
    "kind": "color",
-   "file": "attente_5.png",
+   "file": "image_5.jpg",
    "credit": "Maquette créée avec une IA (Nano Banana)",
    "license": "Image du projet",
    "license_ok": true
@@ -50,7 +50,7 @@
    "id": "M6",
    "what": "Les bureaux",
    "kind": "color",
-   "file": "attente_6.png",
+   "file": "image_6.jpg",
    "credit": "Maquette créée avec une IA (Nano Banana)",
    "license": "Image du projet",
    "license_ok": true
@@ -59,7 +59,7 @@
    "id": "M7",
    "what": "La signature au café",
    "kind": "color",
-   "file": "attente_7.png",
+   "file": "image_7.jpg",
    "credit": "Maquette créée avec une IA (Nano Banana)",
    "license": "Image du projet",
    "license_ok": true
@@ -68,7 +68,16 @@
    "id": "M8",
    "what": "Le stade de papier",
    "kind": "color",
-   "file": "attente_8.png",
+   "file": "image_8.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana)",
+   "license": "Image du projet",
+   "license_ok": true
+  },
+  {
+   "id": "M9",
+   "what": "L'essai à Barcelone",
+   "kind": "color",
+   "file": "image_9.jpg",
    "credit": "Maquette créée avec une IA (Nano Banana)",
    "license": "Image du projet",
    "license_ok": true

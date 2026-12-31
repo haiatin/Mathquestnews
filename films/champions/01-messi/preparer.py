@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prépare script.json et photos.json, et dessine une image d'attente pour chaque maquette pas encore reçue.
 
-Les vraies images vont dans assets/photos/ sous les noms image_1 à image_8 (png, jpg ou webp).
+Les vraies images vont dans assets/photos/ sous les noms image_1 à image_9 (png, jpg ou webp).
 """
 import json
 import pathlib
@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = pathlib.Path(__file__).resolve().parent
 PHOTOS = HERE / "assets" / "photos"
 WHAT = ["La serviette sous la lumière", "Le terrain de Rosario", "La toise sur la porte", "La table de nuit",
-        "La traversée de l'océan", "Les bureaux", "La signature au café", "Le stade de papier"]
+        "La traversée de l'océan", "Les bureaux", "La signature au café", "Le stade de papier", "L'essai à Barcelone"]
 HERO = ["M1 : la serviette, et le prix qui monte", "la serviette de près, le stylo court", "le titre de la série sur la serviette",
         "M2 : le terrain, ROSARIO", "M3 : la toise qui s'arrête", "M3 puis M4 : la table de nuit", "M4 : tampon TROP CHER",
         "M5 : l'avion, 13 ANS", "M2 de près, puis M6 : les bureaux", "M6 : tampon EN ATTENTE", "M7 : 14 DÉCEMBRE 2000",
@@ -54,7 +54,7 @@ def main():
             waiting.append(i)
             im = Image.new("RGB", (756, 1344))
             d = ImageDraw.Draw(im)
-            hue = [(92, 60, 40), (150, 104, 60), (96, 84, 70), (40, 58, 88), (34, 86, 104), (70, 66, 72), (104, 70, 44), (28, 44, 80)][i - 1]
+            hue = [(92, 60, 40), (150, 104, 60), (96, 84, 70), (40, 58, 88), (34, 86, 104), (70, 66, 72), (104, 70, 44), (28, 44, 80), (150, 104, 60)][i - 1]
             for y in range(1344):
                 k = 1.15 - 0.75 * y / 1344
                 d.line([(0, y), (756, y)], fill=tuple(min(255, int(v * k)) for v in hue))
