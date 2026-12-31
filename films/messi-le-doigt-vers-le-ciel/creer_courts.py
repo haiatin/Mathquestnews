@@ -26,7 +26,7 @@ C = {   # titre, phrases, silence avant certaines phrases, plans (phrase, mot de
         (201, None, "p", "larmes", (.42, .45, 1), (.4, .42, .8), ("2007 · 2014 · 2015 · 2016", "quatre")),
         (31, None, "p", "finale14", (.6, .42, .84), (.6, .42, .7), ("2014", "quatorze")), (33, None, "s", "penalty", (.5, .55, .8), (.5, .6, .6), ("2015", "quinze")), (34, None, "s", "penalty", (.5, .6, .62), (.5, .68, .4), ("2016", "seize")),
         (35, None, "p", "larmes", (.4, .35, .6), (.4, .32, .48), None), (36, None, "p", "retour", (.66, .5, .95), (.7, .48, .75), None), (37, None, "s", "genoux", (.5, .5, 1), (.5, .55, .86), ("2021", "vingt et un")), (38, None, "s", "genoux", (.5, .58, .8), (.5, .62, .56), ("ENFIN", "enfin")),
-        (50, None, "v", "tireur:36", (.46, .5, .95), (.48, .5, .85), None), (50, "L'Argentine", "v", "coupe", (.5, .5, 1), (.5, .48, .86), ("CHAMPIONNE", "championne")), (202, None, "v", "deux", (.5, .5, 1), (.5, .5, .9), ("LE FILM COMPLET", "film"))]),
+        (50, None, "v", "tireur:36", (.46, .5, .95), (.48, .5, .85), ("2022", "Montiel")), (50, "L'Argentine", "v", "coupe", (.5, .5, 1), (.5, .48, .86), ("CHAMPIONNE", "championne")), (202, None, "v", "deux", (.5, .5, 1), (.5, .5, .9), ("LE FILM COMPLET", "film"))]),
 }
 SONS = dict(coeur=2, deception=1, explosion=2, fete=2, frappe=2, grave=1, match=2, nuit=2, quartier=1, sifflet=1, sifflet_final=2, tension=1, vent=1)
 
@@ -86,19 +86,19 @@ def son(n):
         if not brut: e = np.sqrt((x ** 2).mean(1).reshape(-1)[:len(x) // 2400 * 2400].reshape(-1, 2400).mean(1)); g /= np.sqrt((e[e > e.max() * .15] ** 2).mean())
         x *= (g * np.clip(s / fi, 0, 1) * np.clip((len(x) / SR - s) / fo, 0, 1))[:, None]; k = max(0, int(a * SR)); x = x[:N - k]; (A if piste is None else piste)[k:k + len(x)] += x
     mus = HERE / "musique"; full = TIM; hit_f = full[50]["start"] - .05; fin2 = hit_f - full[36]["start"] + .2; d2 = full[6]["start"] - 22.03; m = lambda nom, a, b, saut, db, fi=.4, fo=.4: pose(None, a, b, db, max(0, saut), fi, fo, M, mus / nom)
-    if 50 in Q: hit = L(50) - .05; pose("frappe", hit - .1, hit + .85, -17, 1.0, .005, .2); pose("explosion", hit + .42, E(50) + 4.0, -18, 0, .12, 3.2); m("explosion.mp3", hit, hit + 6.5, 0, -15, .01, 2.5); m("m3.mp3", hit + 4, fin, 0, -21, 2, .8)
+    if 50 in Q: hit = L(50) - .05; pose("frappe", hit - .1, hit + .85, -21, 1.0, .005, .2); pose("explosion", hit + .42, E(50) + 4.0, -21, 0, .5, 3.2); m("explosion.mp3", hit, hit + 6.5, 0, -22, .01, 2.5); m("m3.mp3", hit + 4, fin, 0, -21, 2, .8)
     if n == 1:
-        q = L(103); m("m2.mp3", 0, q - .12, fin2 - q, -17, .02, .06); m("m2.mp3", L(49) - .3, hit, fin2 - (hit - L(49) + .3), -19, .6, .1); pose("tension", 0, q - .15, -23, 2.6, .02, .06); pose("coeur", .3, q - .12, -21, 0, .2, .05); pose("coeur", L(4), hit - .15, -21, 0, .5, .05); pose("grave", E(103), E(103) + 2.5, -20, 0, .01, 1.2)
+        q = L(103); m("m2.mp3", 0, q - .12, fin2 - q, -19, .02, .06); m("m2.mp3", L(49) - .3, hit, fin2 - (hit - L(49) + .3), -19, .6, .1); pose("tension", 0, q - .15, -26, 2.6, .02, .06); pose("coeur", .3, q - .12, -21, 0, .2, .05); pose("coeur", L(4), hit - .15, -21, 0, .5, .05); pose("grave", E(103), E(103) + 2.5, -20, 0, .01, 1.2)
     if n == 2:
         m("m1.mp3", 0, L(15) - .1, 21, -20, .05, .8); m("m1.mp3", L(15) - .6, fin, full[15]["start"] - d2 + .6, -21, .8, .8); pose("quartier", L(9) - .3, L(15) - .6, -25, 0, .8, .8); pose("vent", mot(Q[15], "elle meurt") - .6, L(2) + .3, -23, 0, .8, .8); pose("grave", 0, 2.5, -20, 0, .01, 1.2); pose("fete", mot(Q[13], "trois"), E(13) + 1.8, -27, 0, .2, 1.2)
     if n == 3:
         m("m1.mp3", 0, E(34) + .1, full[31]["start"] - d2 - 4, -20, .05, .15); m("m2.mp3", L(36) - .2, hit - 5, 0, -20, .5, 1.0); m("m2.mp3", hit - 6, hit, fin2 - 6, -18, 1.0, .1); pose("grave", 0, 2.5, -20, 0, .01, 1.2); pose("match", L(37) - .3, L(38) + .3, -26, 0, .5, .8); pose("sifflet_final", L(38) - .2, L(38) + 2.6, -29, 0, .02, .6)
         pose("deception", mot(Q[31], "marque"), L(33) + .4, -23, 0, .1, 1); pose("deception", mot(Q[34], "rate"), L(35) - .1, -21, 0, .05, .5); pose("grave", mot(Q[35], "fini"), mot(Q[35], "fini") + 2.5, -22, 0, .01, 1.2); pose("fete", mot(Q[38], "il gagne") - .2, E(38) + .8, -22, 0, .3, .8)
     wavfile.write(D / "audio/fond.wav", SR, np.tanh(A + M))
-    subprocess.run([sys.executable, str(S / "mix_soundtrack.py"), "--project", str(D), "--voice", "audio/voix.wav", "--sfx", "audio/rien.wav", "--music", "audio/fond.wav", "--music-db", "2", "--duck-ratio", "3", "--duck-threshold", "0.04", "--music-eq-dip", "4", "--fade-in", "0.01", "--fade-out", "0.7", "--lufs", "-14", "--out", "audio/mix.m4a"], check=True); print(n, "durée", round(fin, 2))
+    subprocess.run([sys.executable, str(S / "mix_soundtrack.py"), "--project", str(D), "--voice", "audio/voix.wav", "--sfx", "audio/rien.wav", "--music", "audio/fond.wav", "--music-db", "-3", "--duck-ratio", "3", "--duck-threshold", "0.04", "--music-eq-dip", "4", "--fade-in", "0.01", "--fade-out", "0.7", "--lufs", "-14", "--out", "audio/mix.m4a"], check=True); print(n, "durée", round(fin, 2))
 
 
-def image(n, planche=False):
+def image(n, planche=False, debut=None, plan=0):
     import skia
     from PIL import Image, ImageFilter
     from captions import Captions
@@ -143,7 +143,7 @@ def image(n, planche=False):
         q = skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0, Y0 + HF - 430), skia.Point(0, Y0 + HF)], [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 190)])); cv.drawRect(D, q)
         if choc: cv.drawRect(D, skia.Paint(Color4f=skia.Color4f(1, .97, .9, .32 * choc ** 2)))
         if p["gros"] and t >= p["gros"][1]:
-            k = min(1, (t - p["gros"][1]) / .16); s = 1 + .35 * (1 - k) ** 2; gx, gy = W / 2, Y0 + (1010 if p["g"] == "c" else 610 if p["nom"] == "deux" else 235); cv.save(); cv.translate(gx, gy); cv.scale(s, s); L = p["gros"][0]; texte(cv, L, 0, 0, 250 if len(L) < 7 else 165, OR, k, W - 120); cv.restore()
+            k = min(1, (t - p["gros"][1]) / .16); s = 1 + .35 * (1 - k) ** 2; gx, gy = W / 2, Y0 + (1010 if p["g"] == "c" else 610 if p["nom"] == "deux" else 1010 if p["nom"] == "larmes" else 235); cv.save(); cv.translate(gx, gy); cv.scale(s, s); L = p["gros"][0]; texte(cv, L, 0, 0, 250 if len(L) < 7 else 165, OR, k, W - 120); cv.restore()
         if p["g"] == "p": f = skia.Font(police, 25); cv.drawString(f"PHOTO {R[p['nom']]['court']} · {R[p['nom']]['license']} · {R[p['nom']]['annee']}".upper(), 26, Y0 + 40, f, skia.Paint(Color4f=skia.Color4f(1, 1, 1, .85), AntiAlias=True))
         cv.restore(); cv.drawRect(skia.Rect.MakeXYWH(0, Y0 + HF, W * t / fin, 9), skia.Paint(Color4f=skia.Color4f(*OR, 1))); cv.drawRect(skia.Rect.MakeXYWH(0, Y0 - 5, W, 5), skia.Paint(Color4f=skia.Color4f(*OR, 1)))
         k = 1 + .06 * max(0, 1 - t / .35); cv.save(); cv.translate(W / 2, 250); cv.scale(k, k); texte(cv, c["titre"][0], 0, -62, 108, BL, 1, W - 100); texte(cv, c["titre"][1], 0, 52, 112, OR, 1, W - 100); cv.restore(); a = surf.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3].astype(np.float32); s = cap.layer(t)
@@ -154,10 +154,14 @@ def image(n, planche=False):
         T = [min(fin - .05, (p["t"] + p["fin"]) / 2 + .2) for p in P] + [0.02]; G = Image.new("RGB", (7 * 274, -(-len(T) // 7) * 486))
         for k, t in enumerate(sorted(T)): G.paste(Image.fromarray(dessine(t)).resize((270, 480)), (k % 7 * 274, k // 7 * 486))
         G.save(HERE / f"out/planche_{n}.jpg", quality=88); return print("planche", n, f"{fin:.1f} s")
+    if debut:                                        # ne refait qu'un plan : images brutes en PNG
+        pathlib.Path(debut).mkdir(parents=True, exist_ok=True); A, K = int(np.ceil(P[plan]["t"] * FPS)), int(np.ceil(P[plan]["fin"] * FPS))
+        for k in range(A, K): Image.fromarray(dessine(k / FPS)).save(f"{debut}/{k:04d}.png", compress_level=1)
+        return print(A, K)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(HERE / f"courts/{n}/audio/mix.m4a"), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(HERE / f"out/court_{n}.mp4")], stdin=subprocess.PIPE)
     for k in range(F): ff.stdin.write(dessine(k / FPS).tobytes())
     ff.stdin.close(); ff.wait(); print("court", n, F, "images")
 
 
 if __name__ == "__main__":
-    a = sys.argv[1]; voix() if a == "voix" else son(int(sys.argv[2])) if a == "son" else image(int(sys.argv[2]), a == "planche")
+    a = sys.argv[1]; voix() if a == "voix" else son(int(sys.argv[2])) if a == "son" else image(int(sys.argv[2]), a == "planche", sys.argv[3] if len(sys.argv) > 3 else None, int(sys.argv[4]) if len(sys.argv) > 4 else 0)

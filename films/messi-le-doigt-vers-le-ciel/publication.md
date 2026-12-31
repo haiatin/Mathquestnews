@@ -35,17 +35,17 @@ Maquettes, voix, musique et bruitages créés avec une IA. Carte : Natural Earth
 
 | Fichier | Titre | Texte |
 |---|---|---|
-| `court_1.mp4` (38 s) | À qui parle Messi avant le penalty ? | Regardez ses yeux au prochain but. #Messi #Argentine #Shorts |
-| `court_2.mp4` (51 s) | Deux mots de sa grand-mère ont tout changé | « Mets-le. » Tout part de là. #Messi #Football #Shorts |
-| `court_3.mp4` (50 s) | 4 finales perdues. Il a tout arrêté. | Puis il est revenu. #Messi #CoupeDuMonde #Shorts |
+| `vertical_1.mp4` (38 s) | À qui parle Messi avant le penalty ? | Regardez ses yeux au prochain but. #Messi #Argentine #Shorts |
+| `vertical_2.mp4` (51 s) | Deux mots de sa grand-mère ont tout changé | « Mets-le. » Tout part de là. #Messi #Football #Shorts |
+| `vertical_3.mp4` (50 s) | 4 finales perdues. Il a tout arrêté. | Puis il est revenu. #Messi #CoupeDuMonde #Shorts |
 
 Dans la description de chacune, garder : « Photos : Kirill Venediktov (soccer.ru) (CC BY-SA 3.0) · Bryan Berlin (CC BY-SA 4.0) · Danilo Borges / copa2014.gov.br (CC BY 3.0 br) · Agência Brasil (CC BY 3.0 br). Maquettes, voix et musique créées avec une IA. »
 
 ## Ordre conseillé
 
 1. Mettre en ligne le film, avec les sous-titres `captions.srt`.
-2. Le même jour, publier `court_1.mp4` et choisir le film comme « vidéo associée ».
-3. Publier `court_2.mp4` deux jours après, puis `court_3.mp4` encore deux jours après.
+2. Le même jour, publier `vertical_1.mp4` et choisir le film comme « vidéo associée ».
+3. Publier `vertical_2.mp4` deux jours après, puis `vertical_3.mp4` encore deux jours après.
 4. Regarder la courbe de rétention après une semaine : si beaucoup de gens partent avant 0:30, changer d'abord le titre et la miniature.
 
 **À chaque mise en ligne** : cocher « contenu modifié ou généré par IA » et garder la ligne « Photos » dans la description.
