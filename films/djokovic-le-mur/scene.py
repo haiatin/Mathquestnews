@@ -4,7 +4,7 @@
 Tous les temps viennent de la voix : L(i) = début de la phrase i, E(i) = sa fin, W(i, "mot") = le mot prononcé.
 """
 import json, pathlib
-from decor import (CARTE, CASES, COLS, CREAM, GOLD, LOOK, PH, PW, RANGS, RED, SKY, Balles, Beton, Bois, Chrono, Coeur, Compteur, Cri, Image, Poussiere, Rayons, Rideau, Suite, Tableau, Tirage, Titre, Vitrine, Voile, brique)
+from decor import (CARTE, CASES, COLS, CREAM, GOLD, LOOK, PH, PW, RANGS, RED, SKY, Balles, Beton, Bois, Chrono, Coeur, Compteur, Cri, Image, Poussiere, Rayons, Repere, Rideau, Suite, Tableau, Tirage, Titre, Vitrine, Voile, brique)
 from engine import Film, GeoMap, Route, Stamp, XMarker
 
 R = {r["id"]: r for r in json.loads((pathlib.Path(__file__).parent / "reelles.json").read_text())}
@@ -59,8 +59,8 @@ def build_film(doc):
     bel, kop = balk.place("Belgrade"), balk.place("Kopaonik"); bel2, mun = euro.place("Belgrade"), euro.place("Munich")
     M = {n: monde.place(n) for n in ("Belgrade", "Melbourne", "New York", "Pékin", "Riyad")}
 
-    def ville(p, nom, t, side="right", size=1.7, t_out=None):
-        add(XMarker(*p, nom, t, t_out, side=side, size=size, label_size=92))
+    def ville(p, nom, t, side="right", size=1.7, t_out=None, haut=0):
+        add((Repere if haut else XMarker)(*p, nom, t, t_out, side=side, size=size, label_size=92)).haut = haut
 
     # ================================================================ 1. La bombe d'hier
     anime("entree", (-1, "@bombe"), (L(2) - .35, "entree", 0, True, .5), (L(81) - .8, "@bombe"))
@@ -185,7 +185,7 @@ def build_film(doc):
     # ================================================================ 6. Le champion qui s'écroule
     mxy = {n: rel("monde", p) for n, p in M.items()}
     for a, b in ((L(37) - .4, L(38)), (L(60) - .5, L(61))): ville(M["Belgrade"], "BELGRADE", a, side="left", size=1.4, t_out=b)
-    for a, b in ((W(37, "Open") - .1, L(38)), (L(60) - .5, L(61)), (L(71) - .4, W(71, "À New"))): ville(M["Melbourne"], "MELBOURNE", a, side="left", size=1.4, t_out=b)
+    for a, b in ((W(37, "Open") - .1, L(38)), (L(60) - .5, L(61)), (L(71) - .4, W(71, "À New"))): ville(M["Melbourne"], "MELBOURNE", a, side="left", size=1.4, t_out=b, haut=300)
     add(Route(M["Belgrade"], M["Melbourne"], L(37) - .1, dur=1.4, bend=-.18, width=24, t_out=L(38), rgb=GOLD))
     plan(L(37) - .7, "monde", 1.02, 1.10, dx0=60, dx1=140, dy1=40, go=1.0)
     x, y = CASES["monde"]
@@ -220,7 +220,7 @@ def build_film(doc):
     add(Vitrine(CASES["quatre"], gc, ("OR OLYMPIQUE", "terre", "2024", W(63, "Sauf") - .1, W(67, "Il tombe"))))
     for t in (L(45) - .05, L(45) + .2, L(45) + .45): cue("pop", t, .5)
     plan(L(45) - .5, "quatre", 1.08, 1.11, dy0=-90, dy1=-120, go=.5)
-    plan(W(45, "Roland") - .4, "quatre", 1.45, 1.55, dx0=-440, dy0=-260, go=.7)
+    plan(W(45, "Roland") - .4, "quatre", 1.27, 1.32, dx0=-440, dy0=-190, dy1=-170, go=.7)
     anime("appel", (0, "appel", 0, False), (L(46) - .5, "appel"))
     plan(L(46) - .55, "appel", 1.0, 1.18, dx1=60, dy1=-40, go=.7)
     titre("appel", "MAI 2013", 0, -760, 230, L(46), t_out=W(46, "Concentre") - .1)
@@ -241,7 +241,7 @@ def build_film(doc):
     titre("lecon", "WIMBLEDON 2014", 0, -790, 240, W(51, "Wimbledonne") - .1, t_out=W(51, "Ce titre") - .5)
     titre("lecon", "« CE TITRE EST POUR ELLE »", 0, -790, 235, W(51, "Ce titre") - .05, rgb=GOLD, hit=.4)
     plan(L(52) - .45, "quatre", 1.08, 1.11, dy0=-90, dy1=-120, go=.7)
-    plan(W(52, "Roland") - .45, "quatre", 1.45, 1.35, dx0=-440, dy0=-260, go=.7)
+    plan(W(52, "Roland") - .45, "quatre", 1.27, 1.32, dx0=-440, dy0=-190, dy1=-170, go=.7)
     cue("impact", W(52, "enfin") - .08, .8)
     maquette("coeur"); add(Coeur(CASES["coeur"], W(53, "il dessine") - .1, 1.5, L(54)))
     plan(L(53) - .4, "coeur", 1.55, 1.05, dy0=60, dy1=0)
@@ -265,7 +265,7 @@ def build_film(doc):
     maquette("passeport")
     plan(L(59) - .45, "passeport", 1.0, 1.24, dx1=-150, dy1=170, go=.7)
     titre("passeport", "JANVIER 2022", 0, -535, 250, L(59) + .1, t_out=W(59, "L'Australie") + .3)
-    add(Stamp("VISA ANNULÉ", CASES["passeport"][0] - 760, CASES["passeport"][1] + 600, size=250, rot=-9, t_in=W(59, "annule") + .15, rgb=RED))
+    add(Stamp("VISA ANNULÉ", CASES["passeport"][0] - 760, CASES["passeport"][1] + 450, size=250, rot=-9, t_in=W(59, "annule") + .15, rgb=RED))
     add(Route(M["Melbourne"], M["Belgrade"], L(60) - .1, dur=1.3, bend=.20, width=24, t_out=L(61), rgb=RED)); add(Route(M["Belgrade"], M["Melbourne"], W(60, "il revient") - .1, dur=1.0, bend=.30, width=24, t_out=L(61), rgb=GOLD))
     plan(L(60) - .55, "monde", 1.06, 1.10, dx0=60, dx1=120, dy1=30, go=.8)
     x, y = CASES["monde"]
@@ -278,7 +278,7 @@ def build_film(doc):
 
     # ================================================================ 9. La terre de Paris
     plan(L(63) - .5, "quatre", 1.08, 1.11, dy0=-90, dy1=-120, go=.7)
-    plan(W(63, "Sauf") - .35, "quatre", 1.42, 1.62, dy0=350, dy1=420, go=.8)
+    plan(W(63, "Sauf") - .35, "quatre", 1.86, 1.96, dy0=525, dy1=555, go=.8)
     maquette("genou")
     plan(L(64) - .45, "genou", 1.0, 1.10, dx1=-60)
     titre("genou", "ÉTÉ 2024", -1080, -640, 260, L(64) + .1, t_out=W(64, "un genou"))
@@ -303,13 +303,13 @@ def build_film(doc):
     photo("ao26", .62)
     plan(L(70) - .35, "ao26", 1.22, 1.32, dy0=-120, dy1=-150, go=.6)
     titre("ao26", "MELBOURNE, 2026", 0, -720, 270, L(70) + .1, t_out=W(70, "Il devient") - .1); titre("ao26", "38 ANS", -860, -130, 400, W(70, "trente") - .1, t_out=W(70, "Il devient") - .1, rgb=GOLD, hit=.4)
-    titre("ao26", "BAT SINNER EN 5 SETS", 0, 340, 210, W(70, "Sinneur") - .1, t_out=W(70, "Il devient") - .1)
+    titre("ao26", "BAT SINNER EN 5 SETS", 0, 340, 210, W(70, "Sinneur") - .1, t_out=W(70, "Il devient") - .5)
     plan(W(70, "Il devient") - .3, "ao26", 1.55, 1.36, dy0=-170, dy1=-140, go=.9)
-    titre("ao26", "LE PLUS VIEUX FINALISTE", 0, 330, 230, W(70, "plus vieux") - .1, t_out=L(71) - .2, rgb=GOLD, hit=.5)
+    titre("ao26", "LE PLUS VIEUX FINALISTE", 0, 262, 230, W(70, "plus vieux") - .1, t_out=L(71) - .2, rgb=GOLD, hit=.5)
     a, b = mxy["Melbourne"], mxy["New York"]
     ville(M["New York"], "NEW YORK", W(71, "New York") - .1, size=1.4, t_out=L(72) + .3)
     plan(L(71) - .5, "monde", 1.35, 1.45, dx0=a[0] - 200, dy0=a[1], go=.8)
-    add(Titre("FINALE PERDUE", M["Melbourne"][0] - 760, M["Melbourne"][1] - 330, 210, W(71, "perd") - .05, W(71, "Certains"), rgb=RED, hit=.4))
+    add(Titre("FINALE PERDUE", M["Melbourne"][0] - 760, M["Melbourne"][1] - 610, 210, W(71, "perd") - .05, W(71, "À New") - .3, rgb=RED, hit=.4))
     plan(W(71, "À New") - .35, "monde", 1.35, 1.45, dx0=b[0] + 200, dy0=b[1], go=.9)
     add(Titre("1ER TOUR", M["New York"][0] + 330, M["New York"][1] - 270, 210, W(71, "premier") - .1, L(72), rgb=RED, hit=.4))
     add(Stamp("FINI ?", M["New York"][0] + 330, M["New York"][1] + 330, size=300, rot=-7, t_in=W(71, "fini") - .1, t_out=L(72), rgb=RED))

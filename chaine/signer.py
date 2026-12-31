@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ajoute la signature discrète de la chaîne sur une vidéo, sans toucher au son.
-  signer.py entree.mp4 sortie.mp4 [--max 68]      --max : taille maximale en Mo, réduit aussi en 720p (envoi TikTok depuis un téléphone)
+  signer.py entree.mp4 sortie.mp4 [--max 68] [--crf 18]      --max : taille maximale en Mo, réduit aussi en 720p (envoi TikTok depuis un téléphone)
 Verticale : le long du bord gauche, dans l'image. Horizontale : en bas à gauche."""
 import json, pathlib, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont
@@ -16,7 +16,7 @@ def marque(taille):
 
 
 def main():
-    a = sys.argv[1:]; mx = float(a[a.index("--max") + 1]) if "--max" in a else None; src, out = a[:2]
+    a = sys.argv[1:]; mx = float(a[a.index("--max") + 1]) if "--max" in a else None; q = a[a.index("--crf") + 1] if "--crf" in a else "18"; src, out = a[:2]
     i = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height:format=duration", "-of", "json", src], capture_output=True, text=True, check=True).stdout)
     w, h, s = i["streams"][0]["width"], i["streams"][0]["height"], float(i["format"]["duration"])
     if h > w: m = marque(int(h * .02)).rotate(90, expand=True); pos = (int(w * .022), int(h * .485 - m.height / 2))
@@ -28,7 +28,7 @@ def main():
             k = int(mx * 8e6 / s / 1000 - 135); deux = ["-b:v", f"{k}k", "-maxrate", f"{k * 3}k", "-bufsize", f"{k * 4}k", "-passlogfile", f"{t}/p"]
             subprocess.run(base + deux + ["-pass", "1", "-an", "-f", "null", "/dev/null"], check=True)
             subprocess.run(base + deux + ["-pass", "2", "-map", "0:a", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
-        else: subprocess.run(base + ["-crf", "18", "-map", "0:a", "-c:a", "copy", "-movflags", "+faststart", out], check=True)
+        else: subprocess.run(base + ["-crf", q, "-map", "0:a", "-c:a", "copy", "-movflags", "+faststart", out], check=True)
     print(out, f"{pathlib.Path(out).stat().st_size / 1e6:.1f} Mo", f"{s:.2f} s", flush=True)
 
 

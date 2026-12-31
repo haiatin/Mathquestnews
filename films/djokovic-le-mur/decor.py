@@ -5,7 +5,7 @@ Les outils communs (Image, Tirage, Titre, Compteur, Tableau…) viennent du film
 """
 import importlib.util, math, pathlib, random
 import skia
-from engine import Item, SAMPLING, Stamp, draw_text, ease_in_out, ease_out_back, ease_out_cubic, paint, partial_path, ramp
+from engine import Item, SAMPLING, Stamp, XMarker, draw_text, ease_in_out, ease_out_back, ease_out_cubic, paint, partial_path, ramp
 
 _s = importlib.util.spec_from_file_location("decor_messi", pathlib.Path(__file__).resolve().parent.parent / "messi-le-doigt-vers-le-ciel/decor.py")
 _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
@@ -237,3 +237,23 @@ class Rayons(Item):
             p.moveTo(x + n[0] * 120, y + n[1] * 120); p.lineTo(fin[0] + n[0] * 620, fin[1] + n[1] * 620); p.lineTo(fin[0] - n[0] * 620, fin[1] - n[1] * 620); p.lineTo(x - n[0] * 120, y - n[1] * 120); p.close()
             k = paint((255, 226, 160), 1, blur=140); k.setShader(skia.GradientShader.MakeLinear([skia.Point(x, y), skia.Point(*fin)], [skia.Color(255, 222, 150, int(120 * a)), skia.Color(255, 214, 140, 0)])); c.drawPath(p, k)
             c.drawCircle(x, y, 330, paint((255, 214, 130), .45 * a, blur=160)); c.drawCircle(x, y, 135, paint((255, 246, 216), a, blur=14))
+
+
+class Repere(XMarker):
+    """Repère de carte dont le nom est écrit plus haut que le point : pour une ville en bas de l'image, là où passent les sous-titres."""
+    haut = 300
+
+    def bounds(self, res):
+        r = super().bounds(res); r.outset(0, self.haut); return r
+
+    def draw(self, c, res, t):
+        nom, self.label = self.label, None
+        super().draw(c, res, t); self.label = nom
+        a = ramp(t, self.t_in, .35) * self.fade(t)
+        if a <= 0: return
+        k, s = self.k, 1 if self.side == "right" else -1; x0, y0 = self.x + s * 22 * k, self.y - 28 * k; tx, ty = self.x + s * 110 * k, self.y - self.haut
+        p = skia.Path(); p.moveTo(x0, y0); p.quadTo(x0 + s * 30 * k, ty + 90 * k, tx - s * 10 * k, ty + 14 * k)
+        c.drawPath(partial_path(p, ease_out_cubic(ramp(t, self.t_in + .15, .35))), paint(self.lrgb, .9 * a, stroke=5 * k))
+        n = len(nom) * ramp(t, self.t_in + .3, .05 * len(nom) + .1) + .999; cote = "left" if s > 0 else "right"; y = ty + self.ls * k * .36
+        draw_text(c, res, nom, tx + 4 * k, y + 7 * k, self.ls * k, "label", (0, 0, 0), .5 * a, .04, cote, reveal=n)
+        draw_text(c, res, nom, tx, y, self.ls * k, "label", self.lrgb, a, .04, cote, reveal=n)
