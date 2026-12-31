@@ -11,6 +11,8 @@
 | Mots clés de la chaîne | `youtube/mots_cles.txt` |
 | Audience | « Non, cette chaîne n'est pas conçue pour les enfants » : les figurines ressemblent à des jouets, mais les films parlent de guerre et de deuil |
 
+Titres, descriptions et commentaires de chaque vidéo : `films/<film>/youtube.txt` (`python chaine/textes_youtube.py`).
+
 Les images se refont avec `python chaine/creer_youtube.py`.
 
 **Pour chaque film** : version HD, titre et miniatures de `publication.md`, description `descriptions/film.txt`, sous-titres `captions.srt` en français, catégorie Sport, playlist « Films complets ».
