@@ -338,19 +338,18 @@ def build_film(doc):
     film.cam(W(15, "Lionel") - 0.02, *stade, 1.0)
     film.cam(E(15) + 0.95, stade[0], stade[1] - 60, 1.07, -0.3)
 
-    # ============================================================ 6. Le vrai Messi : trois photos libres, entières, créditées
+    # ============================================================ 6. Le vrai Messi : deux photos libres, entières, créditées
     album, p0 = fin, E(15) + 1.25
     add(Table(album))
     ax, ay = album
-    add(Photo("R2005", ax - 960, ay - 1700, 1780, -3.0, p0, "2005", "PHOTO JOSEP TOMÀS · CC BY-SA 4.0", 84))
-    add(Photo("R2011", ax + 960, ay - 1640, 1780, 2.6, p0 + 1.12, "2011", "PHOTO CHRISTOPHER JOHNSON · CC BY-SA 2.0", 84))
-    add(Photo("R2015", ax, ay + 400, 3120, -1.2, p0 + 2.24, "2015", "PHOTO JUSTINE MAGNY · CC BY-SA 2.0", 120))
-    film.cam(p0 + 0.12, ax - 900, ay - 1430, 1.66, -1.5)
-    film.cam(p0 + 0.95, ax - 900, ay - 1480, 1.73, -1.5)
-    film.cam(p0 + 1.30, ax + 900, ay - 1430, 1.66, 1.2)
-    film.cam(p0 + 2.05, ax + 900, ay - 1480, 1.73, 1.2)
-    film.cam(p0 + 2.45, ax, ay - 60, 0.985, 0.0)
-    film.cam(L(16) + 0.45, ax, ay - 60, 1.02, 0.0)
+    add(Photo("R2005", ax - 760, ay - 1700, 2100, -3.0, p0, "2005", "PHOTO JOSEP TOMÀS · CC BY-SA 4.0", 100))
+    add(Photo("R2011", ax + 760, ay + 230, 2100, 2.6, p0 + 1.45, "2011", "PHOTO CHRISTOPHER JOHNSON · CC BY-SA 2.0", 100))
+    film.cam(p0 + 0.12, ax - 700, ay - 1480, 1.42, -1.5)
+    film.cam(p0 + 1.20, ax - 700, ay - 1530, 1.49, -1.5)
+    film.cam(p0 + 1.62, ax + 700, ay + 440, 1.42, 1.2)
+    film.cam(p0 + 2.65, ax + 700, ay + 390, 1.49, 1.2)
+    film.cam(p0 + 3.15, ax, ay + 100, 0.93, 0.0)
+    film.cam(L(16) + 0.45, ax, ay + 100, 0.95, 0.0)
     add(CounterFR(*top(stade, 60), 1300, 672, W(14, "cent") - 0.35, dur=1.3, caption="BUTS POUR BARCELONE", rgb=GOLD, t_out=L(15) - 0.1))
     add(Title("LIONEL", *top(stade, -240), 900, W(15, "Lionel") - 0.08))
     add(Title("MESSI", *top(stade, 760), 1320, W(15, "Messi") - 0.12, rgb=GOLD, hit=0.9))

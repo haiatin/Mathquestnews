@@ -4,7 +4,6 @@
 - **Vraies photos de la fin**, montrées entières et sans retouche :
   - 2005 : Josep Tomàs, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [page de la photo](https://commons.wikimedia.org/wiki/File:Leo_messi_barce_2005.jpg)
   - 2011 : Christopher Johnson, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0), [page de la photo](https://commons.wikimedia.org/wiki/File:Lionel_Messi_Player_of_the_Year_3,_2011.jpg)
-  - 2015 : Justine Magny, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0), [page de la photo](https://commons.wikimedia.org/wiki/File:Messi_v_AS_Roma_2015.jpg)
 - **Serviette de près :** dessinée par le code du film. C'est une reconstitution : le texte résume le contenu connu du document, et les trois paraphes sont inventés.
 - **Voix :** « Paul K », créée avec ElevenLabs (eleven_v4).
 - **Musique :** créée avec ElevenLabs Music, calée sur la voix (`musique/composer.py`, `musique/niveaux.py`).

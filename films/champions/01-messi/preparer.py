@@ -21,8 +21,7 @@ HERO = ["M1 : la serviette, et le prix qui monte", "la serviette de près, le st
 GAPS = {3: 0.9, 7: 0.9, 13: 1.0, 15: 4.55}         # silences voulus ; après le nom, les vraies photos
 REELLES = [("R2005", "messi_2005.jpg", "Contre Málaga, 26 octobre 2005", "Josep Tomàs", "CC BY-SA 4.0", "Leo_messi_barce_2005.jpg"),
            ("R2011", "messi_2011.jpg", "Coupe du monde des clubs, 18 décembre 2011", "Christopher Johnson", "CC BY-SA 2.0",
-            "Lionel_Messi_Player_of_the_Year_3,_2011.jpg"),
-           ("R2015", "messi_2015.jpg", "Contre l'AS Rome, 5 août 2015", "Justine Magny", "CC BY-SA 2.0", "Messi_v_AS_Roma_2015.jpg")]
+            "Lionel_Messi_Player_of_the_Year_3,_2011.jpg")]
 TAKES = ["T01_accroche", "T02_enfant", "T03_attente", "T04_revelation"]
 
 
@@ -71,7 +70,7 @@ def main():
     for pid, f, what, author, lic, page in REELLES:              # vraies photos : ni recadrées, ni retouchées
         if not (PHOTOS / "reelles" / f).exists():
             waiting.append(pid)
-            Image.new("RGB", (1500, 1000) if pid == "R2015" else (1000, 1400), (90, 100, 110)).save(PHOTOS / f"attente_{pid}.png")
+            Image.new("RGB", (1000, 1400), (90, 100, 110)).save(PHOTOS / f"attente_{pid}.png")
         photos.append({"id": pid, "what": what, "kind": "raw", "file": f"attente_{pid}.png" if pid in waiting else f"reelles/{f}", "credit": author,
                        "license": lic, "source": f"https://commons.wikimedia.org/wiki/File:{page}", "license_ok": True})
     (HERE / "photos.json").write_text(json.dumps({"grade": "natural", "photos": photos}, ensure_ascii=False, indent=1))

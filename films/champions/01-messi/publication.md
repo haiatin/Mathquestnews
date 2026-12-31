@@ -6,7 +6,7 @@
 Une serviette en papier, quelques lignes au stylo bleu… et près d'un million de dollars. De qui parle-t-elle ? Réponse à la fin.
 Quel champion pour le prochain épisode ? 👇
 Maquettes, voix et musique créées avec une IA. La serviette vue de près est une reconstitution.
-Photos : Josep Tomàs (CC BY-SA 4.0), Christopher Johnson et Justine Magny (CC BY-SA 2.0), via Wikimedia Commons.
+Photos : Josep Tomàs (CC BY-SA 4.0), Christopher Johnson (CC BY-SA 2.0), via Wikimedia Commons.
 
 #football #histoire #sport #barcelone #lobjetdudestin
 
