@@ -62,6 +62,8 @@ Les crédits des photos ne sont pas dans l'image : ils doivent être **en entier
 
 **Titres à tester** : Son meilleur partenaire était un mur · L'enfant des bombes devenu le plus grand · 78 jours sous les bombes, 24 Grands Chelems
 
+**Miniatures YouTube à tester** : `miniature.jpg` (« 11 ans. Il joue ici. »), `miniature_b.jpg` (« Son partenaire : un mur »)
+
 **Description** : `descriptions/film.txt` ({len(FILM)} caractères) ; pour TikTok : `descriptions/film_tiktok.txt` ({len(TT.encode("utf-16-le")) // 2} caractères)
 
 **Commentaires à épingler**, juste après chaque publication :
