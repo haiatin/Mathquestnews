@@ -1,0 +1,7 @@
+{"maps": [
+ {"name": "balkans", "source": "films/messi-le-doigt-vers-le-ciel/assets/data/countries-50m.json", "object": "countries", "projection": {"type": "equirect", "lon0": 21, "lat0": 44.5},
+  "frame": [14, 41.6, 28, 47.2], "places": {"Belgrade": [44.79, 20.46], "Kopaonik": [43.28, 20.81]}},
+ {"name": "europe", "source": "films/messi-le-doigt-vers-le-ciel/assets/data/countries-50m.json", "object": "countries", "projection": {"type": "equirect", "lon0": 12, "lat0": 48},
+  "frame": [1, 41.6, 31, 52.9], "places": {"Belgrade": [44.79, 20.46], "Munich": [48.14, 11.58]}},
+ {"name": "monde", "source": "films/messi-le-doigt-vers-le-ciel/assets/data/countries-50m.json", "object": "countries", "projection": {"type": "equirect", "lon0": 12, "lat0": 20}, "drop": ["Antarctica"],
+  "frame": [-107, -54, 181, 84], "places": {"Belgrade": [44.79, 20.46], "Melbourne": [-37.81, 144.96], "New York": [40.71, -74.0], "Pékin": [39.9, 116.4], "Riyad": [24.71, 46.68], "Los Angeles": [34.05, -118.24]}}]}

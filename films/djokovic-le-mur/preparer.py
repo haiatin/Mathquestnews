@@ -24,7 +24,10 @@ def main():
     for nom, src in ({f.stem[:-2]: f.stem for f in E.glob("*_a.png")} | GARDE).items():
         f = PHOTOS / f"{nom}.jpg"; n += 1
         if not f.exists() or f.stat().st_mtime < (E / f"{src}.png").stat().st_mtime: Image.open(E / f"{src}.png").save(f, quality=95)
-    print(i, "lignes,", n, "maquettes")
+    ph = [{"id": f.stem, "kind": "photo", "file": f.name, "credit": "Maquette créée avec une IA (Nano Banana 3)", "license": "création", "license_ok": True} for f in sorted(PHOTOS.glob("*.jpg"))]
+    ph += [{"id": r["id"], "kind": "raw", "file": "reelles/" + r["file"], "what": r["what"], "credit": r["credit"], "license": r["license"], "source": r["source"], "license_ok": True} for r in json.loads((HERE / "reelles.json").read_text())]
+    (HERE / "photos.json").write_text(json.dumps({"grade": "natural", "photos": ph}, ensure_ascii=False, indent=1))
+    print(i, "lignes,", n, "maquettes,", len(ph), "images")
 
 
 if __name__ == "__main__":

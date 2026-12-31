@@ -1,0 +1,459 @@
+{
+ "grade": "natural",
+ "photos": [
+  {
+   "id": "appel",
+   "kind": "photo",
+   "file": "appel.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "billet",
+   "kind": "photo",
+   "file": "billet.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "bombe",
+   "kind": "photo",
+   "file": "bombe.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "carte",
+   "kind": "photo",
+   "file": "carte.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "chaise",
+   "kind": "photo",
+   "file": "chaise.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "coeur",
+   "kind": "photo",
+   "file": "coeur.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "couloir",
+   "kind": "photo",
+   "file": "couloir.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "coupe",
+   "kind": "photo",
+   "file": "coupe.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "coupe_or",
+   "kind": "photo",
+   "file": "coupe_or.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "depart",
+   "kind": "photo",
+   "file": "depart.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "dettes",
+   "kind": "photo",
+   "file": "dettes.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "deux",
+   "kind": "photo",
+   "file": "deux.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "entree",
+   "kind": "photo",
+   "file": "entree.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "etreinte",
+   "kind": "photo",
+   "file": "etreinte.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "famille",
+   "kind": "photo",
+   "file": "famille.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "fond",
+   "kind": "photo",
+   "file": "fond.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "frappe",
+   "kind": "photo",
+   "file": "frappe.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "gateau",
+   "kind": "photo",
+   "file": "gateau.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "genou",
+   "kind": "photo",
+   "file": "genou.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "grillage",
+   "kind": "photo",
+   "file": "grillage.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "herbe",
+   "kind": "photo",
+   "file": "herbe.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "herbes",
+   "kind": "photo",
+   "file": "herbes.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "immeuble",
+   "kind": "photo",
+   "file": "immeuble.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "jelena",
+   "kind": "photo",
+   "file": "jelena.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "lampe",
+   "kind": "photo",
+   "file": "lampe.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "lecon",
+   "kind": "photo",
+   "file": "lecon.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "miroir",
+   "kind": "photo",
+   "file": "miroir.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "mur",
+   "kind": "photo",
+   "file": "mur.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "objets",
+   "kind": "photo",
+   "file": "objets.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "or",
+   "kind": "photo",
+   "file": "or.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "passeport",
+   "kind": "photo",
+   "file": "passeport.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "piscine",
+   "kind": "photo",
+   "file": "piscine.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "pizzeria",
+   "kind": "photo",
+   "file": "pizzeria.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "plie",
+   "kind": "photo",
+   "file": "plie.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "rue",
+   "kind": "photo",
+   "file": "rue.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "ruines",
+   "kind": "photo",
+   "file": "ruines.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "sac",
+   "kind": "photo",
+   "file": "sac.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "salon",
+   "kind": "photo",
+   "file": "salon.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "soir",
+   "kind": "photo",
+   "file": "soir.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "stade",
+   "kind": "photo",
+   "file": "stade.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "tele",
+   "kind": "photo",
+   "file": "tele.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "troue",
+   "kind": "photo",
+   "file": "troue.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "vestiaire",
+   "kind": "photo",
+   "file": "vestiaire.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "or_paris",
+   "kind": "raw",
+   "file": "reelles/or_paris.jpg",
+   "what": "Paris, 4 août 2024 : la médaille d'or",
+   "credit": "Andymiah",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Paris_2024_Olympic_Games.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "herbe_vraie",
+   "kind": "raw",
+   "file": "reelles/herbe_vraie.jpg",
+   "what": "Wimbledon, 1er juillet 2011 : il goûte l'herbe après sa demi-finale",
+   "credit": "Carine06 from UK",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Carine06_-_%22I_love_this_grass.%22.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "wimbledon11",
+   "kind": "raw",
+   "file": "reelles/wimbledon11.jpg",
+   "what": "Wimbledon, 3 juillet 2011 : après son premier titre",
+   "credit": "Ank Kumar",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2011_Novak_Djokovic_after_his_first_Wimbledon_Championship_win,_London,_UK_Ank_Kumar_,_Infosys_Limited_03.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "nadal16",
+   "kind": "raw",
+   "file": "reelles/nadal16.jpg",
+   "what": "Avec Rafael Nadal, 13 mai 2016",
+   "credit": "JC",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nadal_vs_djokovic_at_net_(26948564122).jpg",
+   "license_ok": true
+  },
+  {
+   "id": "ao26",
+   "kind": "raw",
+   "file": "reelles/ao26.jpg",
+   "what": "Open d'Australie, 19 janvier 2026",
+   "credit": "QWisps",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Djokovic_AO26_R1.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "miami25",
+   "kind": "raw",
+   "file": "reelles/miami25.jpg",
+   "what": "Miami, 25 mars 2025",
+   "credit": "Vbrunophotog",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_at_2025_Miami_Open.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "rg23",
+   "kind": "raw",
+   "file": "reelles/rg23.jpg",
+   "what": "Roland-Garros, 4 juin 2023",
+   "credit": "350z33",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2023RGNovakDjokovic.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "podium23",
+   "kind": "raw",
+   "file": "reelles/podium23.jpg",
+   "what": "Roland-Garros, 11 juin 2023 : la remise des prix",
+   "credit": "Partynia",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Siegerehrung_French_Open_2023.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "or_paris2",
+   "kind": "raw",
+   "file": "reelles/or_paris2.jpg",
+   "what": "Paris, 4 août 2024",
+   "credit": "Andymiah",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_2024_Paris_Olympics.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "suisse26",
+   "kind": "raw",
+   "file": "reelles/suisse26.jpg",
+   "what": "Bâle, 29 octobre 2026",
+   "credit": "Skyscraper2010",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Swiss_Indoors_2026_1_(cropped).jpg",
+   "license_ok": true
+  },
+  {
+   "id": "newyork23",
+   "kind": "raw",
+   "file": "reelles/newyork23.jpg",
+   "what": "New York, 26 août 2023, à l'entraînement",
+   "credit": "Amaury Laporte",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Practicing_Tennis_01.jpg",
+   "license_ok": true
+  }
+ ]
+}
