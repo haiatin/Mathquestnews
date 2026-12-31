@@ -34,6 +34,10 @@ def build_film(doc):
     def maquette(nom, fichier=None, cy=0.5, voile=170, or_=False):
         add(Image(fichier or nom, CASES[nom], cy, voile)); add(Poussiere(CASES[nom], sum(map(ord, nom)), n=54 if or_ else 26, or_=or_))
 
+    def animee(nom, *plages, or_=False):
+        """Une maquette qui bouge : (instant, suite d'images, première image, joue)."""
+        add(Video(CASES[nom], [(*q, 0, True)[:4] if len(q) == 2 else q for q in plages])); add(Poussiere(CASES[nom], sum(map(ord, nom)), n=54 if or_ else 26, or_=or_))
+
     def credit(i):
         return f"PHOTO {R[i]['court']} · {R[i]['license']}".upper()
 
@@ -57,11 +61,23 @@ def build_film(doc):
         add(XMarker(*p, nom, t, side=side, size=size, label_size=92))
 
     # ================================================================ 1. Le geste
-    maquette("ciel"); maquette("mamie")
+    # L'accroche : on commence sur le penalty de 2022, coupé juste avant la frappe
+    hit = L(50) - 0.05
+    animee("tireur", (1.0, "tireur_lent"), (L(47) - 1, "tireur", 0, False), (hit - 1.2, "tireur"))
+    animee("ciel", (L(102) - 0.3, "ciel"), (L(3) - 0.4, "ciel_lent", 144, True), (L(48) - 0.45, "ciel_lent")); animee("mamie", (L(4) - 0.6, "mamie"))
+    plan(-1, "tireur", 1.06, 1.32, dx0=60, dy0=0, dx1=200, dy1=40, go=0.9)
+    titre("tireur", "UN SEUL PENALTY", 80, -560, 430, -0.3, t_out=W(101, "Et l'Argentine") - .1, rgb=GOLD)
+    titre("tireur", "CHAMPIONNE DU MONDE", 200, -510, 330, W(101, "championne") - .1, t_out=L(102) - .2)
+    cue("impact", 0.03, .9)
+    plan(L(102) - 0.42, "ciel", 1.0, 1.16, dy1=-60, go=.45)
+    plan(W(102, "Et il") - .2, "ciel", 1.5, 1.72, dy0=-60, dy1=-110, go=.9)
+    titre("ciel", "« ... »", 0, -400, 400, W(102, "murmure") - .05, t_out=L(103) - .3, rgb=GOLD)
     geste = R["geste"]
     plein("geste", "geste", cy=geste.get("cy", 0.3))
     fx, fy = geste.get("main", (0, -500))
-    plan(-1, "geste", 1.5, 1.42, dx0=fx, dy0=fy, go=0.9)
+    plan(L(103) - 0.36, "geste", 1.85, 1.95, dx0=fx, dy0=fy, go=0.4)
+    titre("geste", "À QUI PARLE-T-IL ?", fx - 10, fy - 245, 265, L(103) + .02, t_out=L(1) - .3, rgb=GOLD, hit=.9)
+    plan(L(1) - 0.35, "geste", 1.5, 1.42, dx0=fx, dy0=fy, go=0.9)
     plan(L(2) - 0.1, "geste", 1.0, 1.10, dy1=-60, go=1.4)
     plan(L(3) - 0.35, "ciel", 1.0, 1.05, go=0.7)
     plan(W(3, "femme") - 0.3, "ciel", 1.42, 1.62, dy0=-380, dy1=-520, go=1.5)
@@ -70,6 +86,8 @@ def build_film(doc):
     plan(L(5) - 0.1, "mamie", 1.0, 1.05, go=1.2)
     titre("mamie", "LE DOIGT VERS LE CIEL", 0, -600, 455, W(5, "monde") - 0.1, hit=0.6)
     cue("impact", W(5, "Lionel"), 0.4)
+    plan(L(104) - 0.3, "terrain", 1.24, 1.42, dx0=-120, dy0=40, dx1=-240, dy1=60, go=0.7)
+    titre("terrain", "2 MOTS", 330, -350, 380, W(104, "deux") - .1, t_out=L(6) - .3, rgb=GOLD, hit=.7)
 
     # ================================================================ 2. Rosario
     ville(ros, "ROSARIO", L(6) + 0.1)
@@ -82,7 +100,7 @@ def build_film(doc):
     plan(W(6, "naît") - 0.4, "maison", 1.28, 1.36, dx0=-800, dy0=-30, go=0.7)
     plan(L(7) + 0.2, "maison", 1.02, 1.06, dy0=-30, go=0.9)
     titre("maison", "LA MAISON DE SON ENFANCE", 0, -840, 150, L(7) + 0.7, rgb=GOLD)
-    maquette("classe"); maquette("terrain"); maquette("banc")
+    maquette("classe"); maquette("terrain"); animee("banc", (W(15, "elle meurt") - .9, "banc"))
     plan(L(8) - 0.3, "classe", 1.0, 1.24, dx1=60, dy1=180)
     plan(L(9) - 0.35, "terrain", 1.0, 1.06)
     titre("terrain", "GRANDOLI · 1991", 0, -640, 360, W(9, "Grandoli") - 1.2, t_out=L(10) - 0.2)
@@ -106,7 +124,8 @@ def build_film(doc):
     plan(E(15) + 0.2, "banc", 1.36, 1.62, dx0=60, dy0=60, dx1=40, dy1=-60, go=2.2)
 
     # ================================================================ 3. L'enfant trop petit
-    for n in ("jongle", "toise", "soin", "ocean", "serviette"):
+    animee("jongle", (L(17) - .5, "jongle")); animee("ocean", (W(20, "père") - .6, "ocean"), (L(61) - .4, "ocean_lent"))
+    for n in ("toise", "soin", "serviette"):
         maquette(n)
     plan(L(17) - 0.5, "jongle", 1.0, 1.10, dy1=40, go=0.8)
     titre("jongle", "NEWELL'S", 0, -620, 360, W(17, "Newell") + 0.1, t_out=W(17, "stade") - 0.3)
@@ -149,7 +168,7 @@ def build_film(doc):
     titre("fete2009", "6 / 6", 1150, -300, 540, W(25, "Six") - .05, rgb=GOLD, hit=0.6)
     titre("fete2009", "TROPHÉES EN 2009", 1150, -90, 150, W(25, "Six") + .2)
     titre("fete2009", "1ER BALLON D'OR", 1150, 330, 200, W(25, "premier") - .05, rgb=GOLD)
-    add(Video("campnou", CASES["p2012"], L(26) - 0.6, cy=.5, credit="VIDÉO MARC CLUET · CC BY 3.0 · 24 AVRIL 2012"))      # une vraie vidéo, filmée des tribunes
+    add(Video(CASES["p2012"], [(L(26) - 0.6, "campnou", 0, True)], voile=150, credit="IMAGE TIRÉE DE LA VIDÉO DE MARC CLUET · CC BY 3.0 · 24 AVRIL 2012"))      # une vraie vidéo, filmée des tribunes
     plan(L(26) - 0.35, "p2012", 1.0, 1.08, dy0=-20)
     titre("p2012", "2012", -1130, 40, 760, L(26) + .15, t_out=W(26, "Quatre") + .1)
     v = Voile(CASES["p2012"], W(26, "buts") - .3, .6, .5); v.z = 8; add(v)                     # sous la photo, au-dessus de la vidéo
@@ -164,7 +183,7 @@ def build_film(doc):
     # ================================================================ 5. La blessure bleue et blanche
     for n in ("argentine", "rouge", "pekin"):
         add(Bois(CASES[n]))
-    tirage("argentine", "arg2007", 0, -190, 1780, -1.6, L(28) + .3)
+    tirage("argentine", "arg2007", 0, -170, 990, -1.6, L(28) + .3, fs=60)
     plan(L(28) - 0.4, "argentine", 1.0, 1.14, dy0=-40, dy1=-80, go=0.8)
     add(Carton(CASES["rouge"][0] + 950, CASES["rouge"][1] - 130, 1250, W(29, "Carton") - .1))
     titre("rouge", "17 AOÛT 2005", -850, -480, 340, L(29) + .3)
@@ -231,10 +250,9 @@ def build_film(doc):
     pays("Qatar", L(43) + .5, GOLD, .9)
     add(Route(par, qat, L(43) - .2, dur=1.3, bend=-.14, width=42, rgb=GOLD))
     plan(L(43) - 0.8, mil(par, qat, .55), 0.34, 0.42, dy0=100, go=1.0)
-    add(Bois(CASES["qatar"]))
-    tirage("qatar", "qatar", -700, -170, 2050, -1.8, W(43, "cinquième") - .2)
+    maquette("qatar", "penalty"); add(Voile(CASES["qatar"], 0, .1, .25))
     plan(W(43, "Sa cinq") - .3, "qatar", 1.0, 1.04, dy0=-20)
-    titre("qatar", "5E MONDIAL", 1130, -260, 270, W(43, "cinquième")); titre("qatar", "35 ANS", 1130, 240, 420, W(43, "trente") - .1, rgb=GOLD, hit=.5)
+    titre("qatar", "5E COUPE DU MONDE", 0, -560, 360, W(43, "cinquième") - .1); titre("qatar", "35 ANS", 0, -60, 640, W(43, "trente") - .1, rgb=GOLD, hit=.5)
     q = W(45, "ne perd") - .2
     res = [("ARGENTINE", "1 – 2", "ARABIE SAOUDITE", W(44, "défaite") - .1, RED), ("ARGENTINE", "2 – 0", "MEXIQUE", q, GOLD), ("ARGENTINE", "2 – 0", "POLOGNE", q + .22, GOLD), ("ARGENTINE", "2 – 1", "AUSTRALIE", q + .44, GOLD),
            ("ARGENTINE", "2 – 2", "PAYS-BAS (TIRS AU BUT)", q + .66, GOLD), ("ARGENTINE", "3 – 0", "CROATIE", q + .88, GOLD)]
@@ -247,17 +265,17 @@ def build_film(doc):
     plan(L(46) - 0.35, "finale22", 1.0, 1.10)
     titre("finale22", "18 DÉCEMBRE 2022", 0, -640, 300, L(46) + .15, t_out=W(46, "Trois") - .3)
     titre("finale22", "ARGENTINE 3 – 3 FRANCE", 0, -580, 360, W(46, "Trois") - .1, rgb=GOLD, hit=.6)
-    maquette("tireur"); maquette("coupe", or_=True)
+    animee("coupe", (W(50, "L'Argentine") - .3, "coupe"), or_=True)
     plan(L(47) - 0.35, "tireur", 1.0, 1.20, dx1=-60, dy1=80)
     x, y = CASES["ciel"]
     et = (x, y - 852)
     plan(L(48) - 0.45, "ciel", 1.05, 1.20, dy0=300, dy1=150, go=.9)
-    titre("ciel", "« ÇA PEUT ÊTRE AUJOURD'HUI »", 0, -80, 270, W(48, "peut") - .15, t_out=L(49) - .2)
+    titre("ciel", "« ÇA PEUT ÊTRE AUJOURD'HUI »", 0, -335, 270, W(48, "peut") - .15, t_out=L(49) - .2)
     plan(L(49) - 0.2, "ciel", 1.45, 1.75, dy0=-380, dy1=-600, go=1.6)
     titre("ciel", "« MAMIE » ?", 0, -330, 330, W(49, "mamie") - .1, t_out=W(49, "Lui"), rgb=GOLD)
-    plan(L(50) - 0.45, "tireur", 1.1, 1.2, dx0=260, dy0=30, go=.45)
+    plan(L(50) - 1.05, "tireur", 1.1, 1.22, dx0=260, dy0=30, go=.45)
     plan(W(50, "L'Argentine") - .35, "coupe", 1.0, 1.04, go=.5)
-    add(Stamp("CHAMPION DU MONDE", CASES["coupe"][0], CASES["coupe"][1] - 690, size=290, rot=-2, t_in=W(50, "championne") - .05, rgb=GOLD))
+    add(Stamp("CHAMPION DU MONDE", CASES["coupe"][0], CASES["coupe"][1] - 755, size=270, rot=-2, t_in=W(50, "championne") - .05, rgb=GOLD))
     cue("impact", L(50) + .02, .6)
 
     # ================================================================ 8. Miami
@@ -299,7 +317,7 @@ def build_film(doc):
     plan(W(60, "Mais") - .2, "lettre", 1.35, 1.55, dx0=-180, dy0=220, go=1.3)
     add(Voile(CASES["lettre"], W(60, "Son père") - .3, 1.4, .30))
     plan(L(61) - 0.45, "ocean", 1.10, 1.28, dx0=60, dy0=80, dx1=20, dy1=220, go=1.0)
-    titre("ocean", "JORGE MESSI", 820, -330, 250, L(61) + .6)
+    titre("ocean", "JORGE MESSI", 690, 560, 300, L(61) + .6)
     citation = [("« Me vacié, ya no tengo más para dar. »", -320, 250, W(62, "Je me") - .1, 1.5), ("Je me suis vidé. Je n'ai plus rien à donner.", 260, 200, W(62, "Je me") + 1.0, 1.4)]
     add(Lettre(CASES["citation"], citation))
     cue("pencil", W(62, "Je me"), .7); cue("pencil", W(62, "Je n'ai"), .6)
@@ -329,7 +347,7 @@ def build_film(doc):
     plan(L(69) - 0.35, "miami25", 1.0, 1.10, dx1=R["nycfc"].get("dx", 0))
     titre("miami25", "2028", R["nycfc"].get("tx", 1000), 0, 640, W(69, "deux mille") + .3, rgb=GOLD, hit=.5)
     plan(L(70) - 0.45, "geste", 1.08, 1.55, dx1=fx, dy1=fy, go=.9)
-    maquette("deux")
+    animee("deux", (L(71) - .5, "deux"))
     plan(L(71) - 0.5, "deux", 1.0, 1.14, dy1=-160, go=.9)
     end = doc.duration
     x, y = CASES["deux"]
@@ -338,7 +356,7 @@ def build_film(doc):
     haut = -3.5 * 2870 - PH / 2
     add(Etoile(-1000, haut - 3700, 640, tr + .5)); add(Etoile(1000, haut - 4200, 640, tr + .7, ph=1.6))
     add(Titre("LE DOIGT VERS LE CIEL", 0, haut - 750, 2300, tr + .9, rgb=GOLD, sfx=False))
-    add(Titre("MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA · PHOTOS ET VIDÉO RÉELLES CRÉDITÉES", 0, -haut + 1300, 860, tr + 1.2, sfx=False))
+    add(Titre("MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA · PHOTOS RÉELLES CRÉDITÉES", 0, -haut + 1300, 860, tr + 1.2, sfx=False))
 
     plans.sort(key=lambda p: p[0]); film.plans = plans
     for i, (t, go, a, b) in enumerate(plans):

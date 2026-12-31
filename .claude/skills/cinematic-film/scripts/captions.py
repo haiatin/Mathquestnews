@@ -44,7 +44,9 @@ def words_with_times(seg):
     """[(word as displayed, start time)] for one line: display text, spoken-text timing."""
     disp = []
     for w in seg["caption"].replace('"', "").split():
-        if w in ":;!?" and disp:                     # French puts a space before these: keep them on the word
+        if disp and (w in ":;!?" or w[0] == "»"):    # French puts a space before these: keep them on the word
+            disp[-1] += "\u00a0" + w
+        elif disp and disp[-1] == "«":               # and after an opening quote
             disp[-1] += "\u00a0" + w
         else:
             disp.append(w)

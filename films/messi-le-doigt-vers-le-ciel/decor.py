@@ -69,21 +69,24 @@ class Image(Case):
 
 
 class Video(Image):
-    """Une vraie vidéo, plein cadre : images de assets/prep/video/<clé>/0001.jpg…, à 30 images par seconde. Figée avant et après l'extrait."""
+    """Une vidéo plein cadre : images de assets/prep/video/<suite>/0001.jpg…, à 30 images par seconde.
 
-    def __init__(self, key, at, t_debut, cy=0.5, voile=150, credit=None):
-        super().__init__(key, at, cy, voile, credit)
-        self.t0, self.vues, self.n = t_debut, {}, None
+    plages = [(instant, suite, première image, joue)] ; avant, entre et après les extraits, l'image reste figée."""
+
+    def __init__(self, at, plages, cy=0.5, voile=170, credit=None):
+        super().__init__(None, at, cy, voile, credit)
+        self.plages, self.nb, self.vue = sorted(plages), {}, (None, None)
 
     def fond(self, c, res, t, r):
-        d = res.prep / "video" / self.key
-        if self.n is None:
-            self.n = len(list(d.glob("*.jpg")))
-        k = 1 + max(0, min(self.n - 1, int(round((t - self.t0) * 30))))
-        if k not in self.vues:                                    # une seule image gardée en mémoire
-            self.vues = {k: skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(str(d / f"{k:04d}.jpg"))).withDefaultMipmaps()}
-        im = self.vues[k]; res.imgs["video_" + self.key] = im; cle, self.key = self.key, "video_" + self.key
-        super().fond(c, res, t, r); self.key = cle
+        t0, suite, i0, joue = next((q for q in reversed(self.plages) if q[0] <= t + 1e-6), self.plages[0])
+        d = res.prep / "video" / suite
+        if suite not in self.nb:
+            self.nb[suite] = len(list(d.glob("*.jpg")))
+        k = 1 + max(0, min(self.nb[suite] - 1, i0 + (max(0, int(round((t - t0) * 30))) if joue else 0)))
+        if self.vue[0] != (suite, k):                             # une seule image gardée en mémoire par panneau
+            self.vue = ((suite, k), skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(str(d / f"{k:04d}.jpg"))).withDefaultMipmaps())
+        self.key = f"video {self.x:.0f} {self.y:.0f}"; res.imgs[self.key] = self.vue[1]
+        super().fond(c, res, t, r)
 
 
 class Bois(Case):

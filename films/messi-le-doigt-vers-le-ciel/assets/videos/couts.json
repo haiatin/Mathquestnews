@@ -1,0 +1,242 @@
+[
+ {
+  "fichier": "tireur_a.mp4",
+  "secondes": 3,
+  "dollars": 0.21,
+  "usage": {
+   "total_tokens": 19217,
+   "total_input_tokens": 1229,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 129
+    },
+    {
+     "modality": "image",
+     "tokens": 1100
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 17376,
+   "output_tokens_by_modality": [
+    {
+     "modality": "video",
+     "tokens": 17376
+    }
+   ],
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 612,
+   "initial_input_tokens": 1229
+  }
+ },
+ {
+  "fichier": "banc_a.mp4",
+  "secondes": 5,
+  "dollars": 0.35,
+  "usage": {
+   "total_tokens": 30785,
+   "total_input_tokens": 1237,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 1100
+    },
+    {
+     "modality": "text",
+     "tokens": 137
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 28960,
+   "output_tokens_by_modality": [
+    {
+     "modality": "video",
+     "tokens": 28960
+    }
+   ],
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 588,
+   "initial_input_tokens": 1237
+  }
+ },
+ {
+  "fichier": "ciel_a.mp4",
+  "secondes": 6,
+  "dollars": 0.42,
+  "usage": {
+   "total_tokens": 36491,
+   "total_input_tokens": 1234,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 134
+    },
+    {
+     "modality": "image",
+     "tokens": 1100
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 34752,
+   "output_tokens_by_modality": [
+    {
+     "modality": "video",
+     "tokens": 34752
+    }
+   ],
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 505,
+   "initial_input_tokens": 1234
+  }
+ },
+ {
+  "fichier": "mamie_a.mp4",
+  "secondes": 7,
+  "dollars": 0.49,
+  "usage": {
+   "total_tokens": 42931,
+   "total_input_tokens": 1245,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 145
+    },
+    {
+     "modality": "image",
+     "tokens": 1100
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 40544,
+   "output_tokens_by_modality": [
+    {
+     "modality": "video",
+     "tokens": 40544
+    }
+   ],
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 1142,
+   "initial_input_tokens": 1245
+  }
+ },
+ {
+  "fichier": "ocean_a.mp4",
+  "secondes": 4,
+  "dollars": 0.28,
+  "usage": {
+   "total_tokens": 24699,
+   "total_input_tokens": 1239,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 1100
+    },
+    {
+     "modality": "text",
+     "tokens": 139
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 23168,
+   "output_tokens_by_modality": [
+    {
+     "modality": "video",
+     "tokens": 23168
+    }
+   ],
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 292,
+   "initial_input_tokens": 1239
+  }
+ },
+ {
+  "fichier": "jongle_a.mp4",
+  "secondes": 5,
+  "dollars": 0.35,
+  "usage": {
+   "total_tokens": 31118,
+   "total_input_tokens": 1237,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 137
+    },
+    {
+     "modality": "image",
+     "tokens": 1100
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 28960,
+   "output_tokens_by_modality": [
+    {
+     "modality": "video",
+     "tokens": 28960
+    }
+   ],
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 921,
+   "initial_input_tokens": 1237
+  }
+ },
+ {
+  "fichier": "coupe_a.mp4",
+  "secondes": 5,
+  "dollars": 0.35,
+  "usage": {
+   "total_tokens": 31117,
+   "total_input_tokens": 1235,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 1100
+    },
+    {
+     "modality": "text",
+     "tokens": 135
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 28960,
+   "output_tokens_by_modality": [
+    {
+     "modality": "video",
+     "tokens": 28960
+    }
+   ],
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 922,
+   "initial_input_tokens": 1235
+  }
+ },
+ {
+  "fichier": "deux_a.mp4",
+  "secondes": 5,
+  "dollars": 0.35,
+  "usage": {
+   "total_tokens": 30689,
+   "total_input_tokens": 1235,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 135
+    },
+    {
+     "modality": "image",
+     "tokens": 1100
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 28960,
+   "output_tokens_by_modality": [
+    {
+     "modality": "video",
+     "tokens": 28960
+    }
+   ],
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 494,
+   "initial_input_tokens": 1235
+  }
+ }
+]

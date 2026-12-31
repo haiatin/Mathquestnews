@@ -97,13 +97,13 @@
  {
   "id": "arg2007",
   "file": "arg2007.jpg",
-  "what": "Messi à la Copa América 2007",
-  "credit": "nica*",
-  "court": "nica*",
-  "annee": "2007",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Copa_Am%C3%A9rica_Messi_(854348141).jpg",
-  "titre": "Copa América Messi (854348141).jpg"
+  "what": "Messi pendant la finale Argentine-Espagne, 19 juillet 2026",
+  "credit": "Bryan Berlin",
+  "court": "Bryan Berlin",
+  "annee": "2026",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Spain_19_July_2026-228.jpg",
+  "titre": "Lionel Messi Argentina v Spain 19 July 2026-228.jpg"
  },
  {
   "id": "pekin",
@@ -160,13 +160,13 @@
  {
   "id": "psg",
   "file": "psg.jpg",
-  "what": "Messi avec le PSG, 24 octobre 2021",
-  "credit": "Bigmatbasket",
-  "court": "Bigmatbasket",
-  "annee": "2021",
+  "what": "Messi avec le PSG, août 2022 (détail de la photo suivante)",
+  "credit": "Liondartois",
+  "court": "Liondartois",
+  "annee": "2022",
   "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_-_PSG_v_OM_-_24_October_2021.jpg",
-  "titre": "Lionel Messi - PSG v OM - 24 October 2021.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Messi_Neymar_Mbapp%C3%A9_PSG_2022.jpg",
+  "titre": "Messi Neymar Mbappé PSG 2022.jpg"
  },
  {
   "id": "trio",
@@ -180,17 +180,6 @@
   "titre": "Messi Neymar Mbappé PSG 2022.jpg",
   "cy": 0.25,
   "dx": -200
- },
- {
-  "id": "qatar",
-  "file": "qatar.jpg",
-  "what": "Messi après la victoire contre le Mexique, 26 novembre 2022",
-  "credit": "Hossein Zohrevand",
-  "court": "Hossein Zohrevand",
-  "annee": "2022",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Argentina_vs_mexico_messi_celebra_con_tribuna.jpg",
-  "titre": "Argentina vs mexico messi celebra con tribuna.jpg"
  },
  {
   "id": "finale22",

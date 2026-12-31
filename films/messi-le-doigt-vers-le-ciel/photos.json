@@ -237,10 +237,10 @@
    "id": "arg2007",
    "kind": "raw",
    "file": "reelles/arg2007.jpg",
-   "what": "Messi à la Copa América 2007",
-   "credit": "nica*",
-   "license": "CC BY-SA 2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Copa_Am%C3%A9rica_Messi_(854348141).jpg",
+   "what": "Messi pendant la finale Argentine-Espagne, 19 juillet 2026",
+   "credit": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Spain_19_July_2026-228.jpg",
    "license_ok": true
   },
   {
@@ -287,10 +287,10 @@
    "id": "psg",
    "kind": "raw",
    "file": "reelles/psg.jpg",
-   "what": "Messi avec le PSG, 24 octobre 2021",
-   "credit": "Bigmatbasket",
+   "what": "Messi avec le PSG, août 2022 (détail de la photo suivante)",
+   "credit": "Liondartois",
    "license": "CC BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_-_PSG_v_OM_-_24_October_2021.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Messi_Neymar_Mbapp%C3%A9_PSG_2022.jpg",
    "license_ok": true
   },
   {
@@ -301,16 +301,6 @@
    "credit": "Liondartois",
    "license": "CC BY-SA 4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Messi_Neymar_Mbapp%C3%A9_PSG_2022.jpg",
-   "license_ok": true
-  },
-  {
-   "id": "qatar",
-   "kind": "raw",
-   "file": "reelles/qatar.jpg",
-   "what": "Messi après la victoire contre le Mexique, 26 novembre 2022",
-   "credit": "Hossein Zohrevand",
-   "license": "CC BY 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Argentina_vs_mexico_messi_celebra_con_tribuna.jpg",
    "license_ok": true
   },
   {

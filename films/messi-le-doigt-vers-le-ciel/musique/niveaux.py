@@ -24,10 +24,13 @@ def poser(y, t0, fi, fo, dur=None):
 
 
 hit = L(50) - 0.05
-poser(load("m1.mp3"), 0, 0.05, 1.5); poser(load("m2.mp3"), L(36) - 0.2, 0.6, 0.12, hit - L(36) + 0.2)
+d1, d2 = L(1) - 0.3, L(6) - 22.03                       # décalages dus à l'accroche (avant et après « deux mots »)
+m1, m2 = load("m1.mp3"), load("m2.mp3"); c = int(21.0 * SR); fin2 = int((hit - L(36) + 0.2) * SR); acc = L(103) - 0.18
+poser(m2[fin2 - int(acc * SR):fin2], 0, 0.02, 0.05)      # l'accroche monte avec la même musique que le penalty, puis silence
+poser(m1, d1, 0.4, 1.2, 21.0 + d2 - d1 + 0.6); poser(m1[c:], 21.0 + d2 - 0.6, 1.2, 1.5); poser(m2, L(36) - 0.2, 0.6, 0.12, hit - L(36) + 0.2)
 poser(load("explosion.mp3"), hit, 0.0, 2.0, 7.0); poser(load("m3.mp3"), hit + 5.0, 2.0, 2.0, L(56) - hit - 4.0); poser(load("m4.mp3"), L(56) - 0.5, 1.2, 1.0)
 # niveau visé (dB) : présent aux respirations et aux grands moments, discret sous les phrases les plus intimes
-g = [(0, -18), (L(4), -20), (E(5), -17), (L(6), -20), (L(15), -23), (L(17), -20), (L(22), -19), (L(27), -18), (L(28), -21), (L(34), -20), (L(35) - .3, -24), (L(36), -21), (L(38), -18), (L(39), -21), (L(43), -20),
+g = [(0, -17), (L(102), -18), (L(103) - .3, -15.5), (L(1) - .1, -20), (L(3), -18), (L(4), -20), (E(5), -18), (L(104), -19), (E(104) + .4, -17), (L(6) + .5, -20), (L(15), -23), (L(17), -20), (L(22), -19), (L(27), -18), (L(28), -21), (L(34), -20), (L(35) - .3, -24), (L(36), -21), (L(38), -18), (L(39), -21), (L(43), -20),
      (L(47), -19), (L(49), -18), (hit - .3, -16), (hit, -13.5), (E(50), -13.5), (E(50) + .4, -10.5), (L(51) - .3, -11), (L(51) + .5, -19), (L(56), -20), (L(58), -22), (L(61), -24), (L(62), -22), (L(63), -20), (L(65), -21), (L(68), -19), (L(70), -20), (E(71), -16), (E(71) + 1, -13), (END, -13)]
 power = uniform_filter1d((x ** 2).mean(1), int(3 * SR))
 gain = np.clip(np.interp(t, *zip(*g)) - 10 * np.log10(power + 1e-9), -14, 8)
