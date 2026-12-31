@@ -29,6 +29,8 @@ Les photos viennent de Wikimedia Commons. Elles sont recadrées ou posées sur u
 | Messi avec l'Inter Miami, 24 septembre 2025 | Bryan Berlin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [Commons](https://commons.wikimedia.org/wiki/File:Lionel_Messi_NYCFC_Miami_24_Sep_2025-051.jpg) |
 | Messi pendant Argentine-Égypte, 7 juillet 2026 | Bryan Berlin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [Commons](https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg) |
 
+Vidéo : « FC Barcelona - Chelsea FC - Messi misses a penalty », 24 avril 2012, Marc Cluet, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.fr), [Commons](https://commons.wikimedia.org/wiki/File:FC_Barcelona_-_Chelsea_FC_-_Messi_misses_a_penalty.ogv). Extrait raccourci, sans le son.
+
 - Maquettes : images créées avec une IA (Nano Banana 3). Les figurines n'ont pas de visage.
 - Voix : Paul K, voix de synthèse ElevenLabs. Musique : ElevenLabs Music.
 - Carte : Natural Earth, domaine public (paquet world-atlas).

@@ -5,7 +5,7 @@ puis recule à la fin sur tout le chemin. Tous les temps viennent de la voix : L
 """
 import json
 import pathlib
-from decor import (CARTE, CASES, CREAM, DARK, GOLD, LOOK, PH, PW, RED, SKY, Bois, Carton, Case, Compteur, Course, Etoile, Image, Lettre, Pays, Poussiere, Tableau, Tirage, Titre, Voile)
+from decor import (CARTE, CASES, CREAM, DARK, GOLD, LOOK, PH, PW, RED, SKY, Bois, Carton, Case, Compteur, Course, Etoile, Image, Lettre, Pays, Poussiere, Tableau, Tirage, Titre, Video, Voile)
 from engine import Film, GeoMap, Route, Stamp, XMarker
 
 R = {r["id"]: r for r in json.loads((pathlib.Path(__file__).parent / "reelles.json").read_text())}
@@ -127,7 +127,7 @@ def build_film(doc):
     titre("serviette", "14 DÉCEMBRE 2000", 0, -600, 320, L(21) + 0.3)
 
     # ================================================================ 4. Barcelone
-    for n in ("p2005", "getafe", "p2012", "fete2009"):
+    for n in ("p2005", "getafe", "fete2009"):
         add(Bois(CASES[n]))
     tirage("p2005", "p2005", 980, -150, 1010, 2.6, L(22) + 0.05, fs=64)
     titre("p2005", "16 OCTOBRE 2004", -740, -420, 325, L(22) + 0.4)
@@ -149,8 +149,11 @@ def build_film(doc):
     titre("fete2009", "6 / 6", 1150, -300, 540, W(25, "Six") - .05, rgb=GOLD, hit=0.6)
     titre("fete2009", "TROPHÉES EN 2009", 1150, -90, 150, W(25, "Six") + .2)
     titre("fete2009", "1ER BALLON D'OR", 1150, 330, 200, W(25, "premier") - .05, rgb=GOLD)
-    tirage("p2012", "p2012", -700, -170, 2080, -1.8, L(26) + 0.05)
-    plan(L(26) - 0.35, "p2012", 1.0, 1.04, dy0=-20)
+    add(Video("campnou", CASES["p2012"], L(26) - 0.6, cy=.5, credit="VIDÉO MARC CLUET · CC BY 3.0 · 24 AVRIL 2012"))      # une vraie vidéo, filmée des tribunes
+    plan(L(26) - 0.35, "p2012", 1.0, 1.08, dy0=-20)
+    titre("p2012", "2012", -1130, 40, 760, L(26) + .15, t_out=W(26, "Quatre") + .1)
+    v = Voile(CASES["p2012"], W(26, "buts") - .3, .6, .5); v.z = 8; add(v)                     # sous la photo, au-dessus de la vidéo
+    tirage("p2012", "p2012", -760, -40, 1700, -1.8, W(26, "buts") - .1)
     add(Compteur(CASES["p2012"][0] + 1130, CASES["p2012"][1] + 20, 900, 91, W(26, "Quatre") - .1, dur=1.1, caption="BUTS EN UNE ANNÉE", rgb=GOLD, cap=150))
     add(Bois(CASES["barca"]))
     tirage("barca", "barca", -700, -150, 1880, 1.6, L(27) + .05)
@@ -335,7 +338,7 @@ def build_film(doc):
     haut = -3.5 * 2870 - PH / 2
     add(Etoile(-1000, haut - 3700, 640, tr + .5)); add(Etoile(1000, haut - 4200, 640, tr + .7, ph=1.6))
     add(Titre("LE DOIGT VERS LE CIEL", 0, haut - 750, 2300, tr + .9, rgb=GOLD, sfx=False))
-    add(Titre("MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA · PHOTOS RÉELLES CRÉDITÉES", 0, -haut + 1300, 860, tr + 1.2, sfx=False))
+    add(Titre("MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA · PHOTOS ET VIDÉO RÉELLES CRÉDITÉES", 0, -haut + 1300, 860, tr + 1.2, sfx=False))
 
     plans.sort(key=lambda p: p[0]); film.plans = plans
     for i, (t, go, a, b) in enumerate(plans):
