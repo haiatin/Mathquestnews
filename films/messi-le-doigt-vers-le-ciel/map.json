@@ -1,0 +1,4 @@
+{"maps": [{"name": "monde", "source": "films/messi-le-doigt-vers-le-ciel/assets/data/countries-50m.json", "object": "countries",
+  "projection": {"type": "equirect", "lon0": -30, "lat0": 20}, "drop": ["Antarctica"],
+  "frame": [-128, -50, 72, 66],
+  "places": {"Rosario": [-32.95, -60.65], "Buenos Aires": [-34.6, -58.4], "Barcelone": [41.38, 2.17], "Paris": [48.85, 2.35], "Miami": [25.78, -80.2], "Qatar": [25.4, 51.5], "Rio": [-22.9, -43.2]}}]}

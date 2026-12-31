@@ -1,0 +1,582 @@
+{
+ "title": "Le doigt vers le ciel",
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "Regardez bien ce geste.",
+     "spoken": "Regardez bien ce geste.",
+     "hero": "vraie photo : le geste vers le ciel",
+     "typed": ""
+    },
+    {
+     "id": 2,
+     "text": "Après presque chaque but, depuis plus de 20 ans, il lève les yeux et pointe le ciel.",
+     "spoken": "Après presque chaque but, depuis plus de vingt ans, il lève les yeux et pointe le ciel.",
+     "hero": "même photo, la caméra monte",
+     "typed": ""
+    },
+    {
+     "id": 3,
+     "text": "Ce n'est pas pour les caméras. C'est pour une femme, morte en 1998.",
+     "spoken": "Ce n'est pas pour les caméras. C'est pour une femme, morte en mille neuf cent quatre-vingt-dix-huit.",
+     "hero": "le ciel, une seule lumière",
+     "typed": ""
+    },
+    {
+     "id": 4,
+     "text": "Elle s'appelait Celia. C'était sa grand-mère.",
+     "spoken": "Elle s'appelait Celia. C'était sa grand-mère.",
+     "hero": "maquette : la grand-mère et le petit garçon, de dos, main dans la main",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 5,
+     "text": "Sans elle, le monde n'aurait peut-être jamais connu Lionel Messi.",
+     "spoken": "Sans elle, le monde n'aurait peut-être jamais connu Lionel Messi.",
+     "hero": "titre : LE DOIGT VERS LE CIEL",
+     "typed": "",
+     "gap_after": 1.6
+    }
+   ]
+  },
+  {
+   "take": "T02",
+   "lines": [
+    {
+     "id": 6,
+     "text": "Rosario, en Argentine. Le 24 juin 1987, Lionel Andrés Messi naît dans une famille ouvrière.",
+     "spoken": "Rosario, en Argentine. Le vingt-quatre juin mille neuf cent quatre-vingt-sept, Lionel Andrés Messi naît dans une famille ouvrière.",
+     "hero": "carte : Rosario ; vraie photo de son quartier",
+     "typed": ""
+    },
+    {
+     "id": 7,
+     "text": "Son père, Jorge, travaille à l'usine. Sa mère fait des ménages.",
+     "spoken": "Son père, Jorge, travaille à l'usine. Sa mère fait des ménages.",
+     "hero": "vraie photo : la rue de son enfance",
+     "typed": ""
+    },
+    {
+     "id": 8,
+     "text": "À l'école, il parle si peu que sa maîtresse s'inquiète.",
+     "spoken": "À l'école, il parle si peu que sa maîtresse s'inquiète.",
+     "hero": "maquette : une petite chaise vide au fond de la classe",
+     "typed": ""
+    },
+    {
+     "id": 9,
+     "text": "En 1991, sa grand-mère l'emmène au petit club du quartier, Grandoli. Il a 4 ans.",
+     "spoken": "En mille neuf cent quatre-vingt-onze, sa grand-mère l'emmène au petit club du quartier, Grandoli. Il a quatre ans.",
+     "hero": "maquette : le terrain de terre, la grand-mère au bord",
+     "typed": ""
+    },
+    {
+     "id": 10,
+     "text": "Ce jour-là, il manque un joueur. « Mets-le », dit-elle à l'entraîneur.",
+     "spoken": "Ce jour-là, il manque un joueur. « Mets-le », dit-elle à l'entraîneur.",
+     "hero": "maquette : la grand-mère montre le petit",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 11,
+     "text": "Il est trop petit, répond l'entraîneur. Elle insiste.",
+     "spoken": "Il est trop petit, répond l'entraîneur. Elle insiste.",
+     "hero": "maquette : le petit à côté des grands",
+     "typed": ""
+    },
+    {
+     "id": 12,
+     "text": "Le premier ballon lui passe à côté. Le deuxième arrive sur son pied gauche.",
+     "spoken": "Le premier ballon lui passe à côté. Le deuxième arrive sur son pied gauche.",
+     "hero": "le ballon roule",
+     "typed": ""
+    },
+    {
+     "id": 13,
+     "text": "Il dribble un joueur. Puis deux. Puis trois.",
+     "spoken": "Il dribble un joueur. Puis deux. Puis trois.",
+     "hero": "compteur 1, 2, 3",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 14,
+     "text": "« Celui-là, je ne le sors plus de l'équipe », se dit l'entraîneur.",
+     "spoken": "« Celui-là, je ne le sors plus de l'équipe », se dit l'entraîneur.",
+     "hero": "la phrase, en grand",
+     "typed": ""
+    },
+    {
+     "id": 15,
+     "text": "Celia l'accompagne à l'entraînement. En mai 1998, elle meurt. Il n'a pas encore 11 ans.",
+     "spoken": "Celia l'accompagne à l'entraînement. En mai mille neuf cent quatre-vingt-dix-huit, elle meurt. Il n'a pas encore onze ans.",
+     "hero": "maquette : le banc vide au bord du terrain",
+     "typed": "",
+     "gap_after": 1.3
+    },
+    {
+     "id": 16,
+     "text": "« J'aurais tellement voulu qu'elle voie ce que je suis devenu », dira-t-il plus tard.",
+     "spoken": "« J'aurais tellement voulu qu'elle voie ce que je suis devenu », dira-t-il plus tard.",
+     "hero": "le banc vide, la lumière monte vers le ciel",
+     "typed": "",
+     "gap_after": 1.6
+    }
+   ]
+  },
+  {
+   "take": "T03",
+   "lines": [
+    {
+     "id": 17,
+     "text": "À Newell's, un grand club de Rosario, il jongle à la mi-temps. Et le stade chante le nom de Maradona.",
+     "spoken": "À Newell's, un grand club de Rosario, il jongle à la mi-temps. Et le stade chante le nom de Maradona.",
+     "hero": "maquette : le garçon en rouge et noir",
+     "typed": ""
+    },
+    {
+     "id": 18,
+     "text": "Mais à 10 ans, il mesure 1 mètre 11. Il lui manque une hormone pour grandir.",
+     "spoken": "Mais à dix ans, il mesure un mètre onze. Il lui manque une hormone pour grandir.",
+     "hero": "maquette : la toise (épisode 1)",
+     "typed": ""
+    },
+    {
+     "id": 19,
+     "text": "Le traitement est long. Et il coûte cher.",
+     "spoken": "Le traitement est long. Et il coûte cher.",
+     "hero": "maquette : la table de nuit (épisode 1)",
+     "typed": ""
+    },
+    {
+     "id": 20,
+     "text": "En septembre 2000, il a 13 ans. Avec son père, il traverse l'océan pour un essai à Barcelone.",
+     "spoken": "En septembre deux mille, il a treize ans. Avec son père, il traverse l'océan pour un essai à Barcelone.",
+     "hero": "carte : la ligne Rosario → Barcelone",
+     "typed": ""
+    },
+    {
+     "id": 21,
+     "text": "Trois mois plus tard, un dirigeant s'engage à le recruter. Sur une serviette en papier.",
+     "spoken": "Trois mois plus tard, un dirigeant s'engage à le recruter. Sur une serviette en papier.",
+     "hero": "maquette : la serviette (épisode 1)",
+     "typed": "",
+     "gap_after": 1.2
+    }
+   ]
+  },
+  {
+   "take": "T04",
+   "lines": [
+    {
+     "id": 22,
+     "text": "16 octobre 2004. Il entre en jeu avec le Barça. Il a 17 ans.",
+     "spoken": "Seize octobre deux mille quatre. Il entre en jeu avec le Barça. Il a dix-sept ans.",
+     "hero": "vraie photo : Messi en 2005",
+     "typed": ""
+    },
+    {
+     "id": 23,
+     "text": "Le 1er mai 2005, Ronaldinho lui offre un ballon. Il le pique au-dessus du gardien. Premier but.",
+     "spoken": "Le premier mai deux mille cinq, Ronaldinho lui offre un ballon. Il le pique au-dessus du gardien. Premier but.",
+     "hero": "vraie photo : Messi en 2006",
+     "typed": ""
+    },
+    {
+     "id": 24,
+     "text": "Deux ans plus tard, contre Getafe, il traverse 62 mètres et efface 6 adversaires. Comme Maradona.",
+     "spoken": "Deux ans plus tard, contre Getafe, il traverse soixante-deux mètres et efface six adversaires. Comme Maradona.",
+     "hero": "tracé de la course sur un terrain",
+     "typed": ""
+    },
+    {
+     "id": 25,
+     "text": "2009. Six trophées sur six. Et son premier Ballon d'or.",
+     "spoken": "Deux mille neuf. Six trophées sur six. Et son premier Ballon d'or.",
+     "hero": "vraie photo : la fête de 2009",
+     "typed": ""
+    },
+    {
+     "id": 26,
+     "text": "2012. 91 buts en une seule année. Un record du monde.",
+     "spoken": "Deux mille douze. Quatre-vingt-onze buts en une seule année. Un record du monde.",
+     "hero": "vraie photo 2012 + compteur 91",
+     "typed": ""
+    },
+    {
+     "id": 27,
+     "text": "Quatre Ligues des champions. Dix titres de champion d'Espagne. Barcelone est à lui.",
+     "spoken": "Quatre Ligues des champions. Dix titres de champion d'Espagne. Barcelone est à lui.",
+     "hero": "vraies photos du Barça",
+     "typed": "",
+     "gap_after": 1.1
+    }
+   ]
+  },
+  {
+   "take": "T05",
+   "lines": [
+    {
+     "id": 28,
+     "text": "Mais il a une blessure. Elle est bleu ciel et blanche.",
+     "spoken": "Mais il a une blessure. Elle est bleu ciel et blanche.",
+     "hero": "vraie photo : maillot de l'Argentine",
+     "typed": ""
+    },
+    {
+     "id": 29,
+     "text": "Août 2005, premier match avec l'Argentine. Carton rouge, après 47 secondes.",
+     "spoken": "Août deux mille cinq, premier match avec l'Argentine. Carton rouge, après quarante-sept secondes.",
+     "hero": "carton rouge + chronomètre 47 s",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 30,
+     "text": "2008, il y a l'or olympique, à Pékin. Et puis, plus rien.",
+     "spoken": "Deux mille huit, il y a l'or olympique, à Pékin. Et puis, plus rien.",
+     "hero": "vraie photo : Jeux de Pékin",
+     "typed": ""
+    },
+    {
+     "id": 31,
+     "text": "2014, finale de la Coupe du monde. L'Allemagne marque en prolongation.",
+     "spoken": "Deux mille quatorze, finale de la Coupe du monde. L'Allemagne marque en prolongation.",
+     "hero": "vraie photo : la finale de Rio",
+     "typed": ""
+    },
+    {
+     "id": 32,
+     "text": "Il est élu meilleur joueur du tournoi. Il est en larmes.",
+     "spoken": "Il est élu meilleur joueur du tournoi. Il est en larmes.",
+     "hero": "vraie photo : Messi en larmes",
+     "typed": "",
+     "gap_after": 0.9
+    },
+    {
+     "id": 33,
+     "text": "2015, finale de la Copa América. Perdue aux tirs au but.",
+     "spoken": "Deux mille quinze, finale de la Copa América. Perdue aux tirs au but.",
+     "hero": "tampon : PERDU",
+     "typed": ""
+    },
+    {
+     "id": 34,
+     "text": "2016, encore une finale. Cette fois, c'est lui qui rate son penalty.",
+     "spoken": "Deux mille seize, encore une finale. Cette fois, c'est lui qui rate son penalty.",
+     "hero": "maquette : le point de penalty, le ballon parti",
+     "typed": "",
+     "gap_after": 0.9
+    },
+    {
+     "id": 35,
+     "text": "« La sélection, c'est fini pour moi. » Il a 29 ans.",
+     "spoken": "« La sélection, c'est fini pour moi. » Il a vingt-neuf ans.",
+     "hero": "la phrase, puis le noir",
+     "typed": "",
+     "gap_after": 1.2
+    },
+    {
+     "id": 36,
+     "text": "Tout un pays lui demande de revenir. Quelques semaines plus tard, il revient.",
+     "spoken": "Tout un pays lui demande de revenir. Quelques semaines plus tard, il revient.",
+     "hero": "vraie photo : Messi avec l'Argentine en 2018",
+     "typed": "",
+     "gap_after": 1.2
+    }
+   ]
+  },
+  {
+   "take": "T06",
+   "lines": [
+    {
+     "id": 37,
+     "text": "Juillet 2021, au Maracanã. L'Argentine bat le Brésil, 1 à 0.",
+     "spoken": "Juillet deux mille vingt et un, au Maracanã. L'Argentine bat le Brésil, un à zéro.",
+     "hero": "vraie photo 2021",
+     "typed": ""
+    },
+    {
+     "id": 38,
+     "text": "Au coup de sifflet final, Messi tombe à genoux. Après 4 finales perdues, il gagne enfin.",
+     "spoken": "Au coup de sifflet final, Messi tombe à genoux. Après quatre finales perdues, il gagne enfin.",
+     "hero": "maquette : la figurine n° 10 à genoux",
+     "typed": "",
+     "gap_after": 0.9
+    },
+    {
+     "id": 39,
+     "text": "Moins d'un mois plus tard, tout s'écroule. Barcelone ne peut plus le garder.",
+     "spoken": "Moins d'un mois plus tard, tout s'écroule. Barcelone ne peut plus le garder.",
+     "hero": "vraie photo : le Camp Nou",
+     "typed": ""
+    },
+    {
+     "id": 40,
+     "text": "Le 8 août, il pleure devant les micros. 672 buts. 35 trophées. Et c'est fini.",
+     "spoken": "Le huit août, il pleure devant les micros. Six cent soixante-douze buts. Trente-cinq trophées. Et c'est fini.",
+     "hero": "compteurs 672 et 35",
+     "typed": "",
+     "gap_after": 1.0
+    },
+    {
+     "id": 41,
+     "text": "Deux jours après, il est à Paris. Il reprend le numéro 30, celui de ses débuts.",
+     "spoken": "Deux jours après, il est à Paris. Il reprend le numéro trente, celui de ses débuts.",
+     "hero": "carte : Barcelone → Paris ; vraie photo PSG",
+     "typed": ""
+    },
+    {
+     "id": 42,
+     "text": "Deux saisons, deux titres, un septième Ballon d'or. Mais Paris ne sera jamais Barcelone.",
+     "spoken": "Deux saisons, deux titres, un septième Ballon d'or. Mais Paris ne sera jamais Barcelone.",
+     "hero": "vraie photo PSG",
+     "typed": "",
+     "gap_after": 1.2
+    }
+   ]
+  },
+  {
+   "take": "T07",
+   "lines": [
+    {
+     "id": 43,
+     "text": "Fin 2022, le Qatar. Sa cinquième Coupe du monde. Il a 35 ans.",
+     "spoken": "Fin deux mille vingt-deux, le Qatar. Sa cinquième Coupe du monde. Il a trente-cinq ans.",
+     "hero": "carte : le Qatar ; vraie photo 2022",
+     "typed": ""
+    },
+    {
+     "id": 44,
+     "text": "Premier match, première gifle : défaite contre l'Arabie saoudite.",
+     "spoken": "Premier match, première gifle : défaite contre l'Arabie saoudite.",
+     "hero": "score 1 - 2",
+     "typed": ""
+    },
+    {
+     "id": 45,
+     "text": "Après ça, l'Argentine ne perd plus.",
+     "spoken": "Après ça, l'Argentine ne perd plus.",
+     "hero": "les matchs s'enchaînent",
+     "typed": ""
+    },
+    {
+     "id": 46,
+     "text": "18 décembre, la finale, contre la France. 3 buts partout. Messi en a marqué 2.",
+     "spoken": "Dix-huit décembre, la finale, contre la France. Trois buts partout. Messi en a marqué deux.",
+     "hero": "vraie photo : la finale",
+     "typed": ""
+    },
+    {
+     "id": 47,
+     "text": "Tirs au but. Montiel s'avance.",
+     "spoken": "Tirs au but. Montiel s'avance.",
+     "hero": "maquette : le point de penalty",
+     "typed": "",
+     "gap_after": 1.0
+    },
+    {
+     "id": 48,
+     "text": "Une caméra filme Messi, les yeux au ciel. « Ça peut être aujourd'hui », murmure-t-il.",
+     "spoken": "Une caméra filme Messi, les yeux au ciel. « Ça peut être aujourd'hui », murmure-t-il.",
+     "hero": "maquette : la figurine n° 10, le visage vers le ciel",
+     "typed": "",
+     "gap_after": 1.0
+    },
+    {
+     "id": 49,
+     "text": "Beaucoup ont entendu : « Ça peut être aujourd'hui, mamie. » Lui dira qu'il ne s'en souvient plus.",
+     "spoken": "Beaucoup ont entendu : « Ça peut être aujourd'hui, mamie. » Lui dira qu'il ne s'en souvient plus.",
+     "hero": "le ciel, la petite lumière du début",
+     "typed": "",
+     "gap_after": 1.1
+    },
+    {
+     "id": 50,
+     "text": "Montiel marque. L'Argentine est championne du monde.",
+     "spoken": "Montiel marque. L'Argentine est championne du monde.",
+     "hero": "tampon : CHAMPION DU MONDE ; vraie photo avec la coupe",
+     "typed": "",
+     "gap_after": 2.0
+    }
+   ]
+  },
+  {
+   "take": "T08",
+   "lines": [
+    {
+     "id": 51,
+     "text": "Il a tout gagné. Il pourrait s'arrêter. Il part en Floride.",
+     "spoken": "Il a tout gagné. Il pourrait s'arrêter. Il part en Floride.",
+     "hero": "carte : Paris → Miami",
+     "typed": ""
+    },
+    {
+     "id": 52,
+     "text": "Juillet 2023. L'Inter Miami est dernier du championnat, et n'a jamais rien gagné.",
+     "spoken": "Juillet deux mille vingt-trois. L'Inter Miami est dernier du championnat, et n'a jamais rien gagné.",
+     "hero": "classement : 29e sur 29",
+     "typed": ""
+    },
+    {
+     "id": 53,
+     "text": "Premier match, dernières secondes, coup franc. But.",
+     "spoken": "Premier match, dernières secondes, coup franc. But.",
+     "hero": "vraie photo Miami",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 54,
+     "text": "Un mois plus tard, le club soulève le premier trophée de son histoire.",
+     "spoken": "Un mois plus tard, le club soulève le premier trophée de son histoire.",
+     "hero": "vraie photo Miami",
+     "typed": ""
+    },
+    {
+     "id": 55,
+     "text": "Suivent un huitième Ballon d'or, une deuxième Copa América, et le titre de champion en 2025.",
+     "spoken": "Suivent un huitième Ballon d'or, une deuxième Copa América, et le titre de champion en deux mille vingt-cinq.",
+     "hero": "vraies photos 2024 et 2025",
+     "typed": "",
+     "gap_after": 1.2
+    }
+   ]
+  },
+  {
+   "take": "T09",
+   "lines": [
+    {
+     "id": 56,
+     "text": "2026. Sa sixième Coupe du monde. Il fête ses 39 ans pendant le tournoi.",
+     "spoken": "Deux mille vingt-six. Sa sixième Coupe du monde. Il fête ses trente-neuf ans pendant le tournoi.",
+     "hero": "vraie photo 2026",
+     "typed": ""
+    },
+    {
+     "id": 57,
+     "text": "Il marque 8 buts, et porte l'Argentine jusqu'en finale.",
+     "spoken": "Il marque huit buts, et porte l'Argentine jusqu'en finale.",
+     "hero": "compteur 8",
+     "typed": ""
+    },
+    {
+     "id": 58,
+     "text": "19 juillet. L'Espagne gagne, 1 à 0, en prolongation.",
+     "spoken": "Dix-neuf juillet. L'Espagne gagne, un à zéro, en prolongation.",
+     "hero": "vraie photo : la finale 2026",
+     "typed": ""
+    },
+    {
+     "id": 59,
+     "text": "Le pays qui l'avait accueilli enfant lui prend sa dernière Coupe du monde.",
+     "spoken": "Le pays qui l'avait accueilli enfant lui prend sa dernière Coupe du monde.",
+     "hero": "carte : Rosario → Barcelone, la ligne s'éteint",
+     "typed": "",
+     "gap_after": 1.0
+    },
+    {
+     "id": 60,
+     "text": "Deux jours plus tard, il écrit une lettre d'adieu. Mais il la garde pour lui. Son père est malade.",
+     "spoken": "Deux jours plus tard, il écrit une lettre d'adieu. Mais il la garde pour lui. Son père est malade.",
+     "hero": "maquette : une lettre pliée sur une table",
+     "typed": ""
+    },
+    {
+     "id": 61,
+     "text": "Début août, Jorge meurt, à Rosario. C'est lui qui avait traversé l'océan avec son fils.",
+     "spoken": "Début août, Jorge meurt, à Rosario. C'est lui qui avait traversé l'océan avec son fils.",
+     "hero": "maquette : deux ombres devant l'avion de papier",
+     "typed": "",
+     "gap_after": 1.4
+    },
+    {
+     "id": 62,
+     "text": "Le 31 août, la lettre paraît. « Je me suis vidé. Je n'ai plus rien à donner. »",
+     "spoken": "Le trente et un août, la lettre paraît. « Je me suis vidé. Je n'ai plus rien à donner. »",
+     "hero": "la phrase, écrite à la main (reconstitution)",
+     "typed": "",
+     "gap_after": 1.3
+    },
+    {
+     "id": 63,
+     "text": "6 octobre, Buenos Aires. Son 208e et dernier match avec l'Argentine. Un but, deux passes.",
+     "spoken": "Six octobre, Buenos Aires. Son deux cent huitième et dernier match avec l'Argentine. Un but, deux passes.",
+     "hero": "vraie photo ou maquette : le stade",
+     "typed": ""
+    },
+    {
+     "id": 64,
+     "text": "Il prend le micro. Sa première pensée est pour son père.",
+     "spoken": "Il prend le micro. Sa première pensée est pour son père.",
+     "hero": "maquette : la figurine n° 10, un micro, le stade illuminé",
+     "typed": "",
+     "gap_after": 1.8
+    }
+   ]
+  },
+  {
+   "take": "T10",
+   "lines": [
+    {
+     "id": 65,
+     "text": "Nous sommes le 31 décembre 2026. Messi est chez lui, tout près de Rosario.",
+     "spoken": "Nous sommes le trente et un décembre deux mille vingt-six. Messi est chez lui, tout près de Rosario.",
+     "hero": "carte : retour à Rosario",
+     "typed": ""
+    },
+    {
+     "id": 66,
+     "text": "Avec lui, il y a Antonela, qu'il connaît depuis l'enfance, et leurs trois fils.",
+     "spoken": "Avec lui, il y a Antonela, qu'il connaît depuis l'enfance, et leurs trois fils.",
+     "hero": "carte : une petite lumière sur Rosario",
+     "typed": ""
+    },
+    {
+     "id": 67,
+     "text": "Pas très loin du petit terrain où une grand-mère avait dit : « Mets-le ».",
+     "spoken": "Pas très loin du petit terrain où une grand-mère avait dit : « Mets-le ».",
+     "hero": "maquette : le terrain de terre, vide, au soleil couchant",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 68,
+     "text": "Il a 39 ans. Plus de 900 buts. 8 Ballons d'or. Une Coupe du monde.",
+     "spoken": "Il a trente-neuf ans. Plus de neuf cents buts. Huit Ballons d'or. Une Coupe du monde.",
+     "hero": "les grands chiffres",
+     "typed": "",
+     "gap_after": 0.8
+    },
+    {
+     "id": 69,
+     "text": "Et un contrat à Miami jusqu'en 2028. Dans quelques jours, il reprend l'entraînement.",
+     "spoken": "Et un contrat à Miami jusqu'en deux mille vingt-huit. Dans quelques jours, il reprend l'entraînement.",
+     "hero": "vraie photo Miami",
+     "typed": ""
+    },
+    {
+     "id": 70,
+     "text": "Alors, au prochain but, regardez bien ses yeux.",
+     "spoken": "Alors, au prochain but, regardez bien ses yeux.",
+     "hero": "vraie photo : le geste du début",
+     "typed": "",
+     "gap_after": 1.3
+    },
+    {
+     "id": 71,
+     "text": "Là-haut, maintenant, ils sont deux.",
+     "spoken": "Là-haut, maintenant, ils sont deux.",
+     "hero": "le ciel, deux lumières ; la caméra recule sur tout le trajet",
+     "typed": "",
+     "gap_after": 1.0
+    }
+   ]
+  }
+ ]
+}

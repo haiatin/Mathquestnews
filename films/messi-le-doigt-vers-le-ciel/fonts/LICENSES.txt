@@ -1,0 +1,2 @@
+cond.ttf  Bebas Neue       SIL Open Font License 1.1 (Google Fonts)
+hand.ttf  La Belle Aurore  SIL Open Font License 1.1 (Google Fonts)

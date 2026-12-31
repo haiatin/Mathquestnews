@@ -1,0 +1,100 @@
+"""Le texte du film : (chapitre, [(ce qu'on lit, ce que la voix dit si c'est différent, ce qu'on voit), ...])."""
+CHAPITRES = [
+("Le geste", [
+ ("Regardez bien ce geste.", None, "vraie photo : le geste vers le ciel"),
+ ("Après presque chaque but, depuis plus de 20 ans, il lève les yeux et pointe le ciel.", "Après presque chaque but, depuis plus de vingt ans, il lève les yeux et pointe le ciel.", "même photo, la caméra monte"),
+ ("Ce n'est pas pour les caméras. C'est pour une femme, morte en 1998.", "Ce n'est pas pour les caméras. C'est pour une femme, morte en mille neuf cent quatre-vingt-dix-huit.", "le ciel, une seule lumière"),
+ ("Elle s'appelait Celia. C'était sa grand-mère.", None, "maquette : la grand-mère et le petit garçon, de dos, main dans la main"),
+ ("Sans elle, le monde n'aurait peut-être jamais connu Lionel Messi.", None, "titre : LE DOIGT VERS LE CIEL"),
+]),
+("Rosario, 1987", [
+ ("Rosario, en Argentine. Le 24 juin 1987, Lionel Andrés Messi naît dans une famille ouvrière.", "Rosario, en Argentine. Le vingt-quatre juin mille neuf cent quatre-vingt-sept, Lionel Andrés Messi naît dans une famille ouvrière.", "carte : Rosario ; vraie photo de son quartier"),
+ ("Son père, Jorge, travaille à l'usine. Sa mère fait des ménages.", None, "vraie photo : la rue de son enfance"),
+ ("À l'école, il parle si peu que sa maîtresse s'inquiète.", None, "maquette : une petite chaise vide au fond de la classe"),
+ ("En 1991, sa grand-mère l'emmène au petit club du quartier, Grandoli. Il a 4 ans.", "En mille neuf cent quatre-vingt-onze, sa grand-mère l'emmène au petit club du quartier, Grandoli. Il a quatre ans.", "maquette : le terrain de terre, la grand-mère au bord"),
+ ("Ce jour-là, il manque un joueur. « Mets-le », dit-elle à l'entraîneur.", None, "maquette : la grand-mère montre le petit"),
+ ("Il est trop petit, répond l'entraîneur. Elle insiste.", None, "maquette : le petit à côté des grands"),
+ ("Le premier ballon lui passe à côté. Le deuxième arrive sur son pied gauche.", None, "le ballon roule"),
+ ("Il dribble un joueur. Puis deux. Puis trois.", None, "compteur 1, 2, 3"),
+ ("« Celui-là, je ne le sors plus de l'équipe », se dit l'entraîneur.", None, "la phrase, en grand"),
+ ("Celia l'accompagne à l'entraînement. En mai 1998, elle meurt. Il n'a pas encore 11 ans.", "Celia l'accompagne à l'entraînement. En mai mille neuf cent quatre-vingt-dix-huit, elle meurt. Il n'a pas encore onze ans.", "maquette : le banc vide au bord du terrain"),
+ ("« J'aurais tellement voulu qu'elle voie ce que je suis devenu », dira-t-il plus tard.", None, "le banc vide, la lumière monte vers le ciel"),
+]),
+("L'enfant trop petit", [
+ ("À Newell's, un grand club de Rosario, il jongle à la mi-temps. Et le stade chante le nom de Maradona.", None, "maquette : le garçon en rouge et noir"),
+ ("Mais à 10 ans, il mesure 1 mètre 11. Il lui manque une hormone pour grandir.", "Mais à dix ans, il mesure un mètre onze. Il lui manque une hormone pour grandir.", "maquette : la toise (épisode 1)"),
+ ("Le traitement est long. Et il coûte cher.", None, "maquette : la table de nuit (épisode 1)"),
+ ("En septembre 2000, il a 13 ans. Avec son père, il traverse l'océan pour un essai à Barcelone.", "En septembre deux mille, il a treize ans. Avec son père, il traverse l'océan pour un essai à Barcelone.", "carte : la ligne Rosario → Barcelone"),
+ ("Trois mois plus tard, un dirigeant s'engage à le recruter. Sur une serviette en papier.", None, "maquette : la serviette (épisode 1)"),
+]),
+("Barcelone", [
+ ("16 octobre 2004. Il entre en jeu avec le Barça. Il a 17 ans.", "Seize octobre deux mille quatre. Il entre en jeu avec le Barça. Il a dix-sept ans.", "vraie photo : Messi en 2005"),
+ ("Le 1er mai 2005, Ronaldinho lui offre un ballon. Il le pique au-dessus du gardien. Premier but.", "Le premier mai deux mille cinq, Ronaldinho lui offre un ballon. Il le pique au-dessus du gardien. Premier but.", "vraie photo : Messi en 2006"),
+ ("Deux ans plus tard, contre Getafe, il traverse 62 mètres et efface 6 adversaires. Comme Maradona.", "Deux ans plus tard, contre Getafe, il traverse soixante-deux mètres et efface six adversaires. Comme Maradona.", "tracé de la course sur un terrain"),
+ ("2009. Six trophées sur six. Et son premier Ballon d'or.", "Deux mille neuf. Six trophées sur six. Et son premier Ballon d'or.", "vraie photo : la fête de 2009"),
+ ("2012. 91 buts en une seule année. Un record du monde.", "Deux mille douze. Quatre-vingt-onze buts en une seule année. Un record du monde.", "vraie photo 2012 + compteur 91"),
+ ("Quatre Ligues des champions. Dix titres de champion d'Espagne. Barcelone est à lui.", None, "vraies photos du Barça"),
+]),
+("La blessure bleue et blanche", [
+ ("Mais il a une blessure. Elle est bleu ciel et blanche.", None, "vraie photo : maillot de l'Argentine"),
+ ("Août 2005, premier match avec l'Argentine. Carton rouge, après 47 secondes.", "Août deux mille cinq, premier match avec l'Argentine. Carton rouge, après quarante-sept secondes.", "carton rouge + chronomètre 47 s"),
+ ("2008, il y a l'or olympique, à Pékin. Et puis, plus rien.", "Deux mille huit, il y a l'or olympique, à Pékin. Et puis, plus rien.", "vraie photo : Jeux de Pékin"),
+ ("2014, finale de la Coupe du monde. L'Allemagne marque en prolongation.", "Deux mille quatorze, finale de la Coupe du monde. L'Allemagne marque en prolongation.", "vraie photo : la finale de Rio"),
+ ("Il est élu meilleur joueur du tournoi. Il est en larmes.", None, "vraie photo : Messi en larmes"),
+ ("2015, finale de la Copa América. Perdue aux tirs au but.", "Deux mille quinze, finale de la Copa América. Perdue aux tirs au but.", "tampon : PERDU"),
+ ("2016, encore une finale. Cette fois, c'est lui qui rate son penalty.", "Deux mille seize, encore une finale. Cette fois, c'est lui qui rate son penalty.", "maquette : le point de penalty, le ballon parti"),
+ ("« La sélection, c'est fini pour moi. » Il a 29 ans.", "« La sélection, c'est fini pour moi. » Il a vingt-neuf ans.", "la phrase, puis le noir"),
+ ("Tout un pays lui demande de revenir. Quelques semaines plus tard, il revient.", None, "vraie photo : Messi avec l'Argentine en 2018"),
+]),
+("L'été des larmes", [
+ ("Juillet 2021, au Maracanã. L'Argentine bat le Brésil, 1 à 0.", "Juillet deux mille vingt et un, au Maracanã. L'Argentine bat le Brésil, un à zéro.", "vraie photo 2021"),
+ ("Au coup de sifflet final, Messi tombe à genoux. Après 4 finales perdues, il gagne enfin.", "Au coup de sifflet final, Messi tombe à genoux. Après quatre finales perdues, il gagne enfin.", "maquette : la figurine n° 10 à genoux"),
+ ("Moins d'un mois plus tard, tout s'écroule. Barcelone ne peut plus le garder.", None, "vraie photo : le Camp Nou"),
+ ("Le 8 août, il pleure devant les micros. 672 buts. 35 trophées. Et c'est fini.", "Le huit août, il pleure devant les micros. Six cent soixante-douze buts. Trente-cinq trophées. Et c'est fini.", "compteurs 672 et 35"),
+ ("Deux jours après, il est à Paris. Il reprend le numéro 30, celui de ses débuts.", "Deux jours après, il est à Paris. Il reprend le numéro trente, celui de ses débuts.", "carte : Barcelone → Paris ; vraie photo PSG"),
+ ("Deux saisons, deux titres, un septième Ballon d'or. Mais Paris ne sera jamais Barcelone.", None, "vraie photo PSG"),
+]),
+("Le Qatar", [
+ ("Fin 2022, le Qatar. Sa cinquième Coupe du monde. Il a 35 ans.", "Fin deux mille vingt-deux, le Qatar. Sa cinquième Coupe du monde. Il a trente-cinq ans.", "carte : le Qatar ; vraie photo 2022"),
+ ("Premier match, première gifle : défaite contre l'Arabie saoudite.", None, "score 1 - 2"),
+ ("Après ça, l'Argentine ne perd plus.", None, "les matchs s'enchaînent"),
+ ("18 décembre, la finale, contre la France. 3 buts partout. Messi en a marqué 2.", "Dix-huit décembre, la finale, contre la France. Trois buts partout. Messi en a marqué deux.", "vraie photo : la finale"),
+ ("Tirs au but. Montiel s'avance.", None, "maquette : le point de penalty"),
+ ("Une caméra filme Messi, les yeux au ciel. « Ça peut être aujourd'hui », murmure-t-il.", None, "maquette : la figurine n° 10, le visage vers le ciel"),
+ ("Beaucoup ont entendu : « Ça peut être aujourd'hui, mamie. » Lui dira qu'il ne s'en souvient plus.", None, "le ciel, la petite lumière du début"),
+ ("Montiel marque. L'Argentine est championne du monde.", None, "tampon : CHAMPION DU MONDE ; vraie photo avec la coupe"),
+]),
+("Miami", [
+ ("Il a tout gagné. Il pourrait s'arrêter. Il part en Floride.", None, "carte : Paris → Miami"),
+ ("Juillet 2023. L'Inter Miami est dernier du championnat, et n'a jamais rien gagné.", "Juillet deux mille vingt-trois. L'Inter Miami est dernier du championnat, et n'a jamais rien gagné.", "classement : 29e sur 29"),
+ ("Premier match, dernières secondes, coup franc. But.", None, "vraie photo Miami"),
+ ("Un mois plus tard, le club soulève le premier trophée de son histoire.", None, "vraie photo Miami"),
+ ("Suivent un huitième Ballon d'or, une deuxième Copa América, et le titre de champion en 2025.", "Suivent un huitième Ballon d'or, une deuxième Copa América, et le titre de champion en deux mille vingt-cinq.", "vraies photos 2024 et 2025"),
+]),
+("2026", [
+ ("2026. Sa sixième Coupe du monde. Il fête ses 39 ans pendant le tournoi.", "Deux mille vingt-six. Sa sixième Coupe du monde. Il fête ses trente-neuf ans pendant le tournoi.", "vraie photo 2026"),
+ ("Il marque 8 buts, et porte l'Argentine jusqu'en finale.", "Il marque huit buts, et porte l'Argentine jusqu'en finale.", "compteur 8"),
+ ("19 juillet. L'Espagne gagne, 1 à 0, en prolongation.", "Dix-neuf juillet. L'Espagne gagne, un à zéro, en prolongation.", "vraie photo : la finale 2026"),
+ ("Le pays qui l'avait accueilli enfant lui prend sa dernière Coupe du monde.", None, "carte : Rosario → Barcelone, la ligne s'éteint"),
+ ("Deux jours plus tard, il écrit une lettre d'adieu. Mais il la garde pour lui. Son père est malade.", None, "maquette : une lettre pliée sur une table"),
+ ("Début août, Jorge meurt, à Rosario. C'est lui qui avait traversé l'océan avec son fils.", None, "maquette : deux ombres devant l'avion de papier"),
+ ("Le 31 août, la lettre paraît. « Je me suis vidé. Je n'ai plus rien à donner. »", "Le trente et un août, la lettre paraît. « Je me suis vidé. Je n'ai plus rien à donner. »", "la phrase, écrite à la main (reconstitution)"),
+ ("6 octobre, Buenos Aires. Son 208e et dernier match avec l'Argentine. Un but, deux passes.", "Six octobre, Buenos Aires. Son deux cent huitième et dernier match avec l'Argentine. Un but, deux passes.", "vraie photo ou maquette : le stade"),
+ ("Il prend le micro. Sa première pensée est pour son père.", None, "maquette : la figurine n° 10, un micro, le stade illuminé"),
+]),
+("Aujourd'hui", [
+ ("Nous sommes le 31 décembre 2026. Messi est chez lui, tout près de Rosario.", "Nous sommes le trente et un décembre deux mille vingt-six. Messi est chez lui, tout près de Rosario.", "carte : retour à Rosario"),
+ ("Avec lui, il y a Antonela, qu'il connaît depuis l'enfance, et leurs trois fils.", None, "carte : une petite lumière sur Rosario"),
+ ("Pas très loin du petit terrain où une grand-mère avait dit : « Mets-le ».", None, "maquette : le terrain de terre, vide, au soleil couchant"),
+ ("Il a 39 ans. Plus de 900 buts. 8 Ballons d'or. Une Coupe du monde.", "Il a trente-neuf ans. Plus de neuf cents buts. Huit Ballons d'or. Une Coupe du monde.", "les grands chiffres"),
+ ("Et un contrat à Miami jusqu'en 2028. Dans quelques jours, il reprend l'entraînement.", "Et un contrat à Miami jusqu'en deux mille vingt-huit. Dans quelques jours, il reprend l'entraînement.", "vraie photo Miami"),
+ ("Alors, au prochain but, regardez bien ses yeux.", None, "vraie photo : le geste du début"),
+ ("Là-haut, maintenant, ils sont deux.", None, "le ciel, deux lumières ; la caméra recule sur tout le trajet"),
+]),
+]
+if __name__ == "__main__":
+    import re
+    n = sum(len(l) for _, l in CHAPITRES); w = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", b or a)) for _, l in CHAPITRES for a, b, _ in l)
+    c = sum(len(b or a) for _, l in CHAPITRES for a, b, _ in l)
+    print(n, "lignes,", w, "mots,", c, "caractères ; environ", round(w / 150 + n * 0.5 / 60 + 0.6, 1), "min")
+    print("trop long :", [a for _, l in CHAPITRES for a, b, _ in l if len(re.findall(r"[\wÀ-ÿ'’-]+", b or a)) > 24])

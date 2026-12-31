@@ -1,0 +1,397 @@
+{
+ "grade": "natural",
+ "photos": [
+  {
+   "id": "banc",
+   "kind": "photo",
+   "file": "banc.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "ciel",
+   "kind": "photo",
+   "file": "ciel.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "classe",
+   "kind": "photo",
+   "file": "classe.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "coupe",
+   "kind": "photo",
+   "file": "coupe.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "deux",
+   "kind": "photo",
+   "file": "deux.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "genoux",
+   "kind": "photo",
+   "file": "genoux.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "jongle",
+   "kind": "photo",
+   "file": "jongle.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "lettre",
+   "kind": "photo",
+   "file": "lettre.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "mamie",
+   "kind": "photo",
+   "file": "mamie.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "micro",
+   "kind": "photo",
+   "file": "micro.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "micros",
+   "kind": "photo",
+   "file": "micros.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "ocean",
+   "kind": "photo",
+   "file": "ocean.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "penalty",
+   "kind": "photo",
+   "file": "penalty.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "serviette",
+   "kind": "photo",
+   "file": "serviette.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "soin",
+   "kind": "photo",
+   "file": "soin.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "terrain",
+   "kind": "photo",
+   "file": "terrain.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "tireur",
+   "kind": "photo",
+   "file": "tireur.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "toise",
+   "kind": "photo",
+   "file": "toise.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "vide",
+   "kind": "photo",
+   "file": "vide.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "geste",
+   "kind": "raw",
+   "file": "reelles/geste.jpg",
+   "what": "Messi lève les yeux au ciel après son but contre le Nigeria, 26 juin 2018",
+   "credit": "Кирилл Венедиктов",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Messi_after_scoring_against_Nigeria.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "maison2",
+   "kind": "raw",
+   "file": "reelles/maison2.jpg",
+   "what": "La maison d'enfance de Messi à Rosario",
+   "credit": "TitiNicola",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Casa_y_barrio_de_la_infancia_de_Lionel_Messi_-_Rosario_(Santa_Fe)_03.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "maison3",
+   "kind": "raw",
+   "file": "reelles/maison3.jpg",
+   "what": "« LEO 10 » peint sur le trottoir devant la maison",
+   "credit": "TitiNicola",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Casa_y_barrio_de_la_infancia_de_Lionel_Messi_-_Rosario_(Santa_Fe)_01.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "p2005",
+   "kind": "raw",
+   "file": "reelles/p2005.jpg",
+   "what": "Messi avec le Barça, octobre 2005",
+   "credit": "Josep Tomàs",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Leo_messi_barce_2005.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "getafe",
+   "kind": "raw",
+   "file": "reelles/getafe.jpg",
+   "what": "Messi pendant Barcelone-Getafe, 18 avril 2007",
+   "credit": "Darz Mol",
+   "license": "CC BY-SA 2.5 es",
+   "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_goal_19abr2007.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "fete2009",
+   "kind": "raw",
+   "file": "reelles/fete2009.jpg",
+   "what": "La fête du Barça après la finale de la Ligue des champions 2009, à Rome",
+   "credit": "galkiux from Barcelona, España",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Celebrando_la_Copa_de_Campeones_2008-09.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "p2012",
+   "kind": "raw",
+   "file": "reelles/p2012.jpg",
+   "what": "Messi pendant Barcelone-Leverkusen, mars 2012",
+   "credit": "Shai Pal",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:FC_Barcelona_-_Bayer_04_Leverkusen,_7_mar_2012_(48).jpg",
+   "license_ok": true
+  },
+  {
+   "id": "barca",
+   "kind": "raw",
+   "file": "reelles/barca.jpg",
+   "what": "Messi face à Evra, finale de la Ligue des champions 2015",
+   "credit": "Biser Todorov",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Moment_of_the_Champions_League_final_FC_Barcelona_-_Juventus_2015.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "arg2007",
+   "kind": "raw",
+   "file": "reelles/arg2007.jpg",
+   "what": "Messi à la Copa América 2007",
+   "credit": "nica*",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Copa_Am%C3%A9rica_Messi_(854348141).jpg",
+   "license_ok": true
+  },
+  {
+   "id": "pekin",
+   "kind": "raw",
+   "file": "reelles/pekin.jpg",
+   "what": "Messi aux Jeux de Pékin, demi-finale contre le Brésil",
+   "credit": "Andre Kiwitz",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Messi_olympics-soccer-7.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "finale14",
+   "kind": "raw",
+   "file": "reelles/finale14.jpg",
+   "what": "Messi et Hummels, finale de la Coupe du monde 2014",
+   "credit": "Danilo Borges/copa2014.gov.br Licença Creative Commons Atribuição 3.0 Brasil",
+   "license": "CC BY 3.0 br",
+   "source": "https://commons.wikimedia.org/wiki/File:Germany_and_Argentina_face_off_in_the_final_of_the_World_Cup_2014_-2014-07-13_(24).jpg",
+   "license_ok": true
+  },
+  {
+   "id": "larmes",
+   "kind": "raw",
+   "file": "reelles/larmes.jpg",
+   "what": "Messi après la finale perdue, 13 juillet 2014",
+   "credit": "Agência Brasil",
+   "license": "CC BY 3.0 br",
+   "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_in_tears_after_the_final.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "retour",
+   "kind": "raw",
+   "file": "reelles/retour.jpg",
+   "what": "Messi et Mascherano après le but contre le Nigeria, 26 juin 2018",
+   "credit": "Кирилл Венедиктов",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Messi_after_scoring_the_opening_goal_against_Nigeria.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "psg",
+   "kind": "raw",
+   "file": "reelles/psg.jpg",
+   "what": "Messi avec le PSG, 24 octobre 2021",
+   "credit": "Bigmatbasket",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_-_PSG_v_OM_-_24_October_2021.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "trio",
+   "kind": "raw",
+   "file": "reelles/trio.jpg",
+   "what": "Messi, Neymar et Mbappé au PSG, août 2022",
+   "credit": "Liondartois",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Messi_Neymar_Mbapp%C3%A9_PSG_2022.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "qatar",
+   "kind": "raw",
+   "file": "reelles/qatar.jpg",
+   "what": "Messi après la victoire contre le Mexique, 26 novembre 2022",
+   "credit": "Hossein Zohrevand",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Argentina_vs_mexico_messi_celebra_con_tribuna.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "finale22",
+   "kind": "raw",
+   "file": "reelles/finale22.jpg",
+   "what": "Le penalty de Messi en finale contre la France, 18 décembre 2022",
+   "credit": "Sebas",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Argentina_3-3_Francia_-_Copa_Mundial_2022_-_Messi_patea_un_penal.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "miami23",
+   "kind": "raw",
+   "file": "reelles/miami23.jpg",
+   "what": "Un coup franc de Messi avec l'Inter Miami, novembre 2023",
+   "credit": "Cuban Boy",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Messi_Freekick_Noche_d%27Or.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "ballon8",
+   "kind": "raw",
+   "file": "reelles/ballon8.jpg",
+   "what": "Un Ballon d'or de Messi, musée du FC Barcelone",
+   "credit": "Rafael Curtinaz Severo",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:FIFA_Ballon_d%27Or_2010_%E2%80%93_Barcelona_Museum.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "miami25",
+   "kind": "raw",
+   "file": "reelles/miami25.jpg",
+   "what": "Messi avec l'Inter Miami, 9 juillet 2025",
+   "credit": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_NE_Revolution_Inter_Miami_7.9.25-178.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "egypte",
+   "kind": "raw",
+   "file": "reelles/egypte.jpg",
+   "what": "Messi pendant Argentine-Égypte, 7 juillet 2026",
+   "credit": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Egypt_7_July_2026-316.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "espagne",
+   "kind": "raw",
+   "file": "reelles/espagne.jpg",
+   "what": "Messi et la médaille d'argent, à côté de la Coupe du monde, 19 juillet 2026",
+   "credit": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Spain_19_July_2026-305.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "nycfc",
+   "kind": "raw",
+   "file": "reelles/nycfc.jpg",
+   "what": "Messi avec l'Inter Miami, 24 septembre 2025",
+   "credit": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_NYCFC_Miami_24_Sep_2025-051.jpg",
+   "license_ok": true
+  },
+  {
+   "id": "portrait",
+   "kind": "raw",
+   "file": "reelles/portrait.jpg",
+   "what": "Messi pendant Argentine-Égypte, 7 juillet 2026",
+   "credit": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+   "license_ok": true
+  }
+ ]
+}
