@@ -84,7 +84,12 @@ Les crédits des photos ne sont pas dans l'image : ils doivent donc être **en e
 
 **Description** : `descriptions/film.txt` ({len(FILM)} caractères, limite YouTube 5000) ; si TikTok la refuse : `descriptions/film_tiktok.txt`
 
-**Commentaire à épingler** : Qui a cru en vous avant tout le monde ? Écrivez son prénom ici.
+**Commentaires à épingler**, juste après chaque publication :
+
+- Film : Qui a cru en vous avant tout le monde ? Écrivez son prénom ici 👇
+- Verticale 1 : « Mamie » : vous l'entendez, vous aussi ? 👀 Le film complet est épinglé sur le profil.
+- Verticale 2 : Une seule personne a cru en lui : Celia. Et vous, c'était qui ? ❤️
+- Verticale 3 : Après 4 finales perdues, vous auriez arrêté ? Oui ou non 👇
 
 ## Les trois vidéos verticales
 
