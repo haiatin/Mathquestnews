@@ -12,9 +12,13 @@ FILMS = {
         ("SHORT 1", "vertical_1", "Djokovic jouait là où les bombes tombaient", "Vous auriez joué, vous ? Oui ou non 👇 Toute l'histoire est dans le film complet, sur la chaîne."),
         ("SHORT 2", "vertical_2", "Djokovic : le sac d'un enfant de 6 ans a tout changé", "Qui a cru en vous avant tout le monde ? Écrivez son prénom ici ❤️"),
         ("SHORT 3", "vertical_3", "Quand ils crient « Roger », Djokovic entend « Novak »", "Et vous, vous entendez quoi quand on crie contre vous ? 👇")]}
+# YouTube : 500 caractères au plus en tout ; un tag qui contient une espace compte deux caractères de plus (guillemets)
+TAGS = {"messi-le-doigt-vers-le-ciel": "messi, lionel messi, leo messi, histoire de messi, messi grand-mère, messi documentaire, documentaire football, messi doigt vers le ciel, messi enfance, messi rosario, celia messi, messi argentine, messi coupe du monde 2022, messi barcelone, messi psg, messi inter miami, messi 2026, documentaire messi français, biographie messi, histoire vraie football, mesi, avant la gloire"}
 for film, videos in FILMS.items():
     o = []
     for nom, fichier, titre, commentaire in videos:
         d = (F / film / "descriptions" / f"{fichier}.txt").read_text().strip(); assert len(titre) <= 100 and len(d) <= 5000 and not set("<>") & set(titre + d), (film, nom)
-        o.append(f"{'=' * 20} {nom} {'=' * 20}\n\n--- TITRE ---\n{titre}\n\n--- DESCRIPTION ---\n{d}\n\n--- COMMENTAIRE À ÉPINGLER ---\n{commentaire}\n")
+        tags = TAGS.get(film, "") if fichier == "film" else ""; L = [t.strip() for t in tags.split(",") if t.strip()]; n = sum(len(t) + 2 * (" " in t) for t in L) + max(0, len(L) - 1); assert n <= 500 and len(set(L)) == len(L), n
+        if L: print(len(L), "tags,", n, "caractères")
+        o.append(f"{'=' * 20} {nom} {'=' * 20}\n\n--- TITRE ---\n{titre}\n\n--- DESCRIPTION ---\n{d}\n\n--- COMMENTAIRE À ÉPINGLER ---\n{commentaire}\n" + (f"\n--- TAGS ---\n{tags}\n" if tags else ""))
     (F / film / "youtube.txt").write_text("\n\n".join(o)); print(film, [(v[0], len(v[2])) for v in videos])
