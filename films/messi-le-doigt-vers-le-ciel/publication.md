@@ -10,7 +10,7 @@ Les crédits des photos ne sont pas dans l'image : ils doivent donc être **en e
 
 **Miniatures à tester** : `miniature_b.jpg` (« À qui parle-t-il ? », pose la question), `miniature.jpg` (« Ce geste est pour mamie »), `miniature_c.jpg` (« 2 mots ont tout changé »).
 
-**Description** : `descriptions/film.txt` (3921 caractères, limite YouTube 5000) ; si TikTok la refuse : `descriptions/film_tiktok.txt`
+**Description** : `descriptions/film.txt` (4124 caractères, limite YouTube 5000) ; si TikTok la refuse : `descriptions/film_tiktok.txt`
 
 **Commentaire à épingler** : Qui a cru en vous avant tout le monde ? Écrivez son prénom ici.
 

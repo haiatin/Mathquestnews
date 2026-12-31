@@ -31,8 +31,13 @@ def credits_photos(ids, camp=False):
     return "PHOTOS (Wikimedia Commons, recadrées)\n" + "\n".join(L2) + "\n\nLICENCES\n" + "\n".join(f"{x} : {L[x].rsplit('/', 1)[0]}/" for x in sorted(lics))
 
 
+ABO = """👉 Abonnez-vous : un sportif, une histoire vraie, avant la gloire.
+Prochain film : un champion de tennis qui a grandi sous les bombes. 🎾
+💬 Et vous, qui a cru en vous avant tout le monde ?"""
 IA = "Maquettes, voix, musique et bruitages créés avec une IA."
 FILM = f"""Un seul penalty. Messi lève les yeux au ciel et murmure quelque chose. À qui parle-t-il ? La réponse commence à Rosario, avec sa grand-mère Celia et deux mots dits à un entraîneur. De Barcelone à Paris, du Qatar à Miami, jusqu'aux adieux à l'Argentine en 2026 : voici tout son trajet.
+
+{ABO}
 
 {chr(10).join(ch)}
 
@@ -40,11 +45,11 @@ FILM = f"""Un seul penalty. Messi lève les yeux au ciel et murmure quelque chos
 
 {credits_photos([r["id"] for r in R], True)}
 
-#Messi #Argentine #Football
+#Messi #Argentine #Football #AvantLaGloire
 """
-COURTS = {1: ("À qui parle Messi avant le penalty ?", "Regardez bien ses yeux au prochain but. Toute l'histoire est dans le film complet, sur la chaîne.", ["geste", "egypte", "portrait"], "#Messi #Argentine #Shorts"),
-          2: ("Deux mots de sa grand-mère ont tout changé", "« Mets-le. » Tout part de là. Toute l'histoire est dans le film complet, sur la chaîne.", ["portrait", "egypte", "geste"], "#Messi #Football #Shorts"),
-          3: ("4 finales perdues. Il a tout arrêté.", "Puis il est revenu. Toute l'histoire est dans le film complet, sur la chaîne.", ["larmes", "finale14", "retour"], "#Messi #CoupeDuMonde #Shorts")}
+COURTS = {1: ("À qui parle Messi avant le penalty ?", "Regardez bien ses yeux au prochain but. Toute l'histoire est dans le film complet, sur la chaîne.", ["geste", "egypte", "portrait"], "#Messi #Argentine #AvantLaGloire"),
+          2: ("Deux mots de sa grand-mère ont tout changé", "« Mets-le. » Tout part de là. Toute l'histoire est dans le film complet, sur la chaîne.", ["portrait", "egypte", "geste"], "#Messi #Football #AvantLaGloire"),
+          3: ("4 finales perdues. Il a tout arrêté.", "Puis il est revenu. Toute l'histoire est dans le film complet, sur la chaîne.", ["larmes", "finale14", "retour"], "#Messi #CoupeDuMonde #AvantLaGloire")}
 D = H / "descriptions"; D.mkdir(exist_ok=True); (D / "film.txt").write_text(FILM)
 # TikTok peut limiter la description à 2200 caractères : même crédits, regroupés par auteur, avec le nom exact du fichier d'origine
 G, vus = {}, set()
@@ -54,7 +59,9 @@ for r in R:
 G[("Marc Cluet", "CC BY 3.0")] = ["FC Barcelona - Chelsea FC - Messi misses a penalty (vidéo)"]
 TT = f"""Messi lève les yeux au ciel. À qui parle-t-il ? Tout commence avec sa grand-mère Celia. ⚽
 
-#Messi #Argentine #Football
+{ABO}
+
+#Messi #Argentine #Football #AvantLaGloire
 
 Images, voix et musique créées avec une IA.
 PHOTOS recadrées, sur commons.wikimedia.org (nom du fichier) :
@@ -62,7 +69,7 @@ PHOTOS recadrées, sur commons.wikimedia.org (nom du fichier) :
 Licences : creativecommons.org/licenses/by/2.0, /by/3.0, /by/3.0/br, /by-sa/2.0, /by-sa/2.5/es, /by-sa/3.0, /by-sa/4.0
 """
 (D / "film_tiktok.txt").write_text(TT); print("description TikTok :", len(TT.encode("utf-16-le")) // 2, "caractères")
-for n, (titre, texte, ids, tags) in COURTS.items(): (D / f"vertical_{n}.txt").write_text(f"{texte}\n\n{IA}\n\n{credits_photos(ids)}\n\n{tags}\n")
+for n, (titre, texte, ids, tags) in COURTS.items(): (D / f"vertical_{n}.txt").write_text(f"{texte}\n\n{ABO}\n\n{IA}\n\n{credits_photos(ids)}\n\n{tags}\n")
 (H / "publication.md").write_text(f"""# Publication
 
 Les crédits des photos ne sont pas dans l'image : ils doivent donc être **en entier** dans chaque description, sur chaque site. Les textes à copier sont dans `descriptions/`.
