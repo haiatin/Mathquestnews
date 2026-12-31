@@ -30,6 +30,7 @@ Univers visuel : des maquettes miniatures en papier et en bois, avec des figurin
 
 Depuis la racine, avec `S=.claude/skills/cinematic-film/scripts` et `P=films/champions/01-messi` :
 
+0. Création automatique : `python $P/creer_images.py 1 --essais 2`, puis `--choisir 1 a`, puis `creer_images.py 2 3 4 5 6 7 8` ; voix avec `python $P/creer_voix.py --voix IDENTIFIANT`. Les clés restent dans l'environnement, jamais dans le dépôt.
 1. Voix découpée en quatre prises dans `$P/audio/takes/` (noms dans `preparer.py`), images dans `$P/assets/photos/image_1` à `image_8`.
 2. `python $P/preparer.py && python $S/prep_assets.py --project $P`
 3. `python $S/split_takes.py --project $P && python $S/build_narration.py --project $P --tail 3 && python $S/align_pauses.py --project $P`
