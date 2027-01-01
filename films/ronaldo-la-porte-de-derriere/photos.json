@@ -1,0 +1,357 @@
+{
+ "grade": "natural",
+ "photos": [
+  {
+   "id": "barriere",
+   "kind": "photo",
+   "file": "barriere.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "bougies",
+   "kind": "photo",
+   "file": "bougies.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "camera",
+   "kind": "photo",
+   "file": "camera.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "chaises",
+   "kind": "photo",
+   "file": "chaises.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "chambre",
+   "kind": "photo",
+   "file": "chambre.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "chaussures",
+   "kind": "photo",
+   "file": "chaussures.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "civiere",
+   "kind": "photo",
+   "file": "civiere.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "coupe",
+   "kind": "photo",
+   "file": "coupe.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "dortoir",
+   "kind": "photo",
+   "file": "dortoir.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "ecran",
+   "kind": "photo",
+   "file": "ecran.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "eteinte",
+   "kind": "photo",
+   "file": "eteinte.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "etreinte",
+   "kind": "photo",
+   "file": "etreinte.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "evanouie",
+   "kind": "photo",
+   "file": "evanouie.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "gradins",
+   "kind": "photo",
+   "file": "gradins.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "hall",
+   "kind": "photo",
+   "file": "hall.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "hopital",
+   "kind": "photo",
+   "file": "hopital.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "hublot",
+   "kind": "photo",
+   "file": "hublot.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "lampadaire",
+   "kind": "photo",
+   "file": "lampadaire.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "larme",
+   "kind": "photo",
+   "file": "larme.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "lunettes",
+   "kind": "photo",
+   "file": "lunettes.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "maillot",
+   "kind": "photo",
+   "file": "maillot.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "main",
+   "kind": "photo",
+   "file": "main.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "materiel",
+   "kind": "photo",
+   "file": "materiel.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "metiers",
+   "kind": "photo",
+   "file": "metiers.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "ombre",
+   "kind": "photo",
+   "file": "ombre.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "ouverte",
+   "kind": "photo",
+   "file": "ouverte.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "papillon",
+   "kind": "photo",
+   "file": "papillon.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "papillons",
+   "kind": "photo",
+   "file": "papillons.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "paquet",
+   "kind": "photo",
+   "file": "paquet.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "pleurs",
+   "kind": "photo",
+   "file": "pleurs.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "plie",
+   "kind": "photo",
+   "file": "plie.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "poches",
+   "kind": "photo",
+   "file": "poches.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "poignee",
+   "kind": "photo",
+   "file": "poignee.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "poing",
+   "kind": "photo",
+   "file": "poing.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "porte",
+   "kind": "photo",
+   "file": "porte.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "radio",
+   "kind": "photo",
+   "file": "radio.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "ruelle",
+   "kind": "photo",
+   "file": "ruelle.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "seuil",
+   "kind": "photo",
+   "file": "seuil.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "table",
+   "kind": "photo",
+   "file": "table.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "timide",
+   "kind": "photo",
+   "file": "timide.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "touche",
+   "kind": "photo",
+   "file": "touche.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "vestiaire",
+   "kind": "photo",
+   "file": "vestiaire.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "vide",
+   "kind": "photo",
+   "file": "vide.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "vitrine",
+   "kind": "photo",
+   "file": "vitrine.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  }
+ ]
+}

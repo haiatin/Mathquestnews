@@ -1,0 +1,102 @@
+{
+ "title": "verticale 3",
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 301,
+     "text": "Il pleure, au milieu du stade. Et un papillon de nuit se pose sur son visage.",
+     "spoken": "Il pleure, au milieu du stade. Et un papillon de nuit se pose sur son visage.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.45
+    },
+    {
+     "id": 302,
+     "text": "La veille, on a laissé les lumières allumées. Il y en a partout.",
+     "spoken": "La veille, on a laissé les lumières allumées. Il y en a partout.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 303,
+     "text": "10 juillet 2016. Finale de l'Euro. Le Portugal contre la France. Cristiano Ronaldo attend ce match depuis 12 ans.",
+     "spoken": "Dix juillet deux mille seize. Finale de l'Euro. Le Portugal contre la France. Cristiano Ronaldo attend ce match depuis douze ans.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 304,
+     "text": "Parce qu'en 2004, il a déjà perdu cette finale. Chez lui, au Portugal. Il avait 19 ans, et il avait pleuré devant tout son pays.",
+     "spoken": "Parce qu'en deux mille quatre, il a déjà perdu cette finale. Chez lui, au Portugal. Il avait dix-neuf ans, et il avait pleuré devant tout son pays.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 305,
+     "text": "Et là, à la huitième minute, un choc. Son genou. Il essaie de continuer. Il ne peut pas.",
+     "spoken": "Et là, à la huitième minute, un choc. Son genou. Il essaie de continuer. Il ne peut pas.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 306,
+     "text": "25e minute. Il sort sur une civière. Pour lui, c'est fini.",
+     "spoken": "Vingt-cinquième minute. Il sort sur une civière. Pour lui, c'est fini.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 307,
+     "text": "Mais il pense encore à gagner. Un remplaçant va entrer. Il s'appelle Eder.",
+     "spoken": "Mais il pense encore à gagner. Un remplaçant va entrer. Il s'appelle Édère.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 308,
+     "text": "Ronaldo lui dit qu'il va marquer le but de la victoire.",
+     "spoken": "Ronaldo lui dit qu'il va marquer le but de la victoire.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 309,
+     "text": "90 minutes. Zéro à zéro. On joue la prolongation.",
+     "spoken": "Quatre-vingt-dix minutes. Zéro à zéro. On joue la prolongation.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.4
+    },
+    {
+     "id": 310,
+     "text": "109e minute. Eder avance. Il tire de loin. But.",
+     "spoken": "Cent neuvième minute. Édère avance. Il tire de loin. But.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.6
+    },
+    {
+     "id": 311,
+     "text": "Le Portugal gagne le premier grand titre de son histoire. Et Ronaldo pleure encore. Mais pas les mêmes larmes.",
+     "spoken": "Le Portugal gagne le premier grand titre de son histoire. Et Ronaldo pleure encore. Mais pas les mêmes larmes.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 312,
+     "text": "Il n'a joué que 25 minutes. Et pourtant, il a aidé à gagner. À qui avez-vous déjà dit : « Tu vas y arriver » ? Le film complet est sur la chaîne.",
+     "spoken": "Il n'a joué que vingt-cinq minutes. Et pourtant, il a aidé à gagner. À qui avez-vous déjà dit : « Tu vas y arriver » ? Le film complet est sur la chaîne.",
+     "hero": "",
+     "typed": ""
+    }
+   ]
+  }
+ ]
+}

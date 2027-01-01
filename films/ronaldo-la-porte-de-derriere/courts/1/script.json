@@ -1,0 +1,101 @@
+{
+ "title": "verticale 1",
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 101,
+     "text": "Il est tard. Derrière un McDonald's de Lisbonne, des enfants frappent à une porte.",
+     "spoken": "Il est tard. Derrière un Macdonalde de Lisbonne, des enfants frappent à une porte.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.4
+    },
+    {
+     "id": 102,
+     "text": "Ils ont faim. Ils demandent s'il reste des hamburgers.",
+     "spoken": "Ils ont faim. Ils demandent s'il reste des hamburgers.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 103,
+     "text": "Le plus timide reste derrière les autres. Il a 12 ans. Il vient d'une île, sa famille est loin, et il n'a pas d'argent.",
+     "spoken": "Le plus timide reste derrière les autres. Il a douze ans. Il vient d'une île, sa famille est loin, et il n'a pas d'argent.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 104,
+     "text": "La porte s'ouvre. Il y a Edna, et deux autres filles. Elles donnent ce qui n'a pas été vendu. Presque tous les soirs.",
+     "spoken": "La porte s'ouvre. Il y a Edna, et deux autres filles. Elles donnent ce qui n'a pas été vendu. Presque tous les soirs.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 105,
+     "text": "Et puis le restaurant ferme. Il perd leur trace.",
+     "spoken": "Et puis le restaurant ferme. Il perd leur trace.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 106,
+     "text": "Cet enfant, c'est Cristiano Ronaldo.",
+     "spoken": "Cet enfant, c'est Cristiano Ronaldo.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 107,
+     "text": "En 2019, à la télévision, il dit : « Je veux les retrouver. Je veux les inviter à dîner. »",
+     "spoken": "En deux mille dix-neuf, à la télévision, il dit : « Je veux les retrouver. Je veux les inviter à dîner. »",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.45
+    },
+    {
+     "id": 108,
+     "text": "Au Portugal, une ancienne employée raconte l'histoire à la radio. Son propre fils croyait qu'elle mentait.",
+     "spoken": "Au Portugal, une ancienne employée raconte l'histoire à la radio. Son propre fils croyait qu'elle mentait.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 109,
+     "text": "Et en 2025, il raconte qu'il en a retrouvé une. À l'aéroport de Lisbonne. Elle y travaille.",
+     "spoken": "Et en deux mille vingt-cinq, il raconte qu'il en a retrouvé une. À l'aéroport de Lisbonne. Elle y travaille.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 110,
+     "text": "À chaque fois qu'il passait, elle essayait de l'approcher. À chaque fois, on l'éloignait.",
+     "spoken": "À chaque fois qu'il passait, elle essayait de l'approcher. À chaque fois, on l'éloignait.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.45
+    },
+    {
+     "id": 111,
+     "text": "Cette fois, il la voit. Il la reconnaît tout de suite. Et il la prend dans ses bras.",
+     "spoken": "Cette fois, il la voit. Il la reconnaît tout de suite. Et il la prend dans ses bras.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.6
+    },
+    {
+     "id": 112,
+     "text": "Avant, c'était lui, devant la porte. Des années plus tard, c'était elle. Et vous, qui vous a ouvert la porte ? Le film complet est sur la chaîne.",
+     "spoken": "Avant, c'était lui, devant la porte. Des années plus tard, c'était elle. Et vous, qui vous a ouvert la porte ? Le film complet est sur la chaîne.",
+     "hero": "",
+     "typed": ""
+    }
+   ]
+  }
+ ]
+}

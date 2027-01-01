@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Affiches YouTube des films complets, en 1920x1080, avec la même étiquette que les couvertures TikTok (« … · FILM COMPLET »).
-  miniatures.py messi djokovic      écrit films/<film>/miniature.jpg (à utiliser d'abord), puis miniature_b.jpg, miniature_c.jpg…
+  miniatures.py messi djokovic ronaldo      écrit films/<film>/miniature.jpg (à utiliser d'abord), puis miniature_b.jpg, miniature_c.jpg…
 Le crédit de chaque photo est dans la description de la vidéo. Le coin en bas à droite reste vide : YouTube y affiche la durée."""
 import pathlib, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
@@ -11,7 +11,10 @@ FILMS = {"messi": ("messi-le-doigt-vers-le-ciel", "MESSI · FILM COMPLET", {    
     "miniature_c": (("terrain.jpg", .635, .57, .66, 1.1), "droite", [("2 MOTS", JAUNE), ("ONT TOUT", CREME), ("CHANGÉ", CREME)])}),
     "djokovic": ("djokovic-le-mur", "DJOKOVIC · FILM COMPLET", {
     "miniature": (("entree.jpg", .63, .68, .60, 1.3), "droite", [("11 ANS.", JAUNE), ("IL JOUE ICI.", CREME)]),
-    "miniature_b": (("reelles/or_paris.jpg", .39, .41, .80, 1.0), "gauche", [("SON PARTENAIRE", CREME), ("ÉTAIT UN MUR", JAUNE)])})}
+    "miniature_b": (("reelles/or_paris.jpg", .39, .41, .80, 1.0), "gauche", [("SON PARTENAIRE", CREME), ("ÉTAIT UN MUR", JAUNE)])}),
+    "ronaldo": ("ronaldo-la-porte-de-derriere", "RONALDO · FILM COMPLET", {
+    "miniature": (("timide.jpg", .84, .5, .92, 1.25), "droite", [("IL AVAIT FAIM.", CREME), ("UNE PORTE", CREME), ("S'OUVRE.", JAUNE)]),
+    "miniature_b": (("papillon.jpg", .74, .42, .66, 1.2), "droite", [("UN PAPILLON", JAUNE), ("SUR SES", CREME), ("LARMES", CREME)])})}
 
 
 def miniature(src, cx, cy, part, lum, etiquette, cote, lignes, large=850, bas=900):

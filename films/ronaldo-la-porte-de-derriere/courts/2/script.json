@@ -1,0 +1,94 @@
+{
+ "title": "verticale 2",
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 201,
+     "text": "Cet homme est toujours seul, au bord du terrain. Et son fils va devenir l'un des plus grands joueurs du monde.",
+     "spoken": "Cet homme est toujours seul, au bord du terrain. Et son fils va devenir l'un des plus grands joueurs du monde.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.45
+    },
+    {
+     "id": 202,
+     "text": "Île de Madère, au début des années 90. Cristiano Ronaldo a 7 ans, et de vieilles chaussures, données par son frère ou ses cousins.",
+     "spoken": "Île de Madère, au début des années quatre-vingt-dix. Cristiano Ronaldo a sept ans, et de vieilles chaussures, données par son frère ou ses cousins.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 203,
+     "text": "Avant chaque match, il cherche son père des yeux. Il est là. À chaque fois.",
+     "spoken": "Avant chaque match, il cherche son père des yeux. Il est là. À chaque fois.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 204,
+     "text": "Son père est jardinier. Il s'occupe aussi du matériel du club. Mais il a fait la guerre, en Angola, et il en est revenu brisé. Alors il boit.",
+     "spoken": "Son père est jardinier. Il s'occupe aussi du matériel du club. Mais il a fait la guerre, en Angola, et il en est revenu brisé. Alors il boit.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 205,
+     "text": "Été 2004. Devant sa maison, il parle à une caméra. Il dit qu'il est fier de son fils.",
+     "spoken": "Été deux mille quatre. Devant sa maison, il parle à une caméra. Il dit qu'il est fier de son fils.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 206,
+     "text": "Un an plus tard, il meurt. Il avait 52 ans.",
+     "spoken": "Un an plus tard, il meurt. Il avait cinquante-deux ans.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 207,
+     "text": "Cristiano est à Moscou, avec le Portugal. « Aujourd'hui, je ne peux rien faire pour lui. Demain, je joue. » Et il joue tout le match.",
+     "spoken": "Cristiano est à Moscou, avec le Portugal. « Aujourd'hui, je ne peux rien faire pour lui. Demain, je joue. » Et il joue tout le match.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.5
+    },
+    {
+     "id": 208,
+     "text": "Après, il gagne cinq Ballons d'Or. Son père n'en verra aucun.",
+     "spoken": "Après, il gagne cinq Ballons d'Or. Son père n'en verra aucun.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.6
+    },
+    {
+     "id": 209,
+     "text": "En 2019, à la télévision, on lui montre la vieille vidéo. Il ne l'avait jamais vue.",
+     "spoken": "En deux mille dix-neuf, à la télévision, on lui montre la vieille vidéo. Il ne l'avait jamais vue.",
+     "hero": "",
+     "typed": ""
+    },
+    {
+     "id": 210,
+     "text": "Il entend son père dire qu'il est fier. Et il fond en larmes.",
+     "spoken": "Il entend son père dire qu'il est fier. Et il fond en larmes.",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.6
+    },
+    {
+     "id": 211,
+     "text": "Si quelqu'un est fier de vous, demandez-lui de vous le dire aujourd'hui. Le film complet est sur la chaîne.",
+     "spoken": "Si quelqu'un est fier de vous, demandez-lui de vous le dire aujourd'hui. Le film complet est sur la chaîne.",
+     "hero": "",
+     "typed": ""
+    }
+   ]
+  }
+ ]
+}
