@@ -16,7 +16,7 @@ FILMS = {"messi": ("messi-le-doigt-vers-le-ciel", {      # nom : (image, centre 
     "vertical_2": (("sac.jpg", .47, .52, .86), "DJOKOVIC · 2", [("LE SAC DE SES 6 ANS", JAUNE), ("A TOUT CHANGÉ", CREME)]),
     "vertical_3": (("stade.jpg", .44, .56, .8), "DJOKOVIC · 3", [("ILS CRIENT « ROGER »", CREME), ("IL ENTEND « NOVAK »", JAUNE)])}),
     "ronaldo": ("ronaldo-la-porte-de-derriere", {
-    "film": (("ouverte.jpg", .52, .5, .95), "RONALDO · FILM COMPLET", [("LA PORTE", JAUNE), ("DE DERRIÈRE", CREME)], 130),
+    "film": (("reelles/portugal11.jpg", .555, .42, .62), "RONALDO · FILM COMPLET", [("À 12 ANS,", CREME), ("IL AVAIT FAIM", JAUNE)], 200),
     "vertical_1": (("timide.jpg", .6, .52, .95), "RONALDO · 1", [("IL AVAIT FAIM", CREME), ("UNE PORTE S'OUVRE", JAUNE)]),
     "vertical_2": (("touche.jpg", .655, .5, .5), "RONALDO · 2", [("SON PÈRE N'A", CREME), ("JAMAIS VU ÇA", JAUNE)]),
     "vertical_3": (("papillon.jpg", .53, .42, .7), "RONALDO · 3", [("UN PAPILLON", JAUNE), ("SUR SES LARMES", CREME)])})}

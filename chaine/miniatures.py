@@ -13,8 +13,9 @@ FILMS = {"messi": ("messi-le-doigt-vers-le-ciel", "MESSI · FILM COMPLET", {    
     "miniature": (("entree.jpg", .63, .68, .60, 1.3), "droite", [("11 ANS.", JAUNE), ("IL JOUE ICI.", CREME)]),
     "miniature_b": (("reelles/or_paris.jpg", .39, .41, .80, 1.0), "gauche", [("SON PARTENAIRE", CREME), ("ÉTAIT UN MUR", JAUNE)])}),
     "ronaldo": ("ronaldo-la-porte-de-derriere", "RONALDO · FILM COMPLET", {
-    "miniature": (("timide.jpg", .84, .5, .92, 1.25), "droite", [("IL AVAIT FAIM.", CREME), ("UNE PORTE", CREME), ("S'OUVRE.", JAUNE)]),
-    "miniature_b": (("papillon.jpg", .74, .42, .66, 1.2), "droite", [("UN PAPILLON", JAUNE), ("SUR SES", CREME), ("LARMES", CREME)])})}
+    "miniature": (("reelles/portugal11.jpg", .69, .35, .42, 1.08), "droite", [("À 12 ANS,", CREME), ("IL AVAIT", CREME), ("FAIM", JAUNE)], 980),
+    "miniature_b": (("reelles/portugal11.jpg", .55, .40, .48, 1.1), ("timide.jpg", .50, .5, .92, 1.35), [("À 12 ANS,", CREME), ("IL AVAIT FAIM", JAUNE)]),      # duo : photo et maquette
+    "miniature_c": (("papillon.jpg", .74, .42, .66, 1.2), "droite", [("UN PAPILLON", JAUNE), ("SUR SES", CREME), ("LARMES", CREME)])})}
 
 
 def miniature(src, cx, cy, part, lum, etiquette, cote, lignes, large=850, bas=900):
@@ -35,8 +36,28 @@ def miniature(src, cx, cy, part, lum, etiquette, cote, lignes, large=850, bas=90
     return im
 
 
+def cadre(src, cx, cy, part, lum, w):      # une image recadrée à w x H, centrée sur (cx, cy)
+    im = Image.open(src).convert("RGB"); iw, ih = im.size; ch = ih * part; cw = ch * w / H; x, y = min(max(cx * iw - cw / 2, 0), iw - cw), min(max(cy * ih - ch / 2, 0), ih - ch)
+    return ImageEnhance.Brightness(im.resize((w, H), Image.LANCZOS, (x, y, x + cw, y + ch))).enhance(lum)
+
+
+def duo(gauche, droite, etiquette, lignes, coupe=1010, biais=70):
+    """La vraie photo à gauche, la maquette à droite, séparées par un trait jaune : deux images bien distinctes. Le titre passe devant, en bas."""
+    w = coupe + biais; im = Image.new("RGB", (W, H)); im.paste(cadre(*droite, W - coupe + biais), (coupe - biais, 0)); m = Image.new("L", (w, H), 0); ImageDraw.Draw(m).polygon([(0, 0), (coupe + biais, 0), (coupe - biais, H), (0, H)], fill=255); im.paste(cadre(*gauche, w), (0, 0), m)
+    ImageDraw.Draw(im).line([(coupe + biais, 0), (coupe - biais, H)], fill=JAUNE, width=12); v = Image.new("L", (1, H)); v.putdata([int(225 * min(1, max(0, (j - 620) / 260))) for j in range(H)]); im = Image.composite(Image.new("RGB", (W, H), NUIT), im, v.resize((W, H)))
+    P = lambda k: ImageFont.truetype(POLICE, k); k = 330; t = "  ".join(t for t, _ in lignes)
+    while P(k).getlength(t) > W - 150: k -= 2
+    x = (W - P(k).getlength(t)) / 2; Y = 895; o = Image.new("L", (W, H), 0); ImageDraw.Draw(o).text((x + 5, Y + 8), t, 255, font=P(k), anchor="ls"); o = o.filter(ImageFilter.GaussianBlur(16)); im.paste((0, 0, 0), mask=o); im.paste((0, 0, 0), mask=o); d = ImageDraw.Draw(im)
+    for s, c in lignes: d.text((x, Y), s, c, font=P(k), anchor="ls"); x += P(k).getlength(s + "  ")
+    l = P(66).getlength(etiquette); d.rounded_rectangle((W - 50 - l - 52, 46, W - 50, 134), 12, fill=JAUNE); d.text((W - 76 - l / 2, 92), etiquette, (12, 14, 20), font=P(66), anchor="mm")
+    return im
+
+
 if __name__ == "__main__":
     for f in sys.argv[1:]:
         dossier, etiquette, L = FILMS[f]
-        for nom, ((img, *z), cote, lignes) in L.items(): miniature(R / "films" / dossier / "assets/photos" / img, *z, etiquette, cote, lignes).save(R / "films" / dossier / f"{nom}.jpg", quality=92)
+        A = R / "films" / dossier / "assets/photos"
+        for nom, ((img, *z), cote, lignes, *bas) in L.items():
+            im = duo((A / img, *z), (A / cote[0], *cote[1:]), etiquette, lignes) if isinstance(cote, tuple) else miniature(A / img, *z, etiquette, cote, lignes, bas=bas[0] if bas else 900)
+            im.save(R / "films" / dossier / f"{nom}.jpg", quality=92)
         print(f, *L)

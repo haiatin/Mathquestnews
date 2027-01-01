@@ -8,7 +8,7 @@ Les crédits des photos ne sont pas dans l'image : ils doivent être **en entier
 
 **Titres à tester** : Il avait faim. Elle a ouvert la porte. · Ronaldo n'a jamais oublié cette porte · Avant CR7, il y avait une porte
 
-**Miniatures YouTube à tester** : `miniature.jpg` (« Il avait faim »), `miniature_b.jpg` (« Un papillon sur ses larmes ») ; elles se refont avec `python chaine/miniatures.py ronaldo`
+**Miniatures YouTube à tester** : `miniature.jpg` (gros plan, « À 12 ans, il avait faim »), `miniature_b.jpg` (la photo et la maquette), `miniature_c.jpg` (le papillon) ; elles se refont avec `python chaine/miniatures.py ronaldo`
 
 **Description** : `descriptions/film.txt` (1532 caractères) ; pour TikTok : `descriptions/film_tiktok.txt` (843 caractères)
 
