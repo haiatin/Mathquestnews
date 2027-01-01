@@ -29,5 +29,5 @@ for arg in sys.argv[1:]:
     morceaux.append(neuf); avant = b
 if avant < total: garder(avant, total)
 (T / "liste.txt").write_text("".join(f"file '{m}'\n" for m in morceaux))
-lance("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", T / "liste.txt", "-i", H / "audio/mix.m4a", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", O / "final_retouche.mp4")
+lance("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", T / "liste.txt", "-i", H / "audio/mix.m4a", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart", O / "final_retouche.mp4")
 print("images :", images(O / "final_retouche.mp4"), "sur", total)
