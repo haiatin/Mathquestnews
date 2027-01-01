@@ -222,9 +222,9 @@ def build_film(doc):
     # ================================================================ 7. Tout gagner
     maquette("vitrine")
     plan(tc, "vitrine", 1.0, 1.42, **vers(.49, .52), go=.85)
-    photo("celtic08", "celtic08", .5)
+    photo("celtic08", "celtic08", .12)
     plan(L(43) - .4, "celtic08", 1.0, 1.06, dx1=-40, go=.5)
-    titre("celtic08", "2008", 0, -640, 420, L(43), rgb=GOLD, hit=.6)
+    titre("celtic08", "2008", 950, -250, 620, L(43), rgb=GOLD, hit=.6)
     tirage("united09", "united09", -1050, -60, 1180, -2, W(43, "La Ligue") - .3, "MANCHESTER, 2009", fs=62)
     plan(W(43, "La Ligue") - .55, "united09", 1.0, 1.05, go=.5)
     titre("united09", "LIGUE DES CHAMPIONS", 690, -420, 250, W(43, "La Ligue") - .05, hit=.4); titre("united09", "BALLON D'OR", 690, -60, 350, W(43, "Le Ballon") - .1, rgb=GOLD, hit=.5); titre("united09", "23 ANS", 690, 400, 380, W(43, "vingt-trois") - .1, hit=.4)
