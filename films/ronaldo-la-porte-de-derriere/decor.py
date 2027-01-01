@@ -244,6 +244,32 @@ class Nuee(Item):
         c.restore()
 
 
+class Terrain(Tableau):
+    """Un terrain vu de haut, à la craie : le joueur jaune passe les adversaires un par un et finit au but (t0 -> t1)."""
+    FOND, PAS = (17, 46, 38), [(-1500, 260), (-1060, 40), (-760, -250), (-430, -60), (-120, 230), (230, 20), (540, -270), (880, -60), (1180, 150), (1440, 10), (1760, -40)]
+    ROUGES = [(-760, -60), (-400, -290), (-110, 20), (240, 250), (560, -60), (900, 180), (1210, -60)]
+
+    def __init__(self, at, titre, t0, t1):
+        super().__init__(at, titre, []); self.t0, self.t1 = t0, t1
+        p = skia.Path(); P = self.PAS; p.moveTo(*P[0])
+        for i in range(1, len(P) - 1): p.quadTo(*P[i], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2)
+        p.lineTo(*P[-1]); self.chemin = p
+
+    def fond(self, c, res, t, r):
+        super().fond(c, res, t, r); c.save(); c.translate(self.x, self.y)
+        l = lambda a=.34: paint((226, 232, 222), a, stroke=13)
+        c.drawRect(skia.Rect.MakeLTRB(-1760, -470, 1760, 430), paint(self.FOND, .75)); c.drawRect(skia.Rect.MakeLTRB(-1760, -470, 1760, 430), l()); c.drawLine(0, -470, 0, 430, l()); c.drawCircle(0, -20, 170, l())
+        for s in (-1, 1):
+            a, b, e = sorted((s * 1760, s * 1380)), sorted((s * 1760, s * 1600)), sorted((s * 1760, s * 1840)); c.drawRect(skia.Rect.MakeLTRB(a[0], -260, a[1], 220), l()); c.drawRect(skia.Rect.MakeLTRB(b[0], -140, b[1], 100), l()); c.drawRect(skia.Rect.MakeLTRB(e[0], -90, e[1], 50), l(.7))
+        u = ease_in_out(ramp(t, self.t0, self.t1 - self.t0)); fin = 1 - .65 * ramp(t, self.t1, .35)
+        if t >= self.t0 - .2:
+            m = skia.PathMeasure(self.chemin, False); L = m.getLength(); pos, _ = m.getPosTan(L * u); q = skia.Path(); m.getSegment(0, L * u, q, True)
+            for k, (x, y) in enumerate(self.ROUGES):
+                d = max(0, 1 - abs(x - pos.fX) / 260); c.drawCircle(x + 46 * d, y + (60 if y > pos.fY else -60) * d, 48, paint((214, 62, 52), .9 * fin))
+            c.drawPath(q, paint(GOLD, .55 * fin, stroke=34, blur=22)); c.drawPath(q, paint(GOLD, .95 * fin, stroke=15)); c.drawCircle(pos.fX, pos.fY, 76, paint(GOLD, .5 * fin, blur=34)); c.drawCircle(pos.fX, pos.fY, 50, paint(GOLD, fin))
+        c.restore()
+
+
 class Cardio(Case):
     """Le tracé du cœur : affolé, puis le laser, puis calme. phases = [(instant, battements par minute)]."""
 

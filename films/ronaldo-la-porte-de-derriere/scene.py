@@ -5,7 +5,7 @@ Tous les temps viennent de la voix : L(i) = début de la phrase i, E(i) = sa fin
 """
 import json, pathlib
 from decor import (CARTE, CASES, CREAM, GOLD, LOOK, OUVERT, PH, PW, RED, SEUIL, SOL, Battants, Bois, Calendrier, Cardio, Compteur, Dossard, Duo, Ecran, Facade, Halo, Image, Larme, Mille, Minutes, Nuee, Nuit, Poussiere,
-                   Repere, Seuil, Suite, Tableau, Tirage, Titre, Voile)
+                   Repere, Seuil, Suite, Tableau, Terrain, Tirage, Titre, Voile)
 from engine import Film, GeoMap, Route, Stamp, XMarker
 
 FICHE = pathlib.Path(__file__).parent / "reelles.json"
@@ -45,11 +45,13 @@ def build_film(doc):
         """Un panneau qui bouge : (instant, source, première image, joue, fondu)."""
         add(Suite(CASES[nom], [(*q, *(0, True, 0)[len(q) - 2:]) for q in plages], voile=150)); poudre(nom, 54 if or_ else 26, or_)
 
-    def photo(nom, cy=.5, voile=150):
-        add(Image(nom, CASES[nom], cy, voile) if nom in R else Bois(CASES[nom]))
+    def photo(nom, cle, cy=.5, voile=150):
+        """Vraie photo plein cadre (cle = son nom dans reelles.json)."""
+        add(Image(cle, CASES[nom], cy, voile)); assert cle in R, cle
 
-    def tirage(nom, dx, dy, w, rot, t, annee, fs=70):
-        x, y = CASES[nom]; add(Bois(CASES[nom])); return add(Tirage(nom, x + dx, y + dy, w, rot, t, annee, "", fs)) if nom in R else None
+    def tirage(nom, cle, dx, dy, w, rot, t, annee, fs=70):
+        """Vraie photo sur un tirage à bord blanc, posé sur du bois."""
+        x, y = CASES[nom]; add(Bois(CASES[nom])); assert cle in R, cle; return add(Tirage(cle, x + dx, y + dy, w, rot, t, annee, "", fs))
 
     def halo(nom, fx, fy, r, t, t_out=None, **k):
         return add(Halo(CASES[nom], fx, fy, r, t, t_out, **k))
@@ -81,9 +83,9 @@ def build_film(doc):
     maquette("timide")
     plan(L(3) - .45, "timide", 1.0, 1.12, **vers(.56, .47), go=.55); halo("timide", .715, .48, .17, W(3, "reste") - .1, a=.62)
     titre("timide", "12 ANS", -900, -330, 340, W(3, "douze") - .1, t_out=L(5), rgb=GOLD, hit=.5)
-    photo("face26", .30)
-    plan(L(4) - .5, "face26", 1.0, 1.14, dx1=-40, dy1=-40, go=.5)
-    compte("face26", 670_000_000, 0, 460, 400, W(4, "six cent") - .15, "ABONNÉS", dur=1.0, cap=120, t_out=L(5) + .2)
+    photo("face26", "portugal11", .25)
+    plan(L(4) - .5, "face26", 1.0, 1.06, dx1=-40, dy1=-30, go=.5)
+    compte("face26", 670_000_000, -1090, -260, 300, W(4, "six cent") - .15, "ABONNÉS", dur=1.0, cap=120, t_out=L(5) + .2)
     maquette("poignee")
     plan(L(5) - .5, "poignee", 1.04, 1.30, **vers(.60, .42), go=.6)
     maquette("ouverte")
@@ -180,8 +182,8 @@ def build_film(doc):
     plan(L(32) - .4, "evanouie", 1.0, 1.06, go=.6)
     titre("evanouie", "17 ANS", 0, -720, 300, L(32) + .1, t_out=W(32, "Dans les") - .1, rgb=GOLD, hit=.4)
     plan(W(32, "sa mère") - .35, "evanouie", 1.60, 1.90, **sur(.50, .58), **vers(.50, .60), go=.9); film.shake(W(32, "s'évanouit"), 12, .4)
-    add(Tableau(CASES["score03"], "LISBONNE, 6 AOÛT 2003", []))
-    titre("score03", "SPORTING", -1200, 130, 240, L(33) + .3); titre("score03", "MANCHESTER", 1200, 130, 240, W(33, "Manech") - .1); titre("score03", "3 – 1", 0, 190, 560, W(33, "trois à") - .15, rgb=GOLD, hit=.7)
+    add(Terrain(CASES["score03"], "LISBONNE, 6 AOÛT 2003", L(33) + .35, W(33, "trois à") - .25))
+    titre("score03", "SPORTING", -1200, 720, 240, L(33) + .3); titre("score03", "MANCHESTER", 1200, 720, 240, W(33, "Manech") - .1); titre("score03", "3 – 1", 0, 190, 560, W(33, "trois à") - .15, rgb=GOLD, hit=.7)
     plan(L(33) - .45, "score03", 1.0, 1.06)
     a, b = rel("europe", V["Lisbonne"]), rel("europe", V["Manchester"])
     plan(L(34) - .45, "europe", 1.30, 1.42, dx0=(a[0] + b[0]) / 2 + 250, dy0=(a[1] + b[1]) / 2, go=.7)
@@ -196,9 +198,9 @@ def build_film(doc):
     plan(tc, "camera", 1.0, 1.10, **vers(.52, .50), go=.85)
     titre("camera", "ÉTÉ 2004", 1150, -560, 300, L(36) + .1, t_out=W(36, "son père"), rgb=GOLD)
     plan(W(36, "Devant") - .2, "camera", 1.50, 1.80, **sur(.54, .55), **vers(.51, .55), go=1.0)
-    tirage("euro04", -900, -40, 1780, -1.8, L(37) - .15, "DEMI-FINALE, 30 JUIN 2004")
+    add(Tableau(CASES["euro04"], "FINALE DE L'EURO · LISBONNE, 4 JUILLET 2004", []))
     plan(L(37) - .45, "euro04", 1.0, 1.05, go=.5)
-    titre("euro04", "EURO 2004", 1010, -420, 330, L(37) + .15); titre("euro04", "FINALE", 1010, -60, 330, W(37, "finale") + .1); titre("euro04", "PERDUE", 1010, 300, 400, W(37, "perd") - .05, rgb=RED, hit=.5)
+    titre("euro04", "PORTUGAL", -1230, 130, 270, W(37, "Portugal") - .1); titre("euro04", "GRÈCE", 1230, 130, 270, W(37, "Grèce") - .1); titre("euro04", "0 – 1", 0, 190, 560, W(37, "perd") - .05, rgb=RED, hit=.6)
     maquette("pleurs")
     plan(W(37, "Cristiano") - .35, "pleurs", 1.0, 1.60, **vers(.51, .55), go=.6)
     titre("pleurs", "19 ANS", -980, -250, 330, W(37, "dix-neuf") - .1, t_out=W(37, "Il pleure"), rgb=GOLD, hit=.4)
@@ -220,20 +222,20 @@ def build_film(doc):
     # ================================================================ 7. Tout gagner
     maquette("vitrine")
     plan(tc, "vitrine", 1.0, 1.42, **vers(.49, .52), go=.85)
-    photo("celtic08", .5)
+    photo("celtic08", "celtic08", .5)
     plan(L(43) - .4, "celtic08", 1.0, 1.06, dx1=-40, go=.5)
     titre("celtic08", "2008", 0, -640, 420, L(43), rgb=GOLD, hit=.6)
-    tirage("united09", -1050, -60, 1180, -2, W(43, "La Ligue") - .3, "MANCHESTER, 2009", fs=62)
+    tirage("united09", "united09", -1050, -60, 1180, -2, W(43, "La Ligue") - .3, "MANCHESTER, 2009", fs=62)
     plan(W(43, "La Ligue") - .55, "united09", 1.0, 1.05, go=.5)
     titre("united09", "LIGUE DES CHAMPIONS", 690, -420, 250, W(43, "La Ligue") - .05, hit=.4); titre("united09", "BALLON D'OR", 690, -60, 350, W(43, "Le Ballon") - .1, rgb=GOLD, hit=.5); titre("united09", "23 ANS", 690, 400, 380, W(43, "vingt-trois") - .1, hit=.4)
-    tirage("madrid09", 1000, -60, 1450, 1.8, L(44) - .1, "AOÛT 2009", fs=62)
-    plan(L(44) - .45, "madrid09", 1.0, 1.10, dy1=-20)
+    tirage("madrid09", "madrid10", 900, -60, 1480, 1.8, L(44) - .1, "REAL MADRID, 2010", fs=62)
+    plan(L(44) - .45, "madrid09", 1.0, 1.06, dy1=-20)
     titre("madrid09", "REAL MADRID", -870, -560, 300, W(44, "Réal" if "réal" in doc.seg[44]["vo"].lower() else "Real") - .1, rgb=GOLD); titre("madrid09", "LE TRANSFERT LE PLUS CHER", -870, -330, 150, W(44, "le prix") - .1)
     compte("madrid09", 80_000, -870, 330, 560, W(44, "quatre-vingt") - .15, "PERSONNES POUR LE VOIR", dur=1.0, cap=130)
-    photo("ballonor", .35)
+    tirage("ballonor", "madrid11", 780, -40, 1380, -1.6, L(45) - .3, "MADRID, 2011", fs=58)
     plan(L(45) - .45, "ballonor", 1.0, 1.08, dy1=-30)
-    compte("ballonor", 5, -1330, 120, 860, L(45) - .02, "BALLONS D'OR", dur=.3, cap=150)
-    tirage("ligue18", -1050, -60, 1130, 2, W(45, "Cinq Ligues") - .3, "MADRID, 27 MAI 2018", fs=58)
+    compte("ballonor", 5, -900, 130, 860, L(45) - .02, "BALLONS D'OR", dur=.3, cap=150)
+    tirage("ligue18", "madrid18", -1050, -60, 1130, 2, W(45, "Cinq Ligues") - .3, "MADRID, 27 MAI 2018", fs=58)
     plan(W(45, "Cinq Ligues") - .45, "ligue18", 1.0, 1.05, go=.45)
     compte("ligue18", 5, 760, 130, 860, W(45, "Cinq Ligues") - .05, "LIGUES DES CHAMPIONS", dur=.3, cap=150)
     plan(L(46) - .5, "vide", 1.02, 1.20, **vers(.55, .54), go=.8)
@@ -267,7 +269,7 @@ def build_film(doc):
     titre("coupe", "1 – 0", -1180, -240, 520, W(53, "marque") - .1, t_out=W(53, "Le Portugal") - .1, hit=1.0); titre("coupe", "MINUTE 109", 1120, -290, 240, W(53, "marque") + .1, t_out=W(53, "Le Portugal") - .1, rgb=GOLD)
     plan(W(53, "Le Portugal") - .3, "coupe", 1.35, 1.70, **sur(.50, .52), **vers(.50, .44), go=.9)
     plan(L(54) - .55, "atlantique", 1.50, 1.70, dx0=fx + 250, dy0=fy, go=.8)
-    photo("aeroport", .5)
+    maquette("aeroport")
     plan(W(54, "l'aéroport") - .1, "aeroport", 1.0, 1.06, go=.6)
     plan(W(54, "Celui") - .25, "hublot", 1.15, 1.40, **sur(.55, .48), **vers(.60, .44), go=.7)
     tc = passage("hublot", "ecran", E(54) + .2, L(55) - .2)
@@ -295,24 +297,23 @@ def build_film(doc):
     a, b = rel("orient", O["Manchester"]), rel("orient", O["Riyad"])
     plan(L(61) - .6, "orient", 1.0, 1.06, dx0=0, dy0=0, go=.9)
     ville(O["Manchester"], "MANCHESTER", L(61) + .2, size=1.4, t_out=L(62)); ville(O["Riyad"], "RIYAD", W(61, "Arabie") - .3, side="left", size=1.4, t_out=L(62), haut=300); add(Route(O["Manchester"], O["Riyad"], W(61, "Il part") - .1, dur=1.5, bend=-.2, width=24, t_out=L(62), rgb=GOLD))
-    tirage("nassr23", -1050, -60, 1130, -1.8, W(61, "Beaucoup") - .5, "AL-NASSR, SEPT. 2023", fs=56)
+    maquette("nassr23")
     plan(W(61, "Beaucoup") - .6, "nassr23", 1.0, 1.05, go=.5)
     add(Stamp("FINI ?", CASES["nassr23"][0] + 760, CASES["nassr23"][1], size=560, rot=-7, t_in=W(61, "fini") - .1, rgb=RED))
     add(Mille(CASES["mille"], [(L(62) + .1, 2.6, 899), (L(76) + .2, 2.2, 992)]))
     plan(L(62) - .5, "mille", 1.0, 1.05, go=.6)
     titre("mille", "39 ANS", -1180, -560, 330, W(62, "trente") - .1, t_out=W(62, "Je veux") - .75, rgb=CREAM)
     x, y = CASES["mille"]; add(Compteur(x + 760, y - 480, 400, 899, L(62) + .1, dur=2.6, caption="BUTS", t_out=L(63) + .2, rgb=GOLD, cap=130)); titre("mille", "« JE VEUX ARRIVER À 1000 »", -760, -560, 185, W(62, "Je veux") - .1, t_out=L(63) + .2)
-    plan(L(63) - .45, "face26", 1.0, 1.06, dy1=-30)
-    titre("face26", "41 ANS", -1180, -420, 380, W(63, "quarante") - .1, t_out=L(64) - .2, rgb=GOLD, hit=.4)
-    for k, an in enumerate((2006, 2010, 2014, 2018, 2022, 2026)): titre("face26", str(an), (k - 2.5) * 590, 480, 250, W(63, "six Coupes") - .25 + .14 * k, t_out=L(64) - .2, rgb=GOLD if an == 2026 else CREAM); cue("pop", W(63, "six Coupes") - .25 + .14 * k, .5)
+    maquette("seul26")
+    plan(L(63) - .45, "seul26", 1.0, 1.05)
+    titre("seul26", "41 ANS", 560, 620, 420, W(63, "quarante") - .1, t_out=L(64) - .2, rgb=GOLD, hit=.4)
+    for k, an in enumerate((2006, 2010, 2014, 2018, 2022, 2026)): titre("seul26", str(an), (.162 + .1356 * k - .5) * PW, -.315 * PH, 215, W(63, "six Coupes") - .25 + .14 * k, t_out=L(64) - .2, rgb=GOLD if an == 2026 else CREAM); cue("pop", W(63, "six Coupes") - .25 + .14 * k, .5)
     add(Tableau(CASES["score26"], "COUPE DU MONDE · 6 JUILLET 2026", []))
-    titre("score26", "ESPAGNE", -1230, 130, 270, L(64) + .1); titre("score26", "PORTUGAL", 1230, 130, 270, W(64, "Portugal") - .1); titre("score26", "1 – 0", 0, 190, 560, W(64, "élimine") - .1, rgb=RED, hit=.6); titre("score26", "90 + 1", 0, 560, 300, W(64, "dans le temps") - .1, t_out=W(64, "additionnel") + .6, rgb=GOLD)
+    titre("score26", "ESPAGNE", -1230, 130, 270, L(64) + .1); titre("score26", "PORTUGAL", 1230, 130, 270, W(64, "Portugal") - .1); titre("score26", "1 – 0", 0, 190, 560, W(64, "élimine") - .1, rgb=RED, hit=.6); titre("score26", "90 + 1", 0, 560, 300, W(64, "dans le temps") - .1, rgb=GOLD)
     plan(L(64) - .45, "score26", 1.0, 1.05)
-    photo("seul26", .62)
-    plan(W(64, "additionnel") - .1, "seul26", 1.0, 1.12, go=.6, dy1=40)
-    photo("banc26", .16)
+    maquette("banc26")
     plan(L(65) - .35, "banc26", 1.0, 1.10, dy1=-30, go=.55)
-    titre("banc26", "SEPTEMBRE 2026", 0, 560, 240, L(65) + .05, rgb=GOLD)
+    titre("banc26", "SEPTEMBRE 2026", 0, -640, 240, L(65) + .05, rgb=GOLD)
     maquette("vestiaire"); claque = W(65, "Il claque") + .15
     plan(W(65, "Il claque") - .25, "vestiaire", 1.35, 1.22, **sur(.57, .46), **vers(.56, .48), go=.4); film.shake(claque, 40, .6); cue("impact", claque, 1.1)
     maquette("plie")

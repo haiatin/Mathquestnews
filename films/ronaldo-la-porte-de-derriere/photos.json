@@ -2,6 +2,22 @@
  "grade": "natural",
  "photos": [
   {
+   "id": "aeroport",
+   "kind": "photo",
+   "file": "aeroport.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "banc26",
+   "kind": "photo",
+   "file": "banc26.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
    "id": "barriere",
    "kind": "photo",
    "file": "barriere.jpg",
@@ -194,6 +210,14 @@
    "license_ok": true
   },
   {
+   "id": "nassr23",
+   "kind": "photo",
+   "file": "nassr23.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
    "id": "ombre",
    "kind": "photo",
    "file": "ombre.jpg",
@@ -306,6 +330,14 @@
    "license_ok": true
   },
   {
+   "id": "seul26",
+   "kind": "photo",
+   "file": "seul26.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
    "id": "table",
    "kind": "photo",
    "file": "table.jpg",
@@ -351,6 +383,66 @@
    "file": "vitrine.jpg",
    "credit": "Maquette créée avec une IA (Nano Banana 3)",
    "license": "création",
+   "license_ok": true
+  },
+  {
+   "id": "portugal11",
+   "kind": "raw",
+   "file": "reelles/portugal11.jpg",
+   "what": "Argentine – Portugal, Genève, 9 février 2011",
+   "credit": "Ludovic Péron",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/ludo29/5432614970",
+   "license_ok": true
+  },
+  {
+   "id": "celtic08",
+   "kind": "raw",
+   "file": "reelles/celtic08.jpg",
+   "what": "Manchester United – Celtic, 21 octobre 2008",
+   "credit": "Gordon Flood",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/90074625@N00/2966246411/",
+   "license_ok": true
+  },
+  {
+   "id": "united09",
+   "kind": "raw",
+   "file": "reelles/united09.jpg",
+   "what": "Old Trafford, 21 février 2009",
+   "credit": "Paolo Camera",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/81265351@N00/3299185179",
+   "license_ok": true
+  },
+  {
+   "id": "madrid10",
+   "kind": "raw",
+   "file": "reelles/madrid10.jpg",
+   "what": "Le Real Madrid en Ligue des champions, 19 octobre 2010",
+   "credit": "Jan S0L0",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/jansolo09/5097628957",
+   "license_ok": true
+  },
+  {
+   "id": "madrid11",
+   "kind": "raw",
+   "file": "reelles/madrid11.jpg",
+   "what": "Real Madrid – Tottenham, 5 avril 2011",
+   "credit": "Jan S0L0",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/jansolo09/5593117675/",
+   "license_ok": true
+  },
+  {
+   "id": "madrid18",
+   "kind": "raw",
+   "file": "reelles/madrid18.jpg",
+   "what": "Madrid, 27 mai 2018 : sa cinquième Ligue des champions",
+   "credit": "Fotografías Archimadrid.es (José Luis Bonaño)",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/archimadrid/41501714885/",
    "license_ok": true
   }
  ]
