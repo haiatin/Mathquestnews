@@ -9,6 +9,9 @@ ABO = """👉 Abonnez-vous : un sportif, une histoire vraie, avant la gloire.
 💬 Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom en commentaire."""
 
 
+MOSAIQUE = "Petites photos du mur final (« Le film complet ») : auteurs et licences dans la description du film complet, sur la chaîne."
+
+
 def credits_photos(ids):
     if not ids: return "Toutes les images sont des maquettes."
     r = [R[i] for i in ids]
@@ -47,7 +50,7 @@ PHOTOS recadrées :
 Licences : creativecommons.org/licenses/by/2.0, /by-sa/2.0
 """
 (D / "film_tiktok.txt").write_text(TT)
-for n, (_, texte, ids, tags) in COURTS.items(): (D / f"vertical_{n}.txt").write_text(f"{texte}\n\n{ABO}\n\n{IA}\n\n{credits_photos(ids)}\n\n{tags}\n")
+for n, (_, texte, ids, tags) in COURTS.items(): (D / f"vertical_{n}.txt").write_text(f"{texte}\n\n{ABO}\n\n{IA}\n\n{credits_photos(ids)}\n\n{MOSAIQUE}\n\n{tags}\n")
 (H / "credits.md").write_text("\n".join(["# Crédits", "", "Les photos viennent de Flickr, licence lue sur chaque page le 1er janvier 2027. Elles sont recadrées ou posées sur un tirage, sans autre retouche que la lumière du film.", "", "| Photo | Titre et auteur | Licence | Source |", "|---|---|---|---|",
     *[f"| {R[i]['what']} | « {R[i]['titre']} », {AUTEUR(R[i])} | [{R[i]['license']}]({R[i]['license_url']}) | [Flickr]({R[i]['source']}) |" for i in FILM_PHOTOS], "",
     "- Maquettes : images créées avec une IA (Nano Banana 3), huit sont animées avec Gemini Omni Flash. Les figurines n'ont pas de visage.", "- Ambiances et bruitages : ElevenLabs Sound Effects. Musique : ElevenLabs Music.", "- Voix : Paul K, voix de synthèse ElevenLabs.",
