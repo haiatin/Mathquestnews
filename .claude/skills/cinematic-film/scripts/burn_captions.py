@@ -42,7 +42,7 @@ def worker(args):
     from captions import Captions
     cap = Captions(style, w, h, timing, fonts, **opts)
     y0 = int(h * (0.60 if h > w else 0.74))
-    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{f0 / fps:.4f}", "-i", str(video), "-frames:v", str(f1 - f0),
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, f0 - .5) / fps:.4f}", "-i", str(video), "-frames:v", str(f1 - f0),
                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-",
                             "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), *(["-rc-lookahead", "10", "-threads", "2"] if w >= 2000 else []),
