@@ -414,7 +414,7 @@ def build_film(doc):
     plan(L(78) - .5, SEUIL, 1.0, 1.04, dx0=-50, dy0=-60, go=.9, libre=True); plan(L(80) - .15, SEUIL, 1.05, 1.0, dx0=-50, dy0=-60, go=.4, libre=True)
     t1, t2, t3, t4 = L(79) - .05, W(79, "quelle") - .05, W(80, "Écrivez") - .05, W(80, "abonnez") - .15; lieux.append((L(77) - .8, "seuil"))
     add(Titre("LA PROCHAINE", X - 1190, Y - 130, 260, L(78) + .1, t1 - .1)); add(Titre("PORTE ?", X + 1140, Y - 130, 360, L(78) + .35, t1 - .1, rgb=GOLD, hit=.5)); add(Titre("QUEL", X - 1180, Y - 270, 310, t1, t3 - .1)); add(Titre("SPORTIF ?", X - 1180, Y + 50, 310, t1 + .15, t3 - .1, rgb=GOLD, hit=.6)); add(Titre("QUELLE", X + 1135, Y - 270, 310, t2, t3 - .1)); add(Titre("SPORTIVE ?", X + 1135, Y + 50, 310, t2 + .15, t3 - .1, rgb=GOLD, hit=.6))
-    add(Titre("ÉCRIVEZ", X - 1190, Y - 470, 320, t3, hit=.5)); add(Titre("SON NOM", X - 1190, Y - 160, 320, t3 + .15, rgb=GOLD)); add(Titre("EN COMMENTAIRE", X - 1170, Y + 80, 184, t3 + .35)); add(Bouton(X + 1160, Y - 290, "ABONNEZ-VOUS", 175, t4, tap=E(80) + .5)); add(Titre("MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA", X - 50, Y - 935, 70, E(80) + 1.0, sfx=False))
+    add(Titre("ÉCRIVEZ", X - 1190, Y - 470, 320, t3, hit=.5)); add(Titre("SON NOM", X - 1190, Y - 160, 320, t3 + .15, rgb=GOLD)); add(Titre("EN COMMENTAIRE", X - 1170, Y + 80, 184, t3 + .35)); add(Bouton(X + 1160, Y - 290, "ABONNEZ-VOUS", 175, t4, tap=E(80) + .5))
 
     # porte voisine : la caméra glisse ; porte lointaine : coupe franche, placée exactement entre deux images (sinon on verrait défiler six autres scènes)
     plans.sort(key=lambda p: p[0]); coupes = {}

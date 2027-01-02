@@ -15,6 +15,7 @@ Ordre des publications : le film complet d'abord, épinglé en haut du profil (l
 - **Film complet** : dernier chapitre « À vous », dit par Paul. Il demande quel sportif, ou quelle sportive, on veut voir dans le prochain film, d'écrire son nom en commentaire, puis de s'abonner. La question et le bouton jaune « Abonnez-vous » restent à l'écran au moins 5 secondes après la voix.
 - **Verticales** : toujours la même prise, `voix/appel.wav` : « Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ? » Une seule question par vidéo : rien d'autre à écrire en commentaire.
 - **Commentaire à épingler** : la même question, mot pour mot.
+- **Mention de l'IA** : seulement dans la description et avec la case « contenu généré par IA ». Jamais à l'écran.
 
 ## Couvertures, signature et épinglage
 

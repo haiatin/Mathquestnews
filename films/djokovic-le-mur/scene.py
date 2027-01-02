@@ -370,7 +370,6 @@ def build_film(doc):
     titre("deux", "QUELLE SPORTIVE ?", 860, -560, 270, W(84, "quelle") - .05, t_out=L(85) - .2, rgb=GOLD, hit=.6)
     plan(L(85) - .1, "deux", 1.03, 1.10, go=.4)
     titre("deux", "ÉCRIVEZ SON NOM EN COMMENTAIRE", 0, -640, 270, L(85) + .05, hit=.5)
-    titre("deux", "MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA", 0, -865, 62, E(85) + .6, sfx=False)
     dx, dy = CASES["deux"]; add(Bouton(dx, dy - 420, "ABONNEZ-VOUS", 165, W(85, "Et abonnez") - .05, E(85) + .5))
 
     plans.sort(key=lambda p: p[0]); film.plans = plans
