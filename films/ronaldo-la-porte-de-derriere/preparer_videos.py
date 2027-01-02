@@ -7,9 +7,9 @@ from PIL import Image, ImageFilter
 HERE = pathlib.Path(__file__).resolve().parent
 s = importlib.util.spec_from_file_location("prep_messi", HERE.parent / "messi-le-doigt-vers-le-ciel/preparer_videos.py"); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
 m.V, m.OUT = HERE / "assets/videos", HERE / "assets/prep/video"
-m.SUITES = {   # nom : (fichier, début, durée, vitesse). Fins écartées : une fumée envahit « seuil » après 2 s, la veste s'efface dans « etreinte » après 3 s.
+m.SUITES = {   # nom : (fichier, début, durée, vitesse). Fins écartées : un objet naît au-dessus de la porte de « seuil » après 1,5 s, la veste s'efface dans « etreinte » après 3 s.
     "frappe": ("porte_a.mp4", 0, 2.2, 1), "ouvre": ("porte_a.mp4", 2.2, 2.8, .7), "gradins": ("gradins_a.mp4", 0, 4, .6), "lampadaire": ("lampadaire_a.mp4", 0, 5, .85), "camera": ("camera_a.mp4", 0, 5, .65),
-    "papillon": ("papillon_a.mp4", 0, 5, .6), "civiere": ("civiere_a.mp4", 0, 4, .8), "etreinte": ("etreinte_a.mp4", 0, 3, .42), "seuil": ("seuil_a.mp4", 0, 1.95, .5),
+    "papillon": ("papillon_a.mp4", 0, 5, .6), "civiere": ("civiere_a.mp4", 0, 4, .8), "etreinte": ("etreinte_a.mp4", 0, 3, .42), "seuil": ("seuil_a.mp4", 0, 1.53, .5),
 }
 
 
