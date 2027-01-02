@@ -5,7 +5,7 @@ Les outils communs (Image, Tirage, Titre, Compteur, Tableau…) viennent du film
 """
 import bisect, importlib.util, math, pathlib, random
 import skia
-from engine import Item, SAMPLING, Stamp, XMarker, draw_text, ease_in_out, ease_out_back, ease_out_cubic, paint, ramp
+from engine import Item, SAMPLING, draw_text, ease_in_out, ease_out_back, ease_out_cubic, paint, ramp, text_width
 
 FILMS = pathlib.Path(__file__).resolve().parent.parent
 
@@ -17,19 +17,20 @@ def _charge(nom, chemin):
 _m = _charge("decor_messi", "messi-le-doigt-vers-le-ciel/decor.py")
 _d = _charge("decor_djoko", "djokovic-le-mur/decor.py")
 CARTE, CREAM, GOLD, RED, SKY, PW, PH = _m.CARTE, _m.CREAM, _m.GOLD, _m.RED, _m.SKY, _m.PW, _m.PH
-Bois, Case, Compteur, Image, Poussiere, Tableau, Tirage, Titre, Voile, cadre = _m.Bois, _m.Case, _m.Compteur, _m.Image, _m.Poussiere, _m.Tableau, _m.Tirage, _m.Titre, _m.Voile, _m.cadre
-Suite, Repere = _d.Suite, _d.Repere
+Bois, Case, Compteur, Image, Poussiere, Tableau, Voile, cadre = _m.Bois, _m.Case, _m.Compteur, _m.Image, _m.Poussiere, _m.Tableau, _m.Voile, _m.cadre
+Suite = _d.Suite
 LOOK = dict(board="charcoal.png", bg=(7, 9, 13), grade=(1.012, 1.0, 0.98), grain=0.016, glow=0.20, vignette=0.40, curve=0.18)
 JX, JY = 900, 760                                      # la brique entre deux portes
-COLS, RANGS = 8, 8
-NOMS = """porte timide face26 poignee barriere atlantique metiers chambre
-materiel chaussures touche gradins lunettes larme hublot dortoir
-calendrier ombre lampadaire poches ruelle poing ouverte paquet
-eteinte ecg hopital evanouie score03 europe maillot camera
-euro04 pleurs chaises vide match90 vitrine celtic08 united09
-madrid09 ballonor ligue18 papillons papillon civiere main coupe
-aeroport ecran table radio bougies orient nassr23 mille
-seul26 score26 banc26 vestiaire plie hall duo etreinte""".split()
+COLS, RANGS = 8, 9
+NOMS = """visage bras maison porte timide ouverte paquet barriere
+atlantique metiers chambre materiel chaussures touche gradins ruelle
+lunettes larme hublot dortoir calendrier ombre lampadaire poches
+poing radio eteinte ecg hopital evanouie score03 europe
+maillot united09 camera euro04 pleurs chaises vide match90
+coupfranc vitrine celtic08 chelsea07 langue08 madrid09 ballonor
+ligue18 papillons papillon civiere main but109 coupe statue
+aeroport ecran table bougies orient nassr23 mille seul26
+score26 banc26 vestiaire plie hall duo etreinte rage""".split()
 assert len(NOMS) <= COLS * RANGS and len(set(NOMS)) == len(NOMS), len(NOMS)
 
 
@@ -83,6 +84,107 @@ class Facade(Item):
             c.restore()
         c.drawRect(skia.Rect.MakeLTRB(GAUCHE - 300, HAUT - 620, -GAUCHE + 300, HAUT), paint((30, 27, 29))); c.drawRect(skia.Rect.MakeLTRB(GAUCHE - 300, HAUT - 60, -GAUCHE + 300, HAUT + 90), paint((0, 0, 0), .55, blur=80))
         c.drawRect(skia.Rect.MakeLTRB(GAUCHE - 100, SOL - 420, -GAUCHE + 100, SOL), paint((21, 20, 23)))
+
+
+class Titre(_m.Titre):
+    """Le titre du film de Messi ; plaque = opacité d'un fond sombre derrière les lettres (cartes, images claires)."""
+
+    def __init__(self, *a, plaque=0, **k):
+        super().__init__(*a, **k); self.plaque = plaque
+
+    def draw(self, c, res, t):
+        a = ramp(t, self.t_in, .25) * self.fade(t)
+        if self.plaque and a > 0:
+            w, s = text_width(res, self.text, self.size, self.font, self.track + .02), self.size; c.drawRoundRect(skia.Rect.MakeXYWH(self.x - w / 2 - .22 * s, self.y - .86 * s, w + .44 * s, 1.04 * s), 16, 16, paint((9, 9, 12), self.plaque * a))
+        super().draw(c, res, t)
+
+
+class Ville(Item):
+    """Un point sur la carte et son nom, dans la police des titres. dx, dy : où écrire le nom par rapport au point."""
+    z = 32
+
+    def __init__(self, x, y, nom, t_in, t_out=None, dx=0, dy=-150, taille=150):
+        super().__init__(t_in, t_out); self.x, self.y, self.text, self.dx, self.dy, self.size = x, y, nom, dx, dy, taille
+
+    def cues(self):
+        return [("pop", self.t_in, .6, {})]
+
+    def boite(self, res):
+        w = text_width(res, self.text, self.size, "cond", .05); return self.x + self.dx - w / 2 - .2 * self.size, self.y + self.dy - .84 * self.size, self.x + self.dx + w / 2 + .2 * self.size, self.y + self.dy + .18 * self.size
+
+    def bounds(self, res):
+        b = self.boite(res); return skia.Rect.MakeLTRB(min(b[0], self.x - 120), min(b[1], self.y - 120), max(b[2], self.x + 120), max(b[3], self.y + 120))
+
+    def draw(self, c, res, t):
+        u = ramp(t, self.t_in, .3); a = u * self.fade(t)
+        if a <= 0: return
+        e = ease_out_back(u); c.drawCircle(self.x + 5, self.y + 9, 62 * e, paint((0, 0, 0), .4 * a, blur=12)); c.drawCircle(self.x, self.y, 50 * e, paint(CREAM, a)); c.drawCircle(self.x, self.y, 31 * e, paint((204, 34, 26), a)); k = (t - self.t_in) % 1.6 / 1.6; c.drawCircle(self.x, self.y, 50 + 130 * k, paint(CREAM, .5 * a * (1 - k), stroke=9))
+        b = self.boite(res); c.drawRoundRect(skia.Rect.MakeLTRB(*b), 14, 14, paint((9, 9, 12), .74 * a)); draw_text(c, res, self.text, self.x + self.dx, self.y + self.dy, self.size, "cond", CREAM, a, .05, "center")
+
+
+class Etiquette(Item):
+    """Où et quand une vraie photo a été prise : lettres noires sur une bande jaune, en haut à gauche."""
+    z = 40
+
+    def __init__(self, x, y, txt, t_in, t_out=None, taille=100):
+        super().__init__(t_in, t_out, sfx=False); self.x, self.y, self.text, self.size = x, y, txt, taille
+
+    def bounds(self, res):
+        return skia.Rect.MakeXYWH(self.x - 40, self.y - 40, 3200, 2.4 * self.size)
+
+    def draw(self, c, res, t):
+        u, s = ease_out_cubic(ramp(t, self.t_in, .28)), self.size; a = self.fade(t)
+        if u <= 0 or a <= 0: return
+        w = text_width(res, self.text, s, "cond", .04) + .6 * s; c.save(); c.clipRect(skia.Rect.MakeXYWH(self.x - 30, self.y - 30, (w + 60) * u, 1.3 * s + 60)); b = skia.Rect.MakeXYWH(self.x, self.y, w, 1.3 * s); c.drawRect(b.makeOffset(8, 14), paint((0, 0, 0), .5 * a, blur=16)); c.drawRect(b, paint(GOLD, .96 * a)); draw_text(c, res, self.text, self.x + .3 * s, self.y + .99 * s, s, "cond", (20, 17, 12), a, .04); c.restore()
+
+
+class Photo(Case):
+    """Une vraie photo plein cadre, sans retouche : on n'en montre qu'une zone (gauche, haut, droite, bas, en fraction), au format du panneau."""
+
+    def __init__(self, key, at, zone=(0, 0, 1, 1), voile=90):
+        super().__init__(at); self.key, self.zone, self.voile = key, zone, voile
+
+    def fond(self, c, res, t, r):
+        im = res.image(self.key, px=2048); w, h = im.width(), im.height(); a, b, d, e = self.zone; x, y, l, k = a * w, b * h, (d - a) * w, (e - b) * h
+        if l / k > PW / PH: x, l = x + (l - k * PW / PH) / 2, k * PW / PH
+        else: y, k = y + (k - l * PH / PW) / 2, l * PH / PW
+        c.drawImageRect(im, skia.Rect.MakeXYWH(x, y, l, k), r, SAMPLING, skia.Paint(AntiAlias=True)); q = skia.Paint(); q.setShader(skia.GradientShader.MakeLinear([skia.Point(0, r.top()), skia.Point(0, r.top() + PH * .36)], [skia.Color(8, 7, 10, self.voile), skia.Color(8, 7, 10, 0)])); c.drawRect(r, q)
+
+
+class Cliche(Case):
+    """Une vraie photo en hauteur, entière, à bord blanc, devant la même photo floue. fx = son centre (fraction du panneau)."""
+
+    def __init__(self, key, at, fx=.3, haut=.86, rot=-1.2, zone=None, sombre=.58):
+        super().__init__(at); self.key, self.fx, self.haut, self.rot, self.zone, self.sombre, self.flou = key, fx, haut, rot, zone or (0, 0, 1, 1), sombre, None
+
+    def fond(self, c, res, t, r):
+        im = res.image(self.key, px=2048); w, h = im.width(), im.height(); a, b, d, e = self.zone; s = skia.Rect.MakeXYWH(a * w, b * h, (d - a) * w, (e - b) * h)
+        if self.flou is None:
+            z = skia.Surface.MakeRasterN32Premul(200, 112); k = max(200 / s.width(), 112 / s.height()); u, v = 200 / k, 112 / k; p = skia.Paint(); p.setImageFilter(skia.ImageFilters.Blur(6, 6, skia.TileMode.kClamp)); z.getCanvas().drawImageRect(im, skia.Rect.MakeXYWH(s.left() + (s.width() - u) / 2, s.top() + (s.height() - v) * .3, u, v), skia.Rect.MakeXYWH(-12, -7, 224, 126), SAMPLING, p); self.flou = z.makeImageSnapshot()
+        c.drawImageRect(self.flou, skia.Rect.MakeXYWH(8, 5, 184, 102), r, SAMPLING, skia.Paint(AntiAlias=True)); c.drawRect(r, paint((8, 8, 11), self.sombre)); H = PH * self.haut; W = H * s.width() / s.height(); c.save(); c.translate(r.left() + self.fx * PW, self.y - 30); c.rotate(self.rot); b = skia.Rect.MakeXYWH(-W / 2, -H / 2, W, H)
+        c.drawRect(b.makeOutset(34, 34).makeOffset(24, 40), paint((0, 0, 0), .65, blur=50)); c.drawRect(b.makeOutset(34, 34), paint((248, 245, 238))); c.drawImageRect(im, s, b, SAMPLING, skia.Paint(AntiAlias=True)); c.restore()
+
+
+class Bouton(Item):
+    """Le bouton jaune « ABONNEZ-VOUS » : il apparaît, puis s'enfonce comme si on appuyait (à tap)."""
+    z = 71
+
+    def __init__(self, x, y, txt, taille, t_in, tap=None, t_out=None):
+        super().__init__(t_in, t_out); self.x, self.y, self.text, self.size, self.tap = x, y, txt, taille, tap
+
+    def cues(self):
+        return [("pop", self.t_in, .8, {})] + ([("pop", self.tap, 1.0, {})] if self.tap else [])
+
+    def bounds(self, res):
+        return skia.Rect.MakeXYWH(self.x - 1500, self.y - 2 * self.size, 3000, 4 * self.size)
+
+    def draw(self, c, res, t):
+        u = ramp(t, self.t_in, .35); a = min(1, 3 * u) * self.fade(t)
+        if a <= 0: return
+        s = self.size; w = text_width(res, self.text, s, "cond", .05) + 1.3 * s; k = ease_out_back(u) * (1 + .014 * math.sin(t * 4.4)); d = t - self.tap if self.tap else -1; k *= 1 - .09 * math.exp(-((d - .1) / .09) ** 2); c.save(); c.translate(self.x, self.y); c.scale(k, k); b = skia.Rect.MakeXYWH(-w / 2, -.86 * s, w, 1.72 * s)
+        c.drawRoundRect(b.makeOffset(0, 22), .5 * s, .5 * s, paint((0, 0, 0), .6 * a, blur=30)); c.drawRoundRect(b, .5 * s, .5 * s, paint(GOLD, a)); draw_text(c, res, self.text, 0, .35 * s, s, "cond", (20, 17, 12), a, .05, "center")
+        if 0 < d < .6: c.drawRoundRect(b.makeOutset(190 * d, 190 * d), .5 * s + 190 * d, .5 * s + 190 * d, paint(GOLD, .8 * a * (1 - d / .6), stroke=12))
+        c.restore()
 
 
 class Battants(Item):
@@ -249,8 +351,8 @@ class Terrain(Tableau):
     FOND, PAS = (17, 46, 38), [(-1500, 260), (-1060, 40), (-760, -250), (-430, -60), (-120, 230), (230, 20), (540, -270), (880, -60), (1180, 150), (1440, 10), (1760, -40)]
     ROUGES = [(-760, -60), (-400, -290), (-110, 20), (240, 250), (560, -60), (900, 180), (1210, -60)]
 
-    def __init__(self, at, titre, t0, t1):
-        super().__init__(at, titre, []); self.t0, self.t1 = t0, t1
+    def __init__(self, at, titre, t0, t1, pas=None, rouges=None):
+        super().__init__(at, titre, []); self.t0, self.t1 = t0, t1; self.PAS, self.ROUGES = pas or self.PAS, rouges or self.ROUGES
         p = skia.Path(); P = self.PAS; p.moveTo(*P[0])
         for i in range(1, len(P) - 1): p.quadTo(*P[i], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2)
         p.lineTo(*P[-1]); self.chemin = p
@@ -381,20 +483,19 @@ class Mille(Case):
 
 
 class Duo(Case):
-    """Deux scènes côte à côte : lui devant la porte, puis elle devant la barrière. vues = [(image, fx, fy, largeur, instant)]."""
+    """Lui devant la porte, seul à l'écran ; puis elle devant la barrière arrive de droite et prend la moitié. vues = [(image, fx, fy, largeur, instant)]."""
 
     def __init__(self, at, vues):
         super().__init__(at); self.v = vues
 
     def fond(self, c, res, t, r):
         c.drawRect(r, paint((6, 7, 10)))
-        for i, (n, fx, fy, l, ti) in enumerate(self.v):
-            u = ease_out_cubic(ramp(t, ti, .7))
-            if u <= 0: continue
-            im = res.image(n, px=int(PW * res.scale * 1.6)); w, h = im.width(), im.height(); sw = l * w * (1.06 - .06 * u); sh = sw * PH / (PW / 2); s = skia.Rect.MakeXYWH(min(w - sw, max(0, fx * w - sw / 2)), min(h - sh, max(0, fy * h - sh / 2)), sw, sh); d = skia.Rect.MakeXYWH(r.left() + i * PW / 2, r.top(), PW / 2, PH)
-            p = skia.Paint(AntiAlias=True); p.setAlphaf(u); c.drawImageRect(im, s, d, SAMPLING, p)
+        u = ease_out_cubic(ramp(t, self.v[1][4], .5)); x = PW * (1 - u / 2)
+        for (n, fx, fy, l, _), (a, b) in zip(self.v, ((0, x), (x, x + PW / 2))):
+            if a >= PW - 1: continue
+            im = res.image(n, px=int(PW * res.scale * 1.6)); w, h = im.width(), im.height(); sh = l * w * PH / (PW / 2); sw = sh * (b - a) / PH; q = fx * w - sw / 2; c.drawImageRect(im, skia.Rect.MakeXYWH(min(w - sw, max(0, q)), min(h - sh, max(0, fy * h - sh / 2)), sw, sh), skia.Rect.MakeXYWH(r.left() + a, r.top(), b - a, PH), SAMPLING, skia.Paint(AntiAlias=True))
         g = skia.GradientShader.MakeLinear([skia.Point(0, r.top()), skia.Point(0, r.top() + PH * .36)], [skia.Color(6, 6, 9, 190), skia.Color(6, 6, 9, 0)]); p = skia.Paint(); p.setShader(g); c.drawRect(r, p); k = ease_out_cubic(ramp(t, self.v[1][4], .5))
-        for w, a, b in ((170, .30, 60), (26, 1, 0)): c.drawLine(self.x, self.y - PH / 2 * k, self.x, self.y + PH / 2 * k, paint((255, 206, 104), a * (k > 0), stroke=w, blur=b or None))
+        for w, a, b in ((170, .30, 60), (26, 1, 0)): c.drawLine(r.left() + x, self.y - PH / 2 * k, r.left() + x, self.y + PH / 2 * k, paint((255, 206, 104), a * (k > 0), stroke=w, blur=b or None))
 
 
 class Minutes(Compteur):

@@ -1,6 +1,6 @@
 # Le mur
 
-La vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. 82 phrases, environ 8 min 11, format horizontal, plus trois verticales. Sources : `sources.md`.
+La vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. 85 phrases, environ 8 min 25, format horizontal, plus trois verticales. Sources : `sources.md`.
 
 ## La bombe d'hier
 
@@ -199,11 +199,20 @@ La vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. 82 phrases
 82. On croyait qu'il jouait contre un mur. Il apprenait à en devenir un.  
    _dernière balle ; noir_
 
+## À vous
+
+83. La balle est dans votre camp.  
+   _il frappe la balle_
+84. Quel sportif, ou quelle sportive, voulez-vous voir dans le prochain film ?  
+   _la question, écrite sur le mur_
+85. Écrivez son nom en commentaire. Et abonnez-vous, pour ne pas le manquer.  
+   _« Écrivez son nom en commentaire » ; le bouton « Abonnez-vous »_
+
 # Les trois verticales
 
 ## 1. Il jouait là où les bombes tombaient
 
-_environ 79 secondes_
+_environ 87 secondes_
 
 - Une bombe est tombée ici, cette nuit. Et ce matin, un garçon de 11 ans vient y jouer au tennis.
 - Belgrade, printemps 1999. C'est la guerre du Kosovo, et l'OTAN bombarde la ville.
@@ -217,10 +226,11 @@ _environ 79 secondes_
 - Aujourd'hui, il a 24 titres du Grand Chelem. Aucun homme n'a fait mieux.
 - Il s'appelle Novak Djokovic.
 - Et le mur contre lequel il tapait, enfant ? En 2016, il était toujours debout. Criblé de trous. Son histoire est dans le film complet, sur la chaîne.
+- Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?
 
 ## 2. Le sac d'un enfant de 6 ans a tout changé
 
-_environ 84 secondes_
+_environ 90 secondes_
 
 - Ce sac appartient à un enfant de 6 ans. Et il va changer l'histoire du tennis.
 - Été 1993, une montagne, en Serbie. Une entraîneuse remarque un petit garçon, accroché au grillage.
@@ -232,11 +242,12 @@ _environ 84 secondes_
 - En 2013, avant Roland-Garros, elle lui dit au téléphone : « Concentre-toi. Ce tournoi, tu dois le gagner. »
 - Deux semaines plus tard, il gagne son match à Paris. Au vestiaire, son équipe l'attend. Jelena est morte.
 - Cette année-là, il perd. Mais trois ans après, il gagne Roland-Garros. Et en 2024, sur ces mêmes courts, il gagne l'or olympique. À genoux, dans la terre.
-- Et vous, qui a cru en vous avant tout le monde ? Écrivez son prénom.
+- Et vous, qui a cru en vous avant tout le monde ?
+- Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?
 
 ## 3. Quand ils crient « Roger », il entend « Novak »
 
-_environ 76 secondes_
+_environ 83 secondes_
 
 - Presque tout le stade veut qu'il perde. Et son adversaire a deux balles de match.
 - Wimbledon, juillet 2019. D'un côté du filet, Roger Federer, le chouchou du public. De l'autre, Novak Djokovic.
@@ -250,3 +261,4 @@ _environ 76 secondes_
 - Après 4 heures et 57 minutes, il gagne. C'est la plus longue finale de l'histoire du tournoi.
 - Et la coupe, cette fois, c'est la vraie.
 - Alors, la prochaine fois qu'on crie contre vous, faites comme lui. Entendez votre prénom. Le film complet est sur la chaîne.
+- Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?

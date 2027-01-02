@@ -1,5 +1,5 @@
 {
-"duration": 442.213,
+"duration": 458.013,
 "cues": [
 {
 "type": "impact",
@@ -665,6 +665,36 @@
 "type": "impact",
 "t": 438.47,
 "gain": 0.4
+},
+{
+"type": "whoosh",
+"t": 440.167,
+"gain": 0.192
+},
+{
+"type": "impact",
+"t": 442.953,
+"gain": 0.3
+},
+{
+"type": "impact",
+"t": 444.103,
+"gain": 0.3
+},
+{
+"type": "impact",
+"t": 447.865,
+"gain": 0.25
+},
+{
+"type": "pop",
+"t": 449.89,
+"gain": 0.44
+},
+{
+"type": "pop",
+"t": 452.313,
+"gain": 0.55
 }
 ],
 "room_tone": []

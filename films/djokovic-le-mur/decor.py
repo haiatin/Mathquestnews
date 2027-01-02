@@ -5,7 +5,7 @@ Les outils communs (Image, Tirage, Titre, Compteur, Tableau…) viennent du film
 """
 import importlib.util, math, pathlib, random
 import skia
-from engine import Item, SAMPLING, Stamp, XMarker, draw_text, ease_in_out, ease_out_back, ease_out_cubic, paint, partial_path, ramp
+from engine import Item, SAMPLING, Stamp, XMarker, draw_text, ease_in_out, ease_out_back, ease_out_cubic, paint, partial_path, ramp, text_width
 
 _s = importlib.util.spec_from_file_location("decor_messi", pathlib.Path(__file__).resolve().parent.parent / "messi-le-doigt-vers-le-ciel/decor.py")
 _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
@@ -223,15 +223,15 @@ class Rayons(Item):
     """À la fin, la lumière traverse le mur par ses trous."""
     z = 70
 
-    def __init__(self, pts, t_in):
-        super().__init__(t_in, sfx=False); self.pts = pts
+    def __init__(self, pts, t_in, t_out=None):
+        super().__init__(t_in, t_out, sfx=False); self.pts = pts
 
     def bounds(self, res):
         return skia.Rect.MakeLTRB(-40000, -30000, 40000, 30000)
 
     def draw(self, c, res, t):
         for i, (x, y, L) in enumerate(self.pts):
-            a = ease_in_out(ramp(t, self.t_in + .09 * i, 1.0)) * (.85 + .15 * math.sin(t * 1.7 + i))
+            a = ease_in_out(ramp(t, self.t_in + .09 * i, 1.0)) * (.85 + .15 * math.sin(t * 1.7 + i)) * self.fade(t)
             if a <= 0: continue
             d = (-.86, .51); n = (-d[1], d[0]); p = skia.Path(); fin = (x + d[0] * L, y + d[1] * L)
             p.moveTo(x + n[0] * 120, y + n[1] * 120); p.lineTo(fin[0] + n[0] * 620, fin[1] + n[1] * 620); p.lineTo(fin[0] - n[0] * 620, fin[1] - n[1] * 620); p.lineTo(x - n[0] * 120, y - n[1] * 120); p.close()
@@ -257,3 +257,25 @@ class Repere(XMarker):
         n = len(nom) * ramp(t, self.t_in + .3, .05 * len(nom) + .1) + .999; cote = "left" if s > 0 else "right"; y = ty + self.ls * k * .36
         draw_text(c, res, nom, tx + 4 * k, y + 7 * k, self.ls * k, "label", (0, 0, 0), .5 * a, .04, cote, reveal=n)
         draw_text(c, res, nom, tx, y, self.ls * k, "label", self.lrgb, a, .04, cote, reveal=n)
+
+
+class Bouton(Item):
+    """Le bouton jaune « ABONNEZ-VOUS » : il apparaît, puis s'enfonce comme si on appuyait (à tap)."""
+    z = 71
+
+    def __init__(self, x, y, txt, taille, t_in, tap=None, t_out=None):
+        super().__init__(t_in, t_out); self.x, self.y, self.text, self.size, self.tap = x, y, txt, taille, tap
+
+    def cues(self):
+        return [("pop", self.t_in, .8, {})] + ([("pop", self.tap, 1.0, {})] if self.tap else [])
+
+    def bounds(self, res):
+        return skia.Rect.MakeXYWH(self.x - 1500, self.y - 2 * self.size, 3000, 4 * self.size)
+
+    def draw(self, c, res, t):
+        u = ramp(t, self.t_in, .35); a = min(1, 3 * u) * self.fade(t)
+        if a <= 0: return
+        s = self.size; w = text_width(res, self.text, s, "cond", .05) + 1.3 * s; k = ease_out_back(u) * (1 + .014 * math.sin(t * 4.4)); d = t - self.tap if self.tap else -1; k *= 1 - .09 * math.exp(-((d - .1) / .09) ** 2); c.save(); c.translate(self.x, self.y); c.scale(k, k); b = skia.Rect.MakeXYWH(-w / 2, -.86 * s, w, 1.72 * s)
+        c.drawRoundRect(b.makeOffset(0, 22), .5 * s, .5 * s, paint((0, 0, 0), .6 * a, blur=30)); c.drawRoundRect(b, .5 * s, .5 * s, paint(GOLD, a)); draw_text(c, res, self.text, 0, .35 * s, s, "cond", (20, 17, 12), a, .05, "center")
+        if 0 < d < .6: c.drawRoundRect(b.makeOutset(190 * d, 190 * d), .5 * s + 190 * d, .5 * s + 190 * d, paint(GOLD, .8 * a * (1 - d / .6), stroke=12))
+        c.restore()

@@ -80,8 +80,28 @@
     },
     {
      "id": 211,
-     "text": "Et vous, qui a cru en vous avant tout le monde ? Écrivez son prénom.",
-     "spoken": "Et vous, qui a cru en vous avant tout le monde ? Écrivez son prénom.",
+     "text": "Et vous, qui a cru en vous avant tout le monde ?",
+     "spoken": "Et vous, qui a cru en vous avant tout le monde ?",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.4
+    },
+    {
+     "id": 299,
+     "text": "Écrivez son prénom.",
+     "spoken": "Écrivez son prénom.",
+     "hero": "",
+     "typed": ""
+    }
+   ]
+  },
+  {
+   "take": "T02",
+   "lines": [
+    {
+     "id": 212,
+     "text": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
+     "spoken": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
      "hero": "",
      "typed": ""
     }

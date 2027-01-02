@@ -667,6 +667,35 @@
      "spoken": "On croyait qu'il jouait contre un mur. Il apprenait à en devenir un.",
      "hero": "dernière balle ; noir",
      "typed": "",
+     "gap_after": 2.7
+    }
+   ]
+  },
+  {
+   "take": "T12",
+   "lines": [
+    {
+     "id": 83,
+     "text": "La balle est dans votre camp.",
+     "spoken": "La balle est dans votre camp.",
+     "hero": "il frappe la balle",
+     "typed": "",
+     "gap_after": 0.6
+    },
+    {
+     "id": 84,
+     "text": "Quel sportif, ou quelle sportive, voulez-vous voir dans le prochain film ?",
+     "spoken": "Quel sportif, ou quelle sportive, voulez-vous voir dans le prochain film ?",
+     "hero": "la question, écrite sur le mur",
+     "typed": "",
+     "gap_after": 0.7
+    },
+    {
+     "id": 85,
+     "text": "Écrivez son nom en commentaire. Et abonnez-vous, pour ne pas le manquer.",
+     "spoken": "Écrivez son nom en commentaire. Et abonnez-vous, pour ne pas le manquer.",
+     "hero": "« Écrivez son nom en commentaire » ; le bouton « Abonnez-vous »",
+     "typed": "",
      "gap_after": 1.0
     }
    ]

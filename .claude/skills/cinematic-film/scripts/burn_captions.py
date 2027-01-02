@@ -37,10 +37,10 @@ def probe(video):
 
 
 def worker(args):
-    video, style, f0, f1, fps, w, h, out, crf, timing, fonts = args
+    video, style, f0, f1, fps, w, h, out, crf, timing, fonts, opts = args
     import numpy as np
     from captions import Captions
-    cap = Captions(style, w, h, timing, fonts)
+    cap = Captions(style, w, h, timing, fonts, **opts)
     y0 = int(h * (0.60 if h > w else 0.74))
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{f0 / fps:.4f}", "-i", str(video), "-frames:v", str(f1 - f0),
                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -88,6 +88,10 @@ def main():
     ap.add_argument("--workers", type=int, default=max(1, min(6, (os.cpu_count() or 4) - 1)))
     ap.add_argument("--crf", type=int, default=18)
     ap.add_argument("--srt-only", action="store_true")
+    ap.add_argument("--scale", type=float, default=1.0, help="caption size (1.25 reads well on a phone held upright)")
+    ap.add_argument("--max-chars", type=int, default=44, help="longest caption, in letters (lower it when --scale goes up)")
+    ap.add_argument("--base", type=float, default=None, help="height of the text baseline, as a share of the frame")
+    ap.add_argument("--t0", type=float, default=0.0, help="burn only from this second (video part, silent: join it yourself)")
     a = ap.parse_args()
     proj = pathlib.Path(a.project).resolve()
     rel = lambda p: p if pathlib.Path(p).is_absolute() else proj / p
@@ -103,9 +107,9 @@ def main():
     for old in work.glob("*.mp4"):
         old.unlink()
     k = a.workers
-    b = [nb * i // k for i in range(k + 1)]
+    n0 = round(a.t0 * fps); b = [n0 + (nb - n0) * i // k for i in range(k + 1)]; opts = dict(scale=a.scale, max_chars=a.max_chars, base=a.base)
     fonts = str(proj / "fonts")
-    jobs = [(str(video), a.style, b[i], b[i + 1], fps, w, h, work / f"b{i:02d}.mp4", a.crf, timing, fonts) for i in range(k)]
+    jobs = [(str(video), a.style, b[i], b[i + 1], fps, w, h, work / f"b{i:02d}.mp4", a.crf, timing, fonts, opts) for i in range(k)]
     t0 = time.time()
     with mp.get_context("spawn").Pool(k) as pool:
         for f0, f1, dt in pool.imap_unordered(worker, jobs):

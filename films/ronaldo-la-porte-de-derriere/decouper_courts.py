@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """La voix des trois verticales : une prise V1..V3 chacune -> phrases placées une à une dans courts/<n>/audio/ (mêmes outils que le film)."""
 import json, pathlib, shutil, subprocess, sys
-from texte import COURTS, dit
+from texte import APPEL, COURTS, dit
 H = pathlib.Path(__file__).resolve().parent; S = H.parents[1] / ".claude/skills/cinematic-film/scripts"
 SILENCE = {101: .4, 105: .5, 106: .5, 107: .45, 109: .5, 110: .45, 111: .6, 201: .45, 204: .5, 205: .5, 206: .7, 207: .5, 208: .6, 210: .6, 301: .45, 302: .5, 304: .5, 306: .5, 308: .5, 309: .4, 310: .6, 311: .5}      # après certaines phrases (s)
+
 
 
 def caler(seg, ps):
@@ -23,9 +24,9 @@ def caler(seg, ps):
 
 
 for n, (_, lignes) in enumerate(COURTS, 1):
-    D = H / f"courts/{n}"; (D / "audio/takes").mkdir(parents=True, exist_ok=True); shutil.copy(H / f"audio/takes/V{n}.wav", D / "audio/takes/T01.wav")
-    L = [{"id": 100 * n + k, "text": t, "spoken": dit(t), "hero": "", "typed": "", **({"gap_after": SILENCE[100 * n + k]} if 100 * n + k in SILENCE else {})} for k, t in enumerate(lignes, 1)]
-    (D / "script.json").write_text(json.dumps({"title": f"verticale {n}", "takes": [{"take": "T01", "lines": L}]}, ensure_ascii=False, indent=1))
-    for o, *a in (("split_takes.py", "--gap", ".2"), ("build_narration.py", "--lead", ".12", "--tail", "1.0")):
+    D = H / f"courts/{n}"; (D / "audio/takes").mkdir(parents=True, exist_ok=True); shutil.copy(H / f"audio/takes/V{n}.wav", D / "audio/takes/T01.wav"); shutil.copy(H.parents[1] / "chaine/voix/appel.wav", D / "audio/takes/T02.wav")      # l'appel : la même phrase dans toutes les verticales
+    L = [{"id": 100 * n + k, "text": t, "spoken": dit(t), "hero": "", "typed": "", **({"gap_after": SILENCE[100 * n + k]} if 100 * n + k in SILENCE else {})} for k, t in enumerate(lignes, 1)]; L[-1]["gap_after"] = .4
+    (D / "script.json").write_text(json.dumps({"title": f"verticale {n}", "takes": [{"take": "T01", "lines": L}, {"take": "T02", "lines": [{"id": 100 * n + len(lignes) + 1, "text": APPEL, "spoken": APPEL, "hero": "", "typed": ""}]}]}, ensure_ascii=False, indent=1))
+    for o, *a in (("split_takes.py", "--gap", ".2"), ("build_narration.py", "--lead", ".12", "--tail", "1.5")):
         r = subprocess.run([sys.executable, str(S / o), "--project", str(D), *a], capture_output=True, text=True); print("\n".join((r.stdout + r.stderr).strip().splitlines()[-4:]))
     sys.path.insert(0, str(S)); import align_pauses; align_pauses.match = caler; sys.argv = ["align_pauses.py", "--project", str(D)]; align_pauses.main()

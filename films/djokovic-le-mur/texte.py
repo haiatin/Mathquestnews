@@ -105,7 +105,14 @@ CHAPITRES = [
  ("Les bombes, les dettes, les sifflets. Toute sa vie, il a tout renvoyé.", None, "les scènes du film défilent"),
  ("On croyait qu'il jouait contre un mur. Il apprenait à en devenir un.", None, "dernière balle ; noir"),
 ]),
+("À vous", [
+ ("La balle est dans votre camp.", None, "il frappe la balle"),
+ ("Quel sportif, ou quelle sportive, voulez-vous voir dans le prochain film ?", None, "la question, écrite sur le mur"),
+ ("Écrivez son nom en commentaire. Et abonnez-vous, pour ne pas le manquer.", None, "« Écrivez son nom en commentaire » ; le bouton « Abonnez-vous »"),
+]),
 ]
+
+APPEL = "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?"      # la dernière phrase de toutes les verticales de la chaîne (chaine/voix/appel.wav)
 
 COURTS = [
 ("Il jouait là où les bombes tombaient", [
@@ -133,7 +140,7 @@ COURTS = [
  "En 2013, avant Roland-Garros, elle lui dit au téléphone : « Concentre-toi. Ce tournoi, tu dois le gagner. »",
  "Deux semaines plus tard, il gagne son match à Paris. Au vestiaire, son équipe l'attend. Jelena est morte.",
  "Cette année-là, il perd. Mais trois ans après, il gagne Roland-Garros. Et en 2024, sur ces mêmes courts, il gagne l'or olympique. À genoux, dans la terre.",
- "Et vous, qui a cru en vous avant tout le monde ? Écrivez son prénom.",
+ "Et vous, qui a cru en vous avant tout le monde ?",
 ]),
 ("Quand ils crient « Roger », il entend « Novak »", [
  "Presque tout le stade veut qu'il perde. Et son adversaire a deux balles de match.",
@@ -175,6 +182,7 @@ if __name__ == "__main__":
         o.append("")
     o.append("# Les trois verticales\n")
     for i, (t, L) in enumerate(COURTS, 1):
+        L = L + [APPEL]
         d = sum(map(mots, L)) / RYTHME; o += [f"## {i}. {t}\n", f"_environ {d:.0f} secondes_\n"] + [f"- {x}" for x in L] + [""]
         print(i, t, round(d), "s")
     (H / "script.md").write_text("\n".join(o)); print(n, "phrases", M, "mots", round(s), "s")

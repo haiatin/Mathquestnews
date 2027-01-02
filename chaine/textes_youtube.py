@@ -1,6 +1,7 @@
 """Un seul fichier à copier par film : titre, description et commentaire à épingler de chaque vidéo YouTube, dans films/<film>/youtube.txt. Usage : textes_youtube.py"""
 import pathlib
 F = pathlib.Path(__file__).resolve().parent.parent / "films"
+QUI = "Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇"      # la même question que dans la voix, pour tous les films à partir de Djokovic
 FILMS = {
     "messi-le-doigt-vers-le-ciel": [
         ("FILM COMPLET", "film", "À qui parle Messi quand il montre le ciel ?", "Qui a cru en vous avant tout le monde ? Écrivez son prénom ici 👇"),
@@ -8,15 +9,15 @@ FILMS = {
         ("SHORT 2", "vertical_2", "Deux mots de sa grand-mère ont tout changé pour Messi", "Une seule personne a cru en lui : Celia. Et vous, c'était qui ? ❤️"),
         ("SHORT 3", "vertical_3", "Messi : 4 finales perdues. Il a tout arrêté.", "Après 4 finales perdues, vous auriez arrêté ? Oui ou non 👇")],
     "djokovic-le-mur": [
-        ("FILM COMPLET", "film", "Il jouait là où les bombes tombaient : l'histoire de Novak Djokovic", "Regardez bien la dernière image. Vous avez vu le mur ? 🧱 Dites-moi quelle scène vous a le plus touché 👇"),
-        ("SHORT 1", "vertical_1", "Djokovic jouait là où les bombes tombaient", "Vous auriez joué, vous ? Oui ou non 👇 Toute l'histoire est dans le film complet, sur la chaîne."),
-        ("SHORT 2", "vertical_2", "Djokovic : le sac d'un enfant de 6 ans a tout changé", "Qui a cru en vous avant tout le monde ? Écrivez son prénom ici ❤️"),
-        ("SHORT 3", "vertical_3", "Quand ils crient « Roger », Djokovic entend « Novak »", "Et vous, vous entendez quoi quand on crie contre vous ? 👇")],
+        ("FILM COMPLET", "film", "Il jouait là où les bombes tombaient : l'histoire de Novak Djokovic", QUI),
+        ("SHORT 1", "vertical_1", "Djokovic jouait là où les bombes tombaient", QUI + " Toute l'histoire est dans le film complet, sur la chaîne."),
+        ("SHORT 2", "vertical_2", "Djokovic : le sac d'un enfant de 6 ans a tout changé", QUI),
+        ("SHORT 3", "vertical_3", "Quand ils crient « Roger », Djokovic entend « Novak »", QUI)],
     "ronaldo-la-porte-de-derriere": [
-        ("FILM COMPLET", "film", "La porte de derrière : l'histoire de Cristiano Ronaldo", "Et vous, qui vous a ouvert la porte ? Écrivez son prénom ici ❤️"),
-        ("SHORT 1", "vertical_1", "Ronaldo attendait derrière un McDonald's pour manger", "Vous auriez ouvert la porte, vous ? 👇 Toute l'histoire est dans le film complet, sur la chaîne."),
-        ("SHORT 2", "vertical_2", "Le père de Ronaldo n'a jamais vu ce qu'il est devenu", "Qui est fier de vous ? Écrivez son prénom ici ❤️"),
-        ("SHORT 3", "vertical_3", "Le papillon qui s'est posé sur les larmes de Ronaldo", "À qui avez-vous déjà dit « tu vas y arriver » ? 👇")]}
+        ("FILM COMPLET", "film", "La porte de derrière : l'histoire de Cristiano Ronaldo", QUI),
+        ("SHORT 1", "vertical_1", "Ronaldo attendait derrière un McDonald's pour manger", QUI + " Toute l'histoire est dans le film complet, sur la chaîne."),
+        ("SHORT 2", "vertical_2", "Le père de Ronaldo n'a jamais vu ce qu'il est devenu", QUI),
+        ("SHORT 3", "vertical_3", "Le papillon qui s'est posé sur les larmes de Ronaldo", QUI)]}
 # YouTube : 500 caractères au plus en tout ; un tag qui contient une espace compte deux caractères de plus (guillemets)
 TAGS = {("ronaldo-la-porte-de-derriere", "film"): "cristiano ronaldo, ronaldo, cr7, histoire de ronaldo, ronaldo documentaire, documentaire football, ronaldo enfance, ronaldo mcdonald's, ronaldo edna, ronaldo père, dinis aveiro, ronaldo madère, ronaldo sporting, ronaldo manchester united, ronaldo real madrid, euro 2016, ronaldo papillon, ronaldo 1000 buts, biographie ronaldo, ronaldo 2026, histoire vraie football, avant la gloire",
         ("ronaldo-la-porte-de-derriere", "vertical_1"): "cristiano ronaldo, ronaldo, cr7, ronaldo mcdonald's, ronaldo hamburger, ronaldo edna, ronaldo enfance, ronaldo pauvre, ronaldo sporting lisbonne, ronaldo piers morgan, histoire de ronaldo, histoire vraie football, avant la gloire",

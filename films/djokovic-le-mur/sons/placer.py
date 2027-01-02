@@ -90,7 +90,9 @@ pose(A, "balle_mur", W(80, "Comme") + .1, L(81) - .2, -22, .3, .3, 1.0)
 pose(X, "boum", W(81, "Les bombes") - .02, W(81, "les sifflets"), -18, .01, .8); coup("poser", .12, W(81, "les dettes"), -17, .4); pose(A, "oh", W(81, "les sifflets") - .1, W(81, "Toute") + .3, -17, .05, .5)
 r = E(81) - .2; raquette(r, -9); beton(r + .22, -11); sol(r + .84, -20)
 # --- le mur
-pose(A, "vent", L(82) - .4, END, -23, .6, 1.0); pose(A, "balle_mur", W(82, "Il apprenait") - .3, E(82) + .2, -22, .4, .6, 1.0); pose(X, "grave", W(82, "Il apprenait") + 1.75, END, -15, 0, .8); raquette(END - 1.75, -15); beton(END - 1.2, -13)
+F = L(83) - .5; pose(A, "vent", L(82) - .4, F, -23, .6, 1.0); pose(A, "balle_mur", W(82, "Il apprenait") - .3, E(82) + .2, -22, .4, .6, 1.0); pose(X, "grave", W(82, "Il apprenait") + 1.75, F, -15, 0, .8)
+# --- à vous : la balle revient, puis on l'entend encore au loin
+r = W(83, "balle") + .12; raquette(r, -8); beton(r + .22, -11); sol(r + .84, -20); pose(A, "montagne", F - .3, END, -26, .6, 1.2); pose(A, "balle_mur", E(83) + .4, END - 1.9, -29, .5, 1.5, 1.0); raquette(END - 1.75, -15); beton(END - 1.2, -13)
 
 # --- les ambiances s'effacent quand la voix parle, et reviennent dans les silences
 v = np.zeros(N, np.float32)

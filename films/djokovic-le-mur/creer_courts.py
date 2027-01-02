@@ -23,7 +23,7 @@ C = {
         (205, None, "s", "sac", (.5, .5, 1), (.47, .5, .8), None), (205, "C'est moi", "s", "sac", (.49, .42, .62), (.49, .4, .48), ("« PAS MA MÈRE »", "pas ma", 1000)), (206, None, "s", "famille", (.45, .55, 1), (.55, .58, .74), ("« UN ENFANT EN OR »", "enfant")),
         (207, None, "s", "lecon", (.5, .5, 1), (.47, .42, .74), ("JELENA GENČIĆ", "Yéléna", 1040)), (207, "Même pendant", "s", "carte", (.46, .5, 1), (.54, .5, .8), None), (208, None, "v", "appel", (.45, .5, 1), (.42, .46, .74), ("2013", "deux mille", 1000)),
         (209, None, "s", "couloir", (.5, .5, 1), (.5, .5, .72), None), (209, "Yéléna est", "s", "lampe", (.58, .52, .95), (.58, .54, .8), None), (210, None, "s", "vestiaire", (.52, .5, .95), (.52, .5, .75), None), (210, "Mais trois", "s", "coeur", (.5, .5, .95), (.5, .5, .66), ("2016", "trois")),
-        (210, "Et en deux", "v", "or", (.5, .55, 1), (.52, .6, .68), ("OR OLYMPIQUE", "l'or")), (211, None, "s", "lecon", (.47, .45, .85), (.47, .42, .66), ("SON PRÉNOM ?", "prénom", 1040))]),
+        (210, "Et en deux", "v", "or", (.5, .55, 1), (.52, .6, .68), ("OR OLYMPIQUE", "l'or")), (211, None, "s", "lecon", (.47, .45, .85), (.47, .42, .66), ("QUI A CRU EN VOUS ?", "cru", 1040))]),
     3: dict(titre=("ILS CRIENT « ROGER ».", "IL ENTEND « NOVAK »."), plans=[
         (301, None, "s", "stade", (.5, .5, 1), (.5, .55, .8), None), (301, "Et son", "s", "stade", (.54, .45, .55), (.545, .45, .4), ("2 BALLES DE MATCH", "deux balles")), (302, None, "s", "stade", (.4, .3, .6), (.55, .4, .5), ("2019", "deux mille")),
         (302, "De l'autre", "p", "newyork23", (.56, .56, .56), (.6, .565, .48), ("NOVAK DJOKOVIC", "Novak", 190)), (303, None, "s", "stade", (.2, .42, .55), (.22, .4, .42), ("ROGER ! ROGER !", "Rodgeur")), (304, None, "s", "stade", (.42, .7, .56), (.42, .72, .42), ("NOVAK !", "j'entends")),
@@ -31,6 +31,12 @@ C = {
         (308, None, "s", "stade", (.54, .45, .5), (.545, .46, .4), ("SAUVÉE", "Sauvée")), (309, None, "s", "stade", (.42, .7, .5), (.42, .72, .4), ("SAUVÉE", "Sauvée")), (310, None, "s", "herbe", (.52, .55, 1), (.52, .55, .74), ("4 H 57", "quatre")), (311, None, "s", "coupe_or", (.5, .46, .95), (.5, .43, .72), None),
         (312, None, "v", "miroir", (.4, .5, 1), (.42, .47, .84), ("VOTRE PRÉNOM", "votre prénom", 1040)), (312, "Le film", "s", "deux", (.5, .55, 1), (.5, .58, .88), ("LE FILM COMPLET", "film"))]),
 }
+
+
+def appel(n, i):
+    """Les deux derniers plans, les mêmes dans toutes les verticales : le bouton « Abonnez-vous », puis la question à écrire en commentaire (i = la phrase d'appel)."""
+    return [(i, None, "s", "deux", (.5, .58, .88), (.5, .6, .76), ("@ABONNEZ-VOUS", "Abonnez", 215)),
+            (i, "Et dites", "v", "frappe", (.48, .52, .9), (.5, .55, 1), [("QUEL SPORTIF ?", "quel sportif", 215), ("QUELLE SPORTIVE ?", "quelle", 375), ("_ÉCRIVEZ SON NOM EN COMMENTAIRE", "pour le", 1055)])]
 
 
 def temps(n):
@@ -57,7 +63,9 @@ def image(n, planche=False, debut=None, plan=0):
     from captions import Captions
     d, Q = temps(n); c = C[n]; fin = d["total_duration"]; F = int(fin * FPS); Y0, HF = 345, 1215
     police = skia.Typeface.MakeFromFile(str(HERE / "fonts/cond.ttf")); cap = Captions("highlighter", W, H, d, str(HERE / "fonts") if (HERE / "fonts").exists() else None); P = []
-    for (i, m, g, nom, z0, z1, gros) in c["plans"]: P.append(dict(t=0 if not P else (mot(Q[i], m) if m else Q[i]["start"]) - .1, g=g, nom=nom, z0=z0, z1=z1, gros=gros and (gros[0], mot(Q[i], gros[1]) - .05, gros[2] if len(gros) > 2 else 235)))
+    for (i, m, g, nom, z0, z1, gros) in c["plans"] + appel(n, max(Q)):
+        L = gros if isinstance(gros, list) else [gros] if gros else []; suite = bool(P) and P[-1]["nom"] == nom and P[-1]["z1"] == z0      # même image, même cadrage : pas d'éclair
+        P.append(dict(t=0 if not P else (mot(Q[i], m) if m else Q[i]["start"]) - .1, g=g, nom=nom, z0=z0, z1=z1, suite=suite, gros=[(x[0], mot(Q[i], x[1]) - .05, x[2] if len(x) > 2 else 235) for x in L]))
     for a, b in zip(P, P[1:] + [dict(t=fin)]): a["fin"] = b["t"]
     cache = {}
 
@@ -84,23 +92,35 @@ def image(n, planche=False, debut=None, plan=0):
         cv.drawString(s, x - w / 2, y, f, skia.Paint(Color4f=skia.Color4f(*coul, a), AntiAlias=True))
     OR, BL = (1, .79, .25), (.97, .95, .9); surf = skia.Surface(W, H); lisse = skia.SamplingOptions(skia.CubicResampler.Mitchell())
 
+    def bouton(cv, s, d, a):
+        """Le bouton jaune : il s'enfonce une seconde après son arrivée, comme si on appuyait."""
+        f = skia.Font(police, 128); w = f.measureText(s); k = 1 - .08 * np.exp(-((d - 1.0) / .09) ** 2) + .012 * np.sin(d * 4.4); cv.scale(k, k); r = skia.Rect.MakeXYWH(-w / 2 - 74, -106, w + 148, 212)
+        cv.drawRoundRect(r.makeOffset(0, 14), 58, 58, skia.Paint(Color4f=skia.Color4f(0, 0, 0, .6 * a), AntiAlias=True, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 16))); cv.drawRoundRect(r, 58, 58, skia.Paint(Color4f=skia.Color4f(*OR, a), AntiAlias=True)); cv.drawString(s, -w / 2, 46, f, skia.Paint(Color4f=skia.Color4f(.08, .07, .05, a), AntiAlias=True))
+        if .95 < d < 1.55: u = (d - .95) / .6; cv.drawRoundRect(r.makeOutset(60 * u, 60 * u), 58 + 60 * u, 58 + 60 * u, skia.Paint(Color4f=skia.Color4f(*OR, .8 * (1 - u)), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=7))
+
     def dessine(t):
         p = [q for q in P if q["t"] <= t + 1e-6][-1]; u = (t - p["t"]) / max(.1, p["fin"] - p["t"]); e = u * u * (3 - 2 * u); z = [a + (b - a) * e for a, b in zip(p["z0"], p["z1"])]; im, cle = source(p, t); w, h = im.width(), im.height(); cv = surf.getCanvas(); cv.clear(skia.ColorBLACK)
         cv.drawImageRect(fond(im, cle, p), skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.FilterMode.kLinear)); cv.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color4f=skia.Color4f(.02, .02, .03, .62)))
-        choc = max(0, 1 - (t - p["t"]) / .28) if p["t"] > 0 else 0; r = z[2] * (1 - .13 * choc ** 2); ch = h * r; cw = ch * W / HF
+        choc = max(0, 1 - (t - p["t"]) / .28) if p["t"] > 0 and not p["suite"] else 0; r = z[2] * (1 - .13 * choc ** 2); ch = h * r; cw = ch * W / HF
         if cw > w: cw = w * (1 - .13 * choc ** 2); ch = cw * HF / W
         x = min(max(z[0] * w - cw / 2, 0), w - cw); y = min(max(z[1] * h - ch / 2, 0), h - ch); D = skia.Rect.MakeXYWH(0, Y0, W, HF); cv.save(); cv.clipRect(D); cv.drawImageRect(im, skia.Rect.MakeXYWH(x, y, cw, ch), D, lisse)
         q = skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0, Y0 + HF - 430), skia.Point(0, Y0 + HF)], [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 190)])); cv.drawRect(D, q)
         if choc: cv.drawRect(D, skia.Paint(Color4f=skia.Color4f(1, .97, .9, .32 * choc ** 2)))
-        if p["gros"] and t >= p["gros"][1]:
-            k = min(1, (t - p["gros"][1]) / .16); s = 1 + .35 * (1 - k) ** 2; gx, gy = W / 2, Y0 + p["gros"][2]; cv.save(); cv.translate(gx, gy); cv.scale(s, s); L = p["gros"][0]; texte(cv, L, 0, 0, 250 if len(L) < 7 else 165, OR, k, W - 120); cv.restore()
+        for L, tm, haut in p["gros"]:
+            if t < tm: continue
+            k = min(1, (t - tm) / .16); s = 1 + .35 * (1 - k) ** 2; 
+            if len(p["gros"]) > 1: cv.drawRect(skia.Rect.MakeXYWH(0, Y0 + haut - (150 if L[0] != "_" else 105), W, 185 if L[0] != "_" else 150), skia.Paint(Color4f=skia.Color4f(.03, .03, .04, .55 * k)))      # un bandeau sombre, pour lire sur n'importe quelle image
+            cv.save(); cv.translate(W / 2, Y0 + haut); cv.scale(s, s)
+            if L[0] == "@": bouton(cv, L[1:], t - tm, k)
+            else: texte(cv, L.lstrip("_"), 0, 0, 250 if len(L) < 7 else 165, BL if L[0] == "_" else OR, k, W - 120)
+            cv.restore()
         cv.restore(); cv.drawRect(skia.Rect.MakeXYWH(0, Y0 + HF, W * t / fin, 9), skia.Paint(Color4f=skia.Color4f(*OR, 1))); cv.drawRect(skia.Rect.MakeXYWH(0, Y0 - 5, W, 5), skia.Paint(Color4f=skia.Color4f(*OR, 1)))
         k = 1 + .06 * max(0, 1 - t / .35); cv.save(); cv.translate(W / 2, 250); cv.scale(k, k); texte(cv, c["titre"][0], 0, -62, 108, BL, 1, W - 100); texte(cv, c["titre"][1], 0, 52, 112, OR, 1, W - 100); cv.restore(); a = surf.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3].astype(np.float32); s = cap.layer(t)
         if s is not None: a = a * (1 - s[..., 3:4] / 255.0) + s[..., :3]
         return np.clip(a, 0, 255).astype(np.uint8)
     (HERE / "out").mkdir(exist_ok=True)
     if planche:
-        T = [min(fin - .05, (p["t"] + p["fin"]) / 2 + .2) for p in P] + [0.02]; G = Image.new("RGB", (7 * 274, -(-len(T) // 7) * 486))
+        T = [min(fin - .05, (p["t"] + p["fin"]) / 2 + .2) for p in P] + [0.02, fin - .6]; G = Image.new("RGB", (7 * 274, -(-len(T) // 7) * 486))
         for k, t in enumerate(sorted(T)): G.paste(Image.fromarray(dessine(t)).resize((270, 480)), (k % 7 * 274, k // 7 * 486))
         G.save(HERE / f"out/planche_{n}.jpg", quality=88); return print("planche", n, f"{fin:.1f} s")
     if debut:                                        # ne refait qu'un plan, rangé sous le numéro de sa première image

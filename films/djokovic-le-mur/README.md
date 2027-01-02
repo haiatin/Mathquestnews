@@ -1,10 +1,10 @@
 # Le mur
 
-Film long (7 min 22 s, 1920x1080) et trois vidéos verticales : la vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. À la dernière phrase, la caméra recule : les 56 scènes sont les briques d'un mur.
+Film long (7 min 38 s, 1920x1080) et trois vidéos verticales : la vie de Novak Djokovic, du mur de son enfance au 31 décembre 2026. À la dernière phrase, la caméra recule : les 56 scènes sont les briques d'un mur. Puis elle y replonge, et Paul pose la question de la chaîne : quel sportif, ou quelle sportive, pour le prochain film ?
 
 | Fichier | Rôle |
 |---|---|
-| `texte.py`, `sources.md` | le récit (11 chapitres, 82 phrases), les verticales, et d'où vient chaque fait |
+| `texte.py`, `sources.md` | le récit (12 chapitres, 85 phrases), les verticales, et d'où vient chaque fait |
 | `voix.py`, `maquettes.py`, `musique/composer.py`, `sons/creer_sons.py` | voix, maquettes, musique et bruitages (clés dans l'environnement, jamais ici) |
 | `reelles.py`, `reelles.json`, `assets/photos/reelles/` | les vraies photos : auteur, licence, page d'origine |
 | `creer_videos.py`, `preparer_videos.py`, `assets/videos/` | huit maquettes animées, puis leurs images à 30 par seconde |

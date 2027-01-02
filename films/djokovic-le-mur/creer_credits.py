@@ -6,7 +6,7 @@ FILM_PHOTOS = ["rg23", "podium23", "nadal16", "herbe_vraie", "wimbledon11", "new
 T = {s["id"]: s["start"] for s in json.loads((H / "audio/timing.json").read_text())["segments"]}
 AUTEUR = lambda r: r["credit"].replace(" from UK", ""); IA = "Maquettes, voix, musique et bruitages créés avec une IA."
 ABO = """👉 Abonnez-vous : un sportif, une histoire vraie, avant la gloire.
-💬 Quel sportif pour le prochain film ?"""
+💬 Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom en commentaire."""
 
 
 def credits_photos(ids):
@@ -68,10 +68,10 @@ Les crédits des photos ne sont pas dans l'image : ils doivent être **en entier
 
 **Commentaires à épingler**, juste après chaque publication :
 
-- Film : Regardez bien la dernière image. Vous avez vu le mur ? 🧱 Dites-moi quelle scène vous a le plus touché 👇
-- Verticale 1 : Vous auriez joué, vous ? Oui ou non 👇 Le film complet est épinglé sur le profil.
-- Verticale 2 : Qui a cru en vous avant tout le monde ? Écrivez son prénom ici ❤️
-- Verticale 3 : Et vous, vous entendez quoi quand on crie contre vous ? 👇
+- Film : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇
+- Verticale 1 : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇 Le film complet est épinglé sur le profil.
+- Verticale 2 : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇
+- Verticale 3 : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇
 
 ## Les trois vidéos verticales
 

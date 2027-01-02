@@ -821,3 +821,23 @@ On croyait qu'il jouait contre un mur.
 206
 00:07:16,680 --> 00:07:18,463
 Il apprenait à en devenir un.
+
+207
+00:07:20,913 --> 00:07:22,613
+La balle est dans votre camp.
+
+208
+00:07:22,963 --> 00:07:25,300
+Quel sportif, ou quelle sportive,
+
+209
+00:07:25,300 --> 00:07:27,365
+voulez-vous voir dans le prochain film ?
+
+210
+00:07:27,815 --> 00:07:29,900
+Écrivez son nom en commentaire.
+
+211
+00:07:29,900 --> 00:07:32,063
+Et abonnez-vous, pour ne pas le manquer.

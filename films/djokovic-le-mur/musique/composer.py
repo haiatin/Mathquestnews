@@ -48,7 +48,7 @@ MORCEAUX = {
         ("Gold", L(67), ["enormous emotional climax on the first beat", "full orchestra", "tears of joy", "major key"], ["fade in", "dark"]),
         ("The lamp again", L(68) + 1, ["tender piano theme returns", "soft strings"], SAD),
     ]),
-    6: (L(69) - .5, END, [
+    6: (L(69) - .5, doc.E(82) + 4, [
         ("He could have stopped", L(69) - .5, ["calm evening", "sparse piano", "noble"], SAD),
         ("Still standing", L(70) + 2.4, ["steady drums", "determined strings", "last journey"], ["sad"]),
         ("Back to the mountain", L(75) - .8, ["the first simple piano theme returns", "nostalgic", "gentle accordion far away"], ["loud", "drums"]),

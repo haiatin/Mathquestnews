@@ -11,9 +11,9 @@ Films narrés, dessinés image par image en Python et Skia avec le skill
 | `films/galois/` | Génies des maths, pilote Galois | Quatre directions à choisir |
 | `films/champions/` | L'objet du destin, épisode 1 Messi | Terminé : 76 s, vertical 1080 × 1920 |
 | `films/messi-le-doigt-vers-le-ciel/` | Avant la gloire : Messi, « Le doigt vers le ciel » | Terminé : 6 min 43 s, et trois verticales |
-| `films/djokovic-le-mur/` | Avant la gloire : Djokovic, « Le mur » | Terminé : 7 min 22 s, et trois verticales |
-| `films/ronaldo-la-porte-de-derriere/` | Avant la gloire : Ronaldo, « La porte de derrière » | Terminé : 7 min 22 s, et trois verticales |
-| `chaine/` | Outils communs de la chaîne : signature, couvertures | |
+| `films/djokovic-le-mur/` | Avant la gloire : Djokovic, « Le mur » | Terminé : 7 min 38 s, et trois verticales |
+| `films/ronaldo-la-porte-de-derriere/` | Avant la gloire : Ronaldo, « La porte de derrière » | Terminé : 7 min 31 s, et trois verticales |
+| `chaine/` | Outils communs de la chaîne : signature, couvertures, voix de l'appel final | |
 
 ## Fichiers d'un projet
 

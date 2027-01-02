@@ -10,14 +10,14 @@ Les crédits des photos ne sont pas dans l'image : ils doivent être **en entier
 
 **Miniatures YouTube à tester** : `miniature.jpg` (« 11 ans. Il joue ici. »), `miniature_b.jpg` (« Son partenaire était un mur ») ; elles se refont avec `python chaine/miniatures.py djokovic`
 
-**Description** : `descriptions/film.txt` (1950 caractères) ; pour TikTok : `descriptions/film_tiktok.txt` (1043 caractères)
+**Description** : `descriptions/film.txt` (2015 caractères) ; pour TikTok : `descriptions/film_tiktok.txt` (1096 caractères)
 
 **Commentaires à épingler**, juste après chaque publication :
 
-- Film : Regardez bien la dernière image. Vous avez vu le mur ? 🧱 Dites-moi quelle scène vous a le plus touché 👇
-- Verticale 1 : Vous auriez joué, vous ? Oui ou non 👇 Le film complet est épinglé sur le profil.
-- Verticale 2 : Qui a cru en vous avant tout le monde ? Écrivez son prénom ici ❤️
-- Verticale 3 : Et vous, vous entendez quoi quand on crie contre vous ? 👇
+- Film : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇
+- Verticale 1 : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇 Le film complet est épinglé sur le profil.
+- Verticale 2 : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇
+- Verticale 3 : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇
 
 ## Les trois vidéos verticales
 

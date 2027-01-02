@@ -122,6 +122,14 @@
    "license_ok": true
   },
   {
+   "id": "facade",
+   "kind": "photo",
+   "file": "facade.jpg",
+   "credit": "Maquette créée avec une IA (Nano Banana 3)",
+   "license": "création",
+   "license_ok": true
+  },
+  {
    "id": "gradins",
    "kind": "photo",
    "file": "gradins.jpg",
@@ -443,6 +451,76 @@
    "credit": "Fotografías Archimadrid.es (José Luis Bonaño)",
    "license": "CC BY-SA 2.0",
    "source": "https://www.flickr.com/photos/archimadrid/41501714885/",
+   "license_ok": true
+  },
+  {
+   "id": "chelsea07",
+   "kind": "raw",
+   "file": "reelles/chelsea07.jpg",
+   "what": "Manchester United – Chelsea, 23 septembre 2007",
+   "credit": "Emer and Sam",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/36543005@N00/1448658024",
+   "license_ok": true
+  },
+  {
+   "id": "coupfranc08",
+   "kind": "raw",
+   "file": "reelles/coupfranc08.jpg",
+   "what": "Manchester United – Middlesbrough, 29 décembre 2008",
+   "credit": "dullhunk",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/dullhunk/3193984762",
+   "license_ok": true
+  },
+  {
+   "id": "langue08",
+   "kind": "raw",
+   "file": "reelles/langue08.jpg",
+   "what": "Celtic – Manchester United, 5 novembre 2008",
+   "credit": "Tsutomu Takasu (gowestphoto)",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/gowestphoto/3921719167/",
+   "license_ok": true
+  },
+  {
+   "id": "rage11",
+   "kind": "raw",
+   "file": "reelles/rage11.jpg",
+   "what": "Real Madrid – Tottenham, 5 avril 2011",
+   "credit": "Jan S0L0",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/jansolo09/5593707998/",
+   "license_ok": true
+  },
+  {
+   "id": "maison25",
+   "kind": "raw",
+   "file": "reelles/maison25.jpg",
+   "what": "Washington, 18 novembre 2025",
+   "credit": "The White House / Daniel Torok",
+   "license": "Domaine public (œuvre du gouvernement des États-Unis)",
+   "source": "https://www.flickr.com/photos/whitehouse/54933344262",
+   "license_ok": true
+  },
+  {
+   "id": "statue17",
+   "kind": "raw",
+   "file": "reelles/statue17.jpg",
+   "what": "Sa statue à Funchal, 18 février 2017",
+   "credit": "Mike Finn",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/mwf2005/32681018993/",
+   "license_ok": true
+  },
+  {
+   "id": "ballonor14",
+   "kind": "raw",
+   "file": "reelles/ballonor14.jpg",
+   "what": "Un de ses Ballons d'Or, musée CR7, Funchal, 14 août 2014",
+   "credit": "Simon Harriyott",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/harriyott/15214522502/",
    "license_ok": true
   }
  ]

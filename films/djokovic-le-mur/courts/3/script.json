@@ -93,6 +93,19 @@
      "text": "Alors, la prochaine fois qu'on crie contre vous, faites comme lui. Entendez votre prénom. Le film complet est sur la chaîne.",
      "spoken": "Alors, la prochaine fois qu'on crie contre vous, faites comme lui. Entendez votre prénom. Le film complet est sur la chaîne.",
      "hero": "",
+     "typed": "",
+     "gap_after": 0.4
+    }
+   ]
+  },
+  {
+   "take": "T02",
+   "lines": [
+    {
+     "id": 313,
+     "text": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
+     "spoken": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
+     "hero": "",
      "typed": ""
     }
    ]

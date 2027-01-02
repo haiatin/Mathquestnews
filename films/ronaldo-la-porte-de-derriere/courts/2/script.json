@@ -86,6 +86,19 @@
      "text": "Si quelqu'un est fier de vous, demandez-lui de vous le dire aujourd'hui. Le film complet est sur la chaîne.",
      "spoken": "Si quelqu'un est fier de vous, demandez-lui de vous le dire aujourd'hui. Le film complet est sur la chaîne.",
      "hero": "",
+     "typed": "",
+     "gap_after": 0.4
+    }
+   ]
+  },
+  {
+   "take": "T02",
+   "lines": [
+    {
+     "id": 212,
+     "text": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
+     "spoken": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
+     "hero": "",
      "typed": ""
     }
    ]

@@ -2,7 +2,7 @@
 import json, pathlib
 F = pathlib.Path(__file__).resolve().parents[1] / "sfx_cues.json"; J = json.loads(F.read_text()); C = J if isinstance(J, list) else J["cues"]
 D = {s["id"]: s for s in json.loads((F.parent / "audio/timing.json").read_text())["segments"]}
-INTIME = [(D[i]["start"] - a, D[i]["end"] + b) for i, a, b in ((1, .5, .3), (12, .5, .5), (18, .5, .5), (25, .8, 1.3), (28, .2, 1.0), (39, 1.2, .8), (40, .8, .5), (46, .5, .5), (57, .8, .5), (60, .8, .5), (67, 1.5, .5), (73, .8, .5), (79, .5, 3))]      # pas de « souffle » ici
+INTIME = [(D[i]["start"] - a, D[i]["end"] + b) for i, a, b in ((10, .5, .5), (16, .5, .5), (23, .8, 1.3), (26, .2, 1.0), (37, 1.2, .8), (38, .8, .5), (44, .5, .5), (55, .8, .5), (58, .8, .5), (65, 1.5, .5), (71, .8, .5), (77, .5, 3), (78, .3, 9))]      # pas de « souffle » ici
 G = {"whoosh": .24, "impact": .5, "pop": .55, "ticks": .7, "stamp": .8, "pencil": 0}; out, last = [], -9
 for c in sorted(C, key=lambda c: c["t"] if isinstance(c, dict) else c[1]):
     k, t = (c["kind"] if "kind" in c else c["type"], c["t"]) if isinstance(c, dict) else c[:2]

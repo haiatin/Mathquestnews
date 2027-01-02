@@ -94,6 +94,19 @@
      "text": "Il n'a joué que 25 minutes. Et pourtant, il a aidé à gagner. À qui avez-vous déjà dit : « Tu vas y arriver » ? Le film complet est sur la chaîne.",
      "spoken": "Il n'a joué que vingt-cinq minutes. Et pourtant, il a aidé à gagner. À qui avez-vous déjà dit : « Tu vas y arriver » ? Le film complet est sur la chaîne.",
      "hero": "",
+     "typed": "",
+     "gap_after": 0.4
+    }
+   ]
+  },
+  {
+   "take": "T02",
+   "lines": [
+    {
+     "id": 313,
+     "text": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
+     "spoken": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
+     "hero": "",
      "typed": ""
     }
    ]

@@ -4,7 +4,7 @@
 Tous les temps viennent de la voix : L(i) = début de la phrase i, E(i) = sa fin, W(i, "mot") = le mot prononcé.
 """
 import json, pathlib
-from decor import (CARTE, CASES, COLS, CREAM, GOLD, LOOK, PH, PW, RANGS, RED, SKY, Balles, Beton, Bois, Chrono, Coeur, Compteur, Cri, Image, Poussiere, Rayons, Repere, Rideau, Suite, Tableau, Tirage, Titre, Vitrine, Voile, brique)
+from decor import (CARTE, CASES, COLS, CREAM, GOLD, LOOK, PH, PW, RANGS, RED, SKY, Balles, Beton, Bois, Bouton, Chrono, Coeur, Compteur, Cri, Image, Poussiere, Rayons, Repere, Rideau, Suite, Tableau, Tirage, Titre, Vitrine, Voile, brique)
 from engine import Film, GeoMap, Route, Stamp, XMarker
 
 R = {r["id"]: r for r in json.loads((pathlib.Path(__file__).parent / "reelles.json").read_text())}
@@ -344,7 +344,7 @@ def build_film(doc):
     titre("troue", "IL NE RATE JAMAIS", 40, -470, 255, W(78, "ne rate") - .1, t_out=L(79) - .2, hit=.5)
     f = L(79) - .45; coup = E(79) + .35                             # la raquette touche la balle à l'image 85 du clip : juste après « balle »
     refrappe = E(81) - .2
-    anime("frappe", (0, "frappe", 0, False), (coup - 85 / 30, "frappe"), (refrappe - 85 / 30, "frappe"))
+    anime("frappe", (0, "frappe", 0, False), (coup - 85 / 30, "frappe"), (refrappe - 85 / 30, "frappe"), (W(83, "balle") + .12 - 85 / 30, "frappe"))
     plan(f, "frappe", 1.0, 1.16, dx1=60, dy1=30, go=.7)
     maquette("deux")
     plan(W(80, "Comme") - .4, "deux", 1.0, 1.10, go=.7)
@@ -359,10 +359,19 @@ def build_film(doc):
     tr = W(82, "Il apprenait") - .25
     plan(tr, (0, 0), .1085, .1045, go=2.5)
     coin = lambda c, r: (brique(c, r)[0] + (PW + 260) / 2, brique(c, r)[1] + (PH + 260) / 2)
-    add(Rayons([(*coin(c, r), L_) for c, r, L_ in ((7, -1, 9000), (5, 0, 7000), (2, 0, 6000), (6, 1, 8000), (0, 1, 5000), (3, 2, 6500), (7, 3, 8000), (1, 4, 5500), (5, 4, 7000), (3, 5, 6000), (6, 6, 6000), (0, 6, 4500))], tr + 1.7))
+    add(Rayons([(*coin(c, r), L_) for c, r, L_ in ((7, -1, 9000), (5, 0, 7000), (2, 0, 6000), (6, 1, 8000), (0, 1, 5000), (3, 2, 6500), (7, 3, 8000), (1, 4, 5500), (5, 4, 7000), (3, 5, 6000), (6, 6, 6000), (0, 6, 4500))], tr + 1.7, L(83) - .6))
     v = Voile((0, 0), tr + 1.6, 1.2, .0); add(v)
-    add(Titre("LE MUR", 0, 1700, 5600, tr + 2.0, rgb=GOLD, sfx=False)); cue("impact", tr + 2.0, .8)
-    add(Titre("MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA · AUTEURS DES PHOTOS EN DESCRIPTION", 0, -9450, 520, tr + 2.6, sfx=False))
+    add(Titre("LE MUR", 0, 1700, 5600, tr + 2.0, L(83) - .55, rgb=GOLD, sfx=False)); cue("impact", tr + 2.0, .8)
+
+    # ================================================================ 12. À vous
+    plan(L(83) - .75, "frappe", 1.0, 1.14, dx1=70, dy1=30, go=1.1)      # la caméra replonge dans le mur : la balle revient vers nous
+    plan(L(84) - .4, "deux", 1.0, 1.03, go=.7)
+    titre("deux", "QUEL SPORTIF ?", -985, -560, 270, W(84, "Quel sportif") - .05, t_out=L(85) - .2, rgb=GOLD, hit=.6)
+    titre("deux", "QUELLE SPORTIVE ?", 860, -560, 270, W(84, "quelle") - .05, t_out=L(85) - .2, rgb=GOLD, hit=.6)
+    plan(L(85) - .1, "deux", 1.03, 1.10, go=.4)
+    titre("deux", "ÉCRIVEZ SON NOM EN COMMENTAIRE", 0, -640, 270, L(85) + .05, hit=.5)
+    titre("deux", "MAQUETTES, VOIX ET MUSIQUE CRÉÉES AVEC UNE IA", 0, -865, 62, E(85) + .6, sfx=False)
+    dx, dy = CASES["deux"]; add(Bouton(dx, dy - 420, "ABONNEZ-VOUS", 165, W(85, "Et abonnez") - .05, E(85) + .5))
 
     plans.sort(key=lambda p: p[0]); film.plans = plans
     for i, (t, go, a, b) in enumerate(plans):

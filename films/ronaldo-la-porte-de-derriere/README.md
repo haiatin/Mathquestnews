@@ -1,10 +1,10 @@
 # La porte de derrière
 
-Film long (7 min 22 s, 1920x1080) et trois vidéos verticales : la vie de Cristiano Ronaldo, de la porte d'un restaurant de Lisbonne au 31 décembre 2026. Chaque scène est derrière une double porte d'une même façade. À la fin, la caméra recule et toutes les portes se ferment, sauf une, petite et jaune.
+Film long (7 min 31 s, 1920x1080) et trois vidéos verticales : la vie de Cristiano Ronaldo, de la porte d'un restaurant de Lisbonne au 31 décembre 2026. Chaque scène est derrière une double porte d'une même façade. À la fin, la caméra recule et toutes les portes se ferment, sauf une, petite et jaune. Elle s'ouvre sur la question de la chaîne : quel sportif, ou quelle sportive, pour le prochain film ?
 
 | Fichier | Rôle |
 |---|---|
-| `texte.py`, `sources.md` | le récit (11 chapitres, 79 phrases), les verticales, et d'où vient chaque fait |
+| `texte.py`, `sources.md` | le récit (12 chapitres, 80 phrases), les verticales, et d'où vient chaque fait |
 | `voix.py`, `maquettes.py`, `musique/composer.py`, `sons/creer_sons.py` | voix, maquettes, musique et bruitages (clés dans l'environnement, jamais ici) |
 | `reelles.json`, `assets/photos/reelles/` | les vraies photos (Flickr, à télécharger à la main) : auteur, licence, page d'origine |
 | `creer_videos.py`, `preparer_videos.py`, `assets/videos/` | huit maquettes animées, puis leurs images à 30 par seconde |
@@ -21,4 +21,4 @@ Film long (7 min 22 s, 1920x1080) et trois vidéos verticales : la vie de Cristi
 
 Ordre : `voix.py`, `preparer.py`, `split_takes`, `build_narration`, `caler.py`, `make_map`, `prep_assets`, `preparer_videos.py`, vérifications, `son.sh`, `rendre.sh`, `finir.sh`.
 
-Si le 1000e but arrive avant la mise en ligne : la phrase 76 est à refaire (le texte de remplacement est dans `texte.py`).
+Si le 1000e but arrive avant la mise en ligne : la phrase 74 est à refaire (le texte de remplacement est dans `texte.py`).

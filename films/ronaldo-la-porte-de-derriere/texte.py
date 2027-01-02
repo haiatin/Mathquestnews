@@ -5,12 +5,10 @@ MILLE = {"avant": ("Fin 2026, il en est à 992 buts. Il en veut 1000.", "compteu
          "apres": ("Et ce {DATE}, il marque son 1000e but.", "compteur 999, puis 1000 ; vraie photo si elle est libre")}
 CHAPITRES = [
 ("La porte", [
- ("Il est tard. Derrière un McDonald's de Lisbonne, des enfants frappent à une porte.", "maquette : une ruelle la nuit, une porte de service, un rai de lumière jaune dessous. Aucun logo"),
- ("Ils ont faim. Ils demandent s'il reste des hamburgers.", "maquette : quatre petites figurines de dos, les mains sur le ventre"),
- ("Le plus timide reste derrière les autres. Il a 12 ans.", "la caméra glisse sur la dernière figurine, un peu à l'écart, maillot vert et blanc"),
- ("Aujourd'hui, sur Instagram, plus de 670 millions de personnes le suivent.", "vraie photo : Cristiano Ronaldo ; compteur 670 000 000"),
- ("Mais il n'a jamais oublié cette porte. Ni les femmes qui l'ont ouverte.", "retour à la porte : la poignée bouge"),
- ("Un jour, il en retrouve une. Et maintenant, c'est elle qu'on empêche de passer.", "maquette : une femme seule devant une barrière. Titre : LA PORTE DE DERRIÈRE"),
+ ("Plus de 670 millions de personnes suivent cet homme. Il s'appelle Cristiano Ronaldo.", "vraie photo, gros plan, dès la première image ; compteur 670 000 000"),
+ ("Mais à 12 ans, il avait faim. Le soir, il attendait derrière un McDonald's de Lisbonne, devant une porte.", "maquette : la ruelle la nuit, le garçon au maillot vert et blanc, un rai de lumière jaune"),
+ ("Des femmes lui ouvraient. Il ne les a jamais oubliées.", "maquette : la porte ouverte, la lumière jaune"),
+ ("Un jour, il en retrouve une. Et cette fois, c'est elle qu'on empêche de passer.", "maquette : une femme seule devant une barrière. Titre : LA PORTE DE DERRIÈRE"),
 ]),
 ("L'île", [
  ("Cristiano Ronaldo naît le 5 février 1985, à Funchal, sur l'île de Madère.", "carte : Madère, un point perdu dans l'océan"),
@@ -103,9 +101,15 @@ CHAPITRES = [
  MILLE[FIN],
  ("Le monde entier connaît celui qui marque.", "la caméra recule : toutes les scènes du film sont derrière des portes"),
  ("Lui n'a pas oublié celles qui ouvrent la porte.", "tout s'éteint, sauf une petite porte jaune, en bas"),
- ("Et vous, qui vous a ouvert la porte ?", "la porte s'ouvre ; noir"),
+ ("Et vous, qui vous a ouvert la porte ?", "la porte s'ouvre en grand"),
+]),
+("À vous", [
+ ("La prochaine porte, c'est vous qui la choisissez.", "la même porte ; une silhouette dans la lumière, avec un point d'interrogation"),
+ ("Quel sportif, ou quelle sportive, voulez-vous voir dans le prochain film ?", "la question, en grand"),
+ ("Écrivez son nom en commentaire. Et abonnez-vous, pour ne pas le manquer.", "le bouton jaune ; place libre pour l'écran de fin de YouTube"),
 ]),
 ]
+APPEL = "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?"      # la dernière phrase de toutes les verticales de la chaîne (chaine/voix/appel.wav)
 
 COURTS = [
 ("Il attendait derrière un McDonald's pour manger", [
@@ -179,6 +183,7 @@ if __name__ == "__main__":
         o.append("")
     o.append("# Les trois verticales\n")
     for i, (t, L) in enumerate(COURTS, 1):
+        L = L + [APPEL]
         d = sum(map(mots, L)) / RYTHME; o += [f"## {i}. {t}\n", f"_environ {d:.0f} secondes_\n"] + [f"- {x}" for x in L] + [""]
         print(i, t, round(d), "s")
     (H / "script.md").write_text("\n".join(o)); print(n, "phrases", M, "mots", round(s), "s")

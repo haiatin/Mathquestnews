@@ -80,11 +80,11 @@ def _split(ws, mx, max_chars=44):
     return out
 
 
-def chunks_for(timing, style, portrait=False):
+def chunks_for(timing, style, portrait=False, max_chars=44):
     """[{'words': [(w, t)], 't0', 't1'}], breaking at punctuation where possible."""
     out = []
     for seg in timing["segments"]:
-        line = [{"words": c, "t0": c[0][1]} for c in _split(words_with_times(seg), min(5, MAX_WORDS[style]) if portrait else MAX_WORDS[style], 22 if portrait else 44)]
+        line = [{"words": c, "t0": c[0][1]} for c in _split(words_with_times(seg), min(5, MAX_WORDS[style]) if portrait else MAX_WORDS[style], 22 if portrait else max_chars)]
         for a, b in zip(line, line[1:]):
             a["t1"] = b["t0"]
         line[-1]["t1"] = seg["end"] + 0.25
@@ -93,13 +93,13 @@ def chunks_for(timing, style, portrait=False):
 
 
 class Captions:
-    def __init__(self, style, width, height, timing, fonts_dir=None):
+    def __init__(self, style, width, height, timing, fonts_dir=None, scale=1.0, max_chars=44, base=None):
         self.style, self.W, self.H = style, width, height
         portrait = height > width                    # vertical: bigger type, above the TikTok / Reels / Shorts buttons
-        self.k = width / 1080.0 * 1.28 if portrait else width / 1920.0
-        self.base = 0.785 if portrait else 0.897
+        self.k = width / 1080.0 * 1.28 if portrait else width / 1920.0 * scale       # scale > 1: bigger type for films watched on a phone (use fewer max_chars)
+        self.base = base or (0.785 if portrait else 0.897)
         self.res = Res(width / 3840.0, None, fonts_dir)
-        self.chunks = chunks_for(timing, style, portrait)
+        self.chunks = chunks_for(timing, style, portrait, max_chars)
         self.surface = skia.Surface.MakeRaster(skia.ImageInfo.Make(width, height, skia.ColorType.kRGBA_8888_ColorType, skia.AlphaType.kPremul_AlphaType))
 
     def active(self, t):

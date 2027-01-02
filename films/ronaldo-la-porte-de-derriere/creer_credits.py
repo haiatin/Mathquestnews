@@ -2,11 +2,11 @@
 import json, pathlib
 from texte import CHAPITRES
 H = pathlib.Path(__file__).resolve().parent; R = {r["id"]: r for r in json.loads((H / "reelles.json").read_text())}
-FILM_PHOTOS = ["portugal11", "celtic08", "united09", "madrid10", "madrid11", "madrid18"]      # dans l'ordre du film ; les autres ne servent pas
+FILM_PHOTOS = ["portugal11", "madrid11", "maison25", "united09", "coupfranc08", "celtic08", "chelsea07", "langue08", "madrid10", "ballonor14", "madrid18", "statue17", "rage11"]      # dans l'ordre du film
 T = {s["id"]: s["start"] for s in json.loads((H / "audio/timing.json").read_text())["segments"]}
 AUTEUR = lambda r: r["credit"].replace(" from UK", ""); IA = "Maquettes, voix, musique et bruitages créés avec une IA."
 ABO = """👉 Abonnez-vous : un sportif, une histoire vraie, avant la gloire.
-💬 Quel sportif pour le prochain film ?"""
+💬 Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom en commentaire."""
 
 
 def credits_photos(ids):
@@ -30,8 +30,8 @@ FILM = f"""Lisbonne, la nuit. Derrière un McDonald's, des enfants frappent à u
 
 #CristianoRonaldo #CR7 #Football #AvantLaGloire
 """
-COURTS = {1: ("Il attendait derrière un McDonald's pour manger", "Il avait 12 ans, il avait faim, et une femme ouvrait la porte. Toute l'histoire est dans le film complet, sur la chaîne.", ["portugal11"], "#CristianoRonaldo #CR7 #AvantLaGloire"),
-          2: ("Son père n'a jamais vu ce qu'il est devenu", "Quinze ans plus tard, on lui montre une vidéo qu'il n'avait jamais vue. Le film complet est sur la chaîne.", ["madrid11"], "#CristianoRonaldo #CR7 #AvantLaGloire"),
+COURTS = {1: ("Il attendait derrière un McDonald's pour manger", "Il avait 12 ans, il avait faim, et une femme ouvrait la porte. Toute l'histoire est dans le film complet, sur la chaîne.", ["langue08"], "#CristianoRonaldo #CR7 #AvantLaGloire"),
+          2: ("Son père n'a jamais vu ce qu'il est devenu", "Quinze ans plus tard, on lui montre une vidéo qu'il n'avait jamais vue. Le film complet est sur la chaîne.", ["portugal11", "ballonor14"], "#CristianoRonaldo #CR7 #AvantLaGloire"),
           3: ("Le papillon qui s'est posé sur ses larmes", "Finale de l'Euro 2016 : il sort sur une civière, et il gagne quand même. Le film complet est sur la chaîne.", ["portugal11"], "#CristianoRonaldo #Euro2016 #AvantLaGloire")}
 D = H / "descriptions"; D.mkdir(exist_ok=True); (D / "film.txt").write_text(FILM)
 nom = lambda x: x["source"].replace("https://www.", "").rstrip("/")
@@ -68,10 +68,10 @@ Les crédits des photos ne sont pas dans l'image : ils doivent être **en entier
 
 **Commentaires à épingler**, juste après chaque publication :
 
-- Film : Et vous, qui vous a ouvert la porte ? Écrivez son prénom ici ❤️
-- Verticale 1 : Vous auriez ouvert la porte, vous ? 👇 Le film complet est épinglé sur le profil.
-- Verticale 2 : Qui est fier de vous ? Écrivez son prénom ici ❤️
-- Verticale 3 : À qui avez-vous déjà dit « tu vas y arriver » ? 👇
+- Film : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇
+- Verticale 1 : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇 Le film complet est épinglé sur le profil.
+- Verticale 2 : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇
+- Verticale 3 : Quel sportif, ou quelle sportive, pour le prochain film ? Écrivez son nom ici 👇
 
 ## Les trois vidéos verticales
 
@@ -85,7 +85,7 @@ Les crédits des photos ne sont pas dans l'image : ils doivent être **en entier
 2. Le même jour ou le lendemain, publier `vertical_1.mp4`.
 3. Publier `vertical_2.mp4` deux jours après, puis `vertical_3.mp4` encore deux jours après.
 
-**Avant de publier** : vérifier le nombre de buts. Le film dit 992 à la fin de 2026 et « il en veut mille ». Si le 1000e but arrive avant la mise en ligne, la phrase 76 est à refaire (voix, puis `retoucher.py`).
+**Avant de publier** : vérifier le nombre de buts. Le film dit 992 à la fin de 2026 et « il en veut mille ». Si le 1000e but arrive avant la mise en ligne, la phrase 74 est à refaire (voix, puis `retoucher.py`).
 
 **À chaque mise en ligne** : cocher « contenu généré par IA » et copier la description en entier.
 """)

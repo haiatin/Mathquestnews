@@ -93,6 +93,19 @@
      "text": "Avant, c'était lui, devant la porte. Des années plus tard, c'était elle. Et vous, qui vous a ouvert la porte ? Le film complet est sur la chaîne.",
      "spoken": "Avant, c'était lui, devant la porte. Des années plus tard, c'était elle. Et vous, qui vous a ouvert la porte ? Le film complet est sur la chaîne.",
      "hero": "",
+     "typed": "",
+     "gap_after": 0.4
+    }
+   ]
+  },
+  {
+   "take": "T02",
+   "lines": [
+    {
+     "id": 113,
+     "text": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
+     "spoken": "Abonnez-vous. Et dites-moi en commentaire : quel sportif, ou quelle sportive, pour le prochain film ?",
+     "hero": "",
      "typed": ""
     }
    ]
